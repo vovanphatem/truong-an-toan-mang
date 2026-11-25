@@ -1,0 +1,18 @@
+CẤU HÌNH NHANH (mở index.html, tìm "const CFG=")
+- FORM_PRE / FORM_POST / FORM_RESULTS: dán liên kết Google Forms (docs.google.com/forms/... hoặc forms.gle/...). Để trống thì nút khảo sát tự ẩn.
+- TCODE: mã đăng ký tài khoản giáo viên (mặc định PHUTAN-GV, HÃY ĐỔI). Chỉ là chế độ thử nghiệm trên trình duyệt; muốn bảo mật thật hãy dùng Supabase (điền URL, KEY) và gán app_metadata.role = "teacher" cho tài khoản giáo viên.
+- SHOW_SCH: false để ẩn "Kênh hỗ trợ trong nhà trường". Điền số điện thoại/Zalo trong mảng SCHOOL để hiện nút gọi.
+- VID: gắn video thật cho từng tình huống (0-10), ví dụ VID[1]='https://www.youtube-nocookie.com/embed/MÃ_VIDEO' hoặc '/video/ngan-hang.mp4'. Chưa gắn thì hiện video hoạt hình minh họa 4 cảnh.
+- Kết quả trắc nghiệm lưu theo từng thiết bị; muốn gom về một nơi hãy điền CFG.SHEET (Google Apps Script).
+- vercel.json đã mở frame-src cho YouTube (youtube-nocookie) và media-src cho video.
+
+TÀI KHOẢN GIÁO VIÊN CÓ SẴN (chế độ thử nghiệm)
+- Email: giaovien@phutan.edu.vn  (mật khẩu: xem tin nhắn bàn giao, không ghi ở đây)
+- Chỉ tài khoản này và các tài khoản đăng ký bằng mã TCODE mới thấy khu vực kết quả.
+
+GOM KẾT QUẢ VỀ TÀI KHOẢN GIÁO VIÊN (nhiều máy)
+1. Tạo Google Sheets mới bằng tài khoản giáo viên > Tiện ích mở rộng > Apps Script. Dán nội dung file google-apps-script.gs, đổi KEY.
+2. Triển khai > Ứng dụng web: Thực thi bằng "Tôi", quyền truy cập "Bất kỳ ai". Copy link (.../exec).
+3. Dán link vào CFG.SHEET trong index.html, đưa lên Vercel.
+4. Học sinh làm bài thì kết quả tự gửi về Sheet. Giáo viên đăng nhập, mở "Khu vực giáo viên", bấm "Tải kết quả từ Google Sheet" và nhập KEY.
+Câu trả lời Google Forms tự về tài khoản Google đã tạo form.
