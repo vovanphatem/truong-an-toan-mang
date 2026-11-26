@@ -16,3 +16,12 @@ GOM KẾT QUẢ VỀ TÀI KHOẢN GIÁO VIÊN (nhiều máy)
 3. Dán link vào CFG.SHEET trong index.html, đưa lên Vercel.
 4. Học sinh làm bài thì kết quả tự gửi về Sheet. Giáo viên đăng nhập, mở "Khu vực giáo viên", bấm "Tải kết quả từ Google Sheet" và nhập KEY.
 Câu trả lời Google Forms tự về tài khoản Google đã tạo form.
+
+GẮN 6 VIDEO YOUTUBE
+Mở index.html, tìm "const VIDEOS=" rồi dán link YouTube thường vào từng dòng:
+0 Trúng thưởng · 4 Nạp game · 5 Giả mạo người quen · 6 Deepfake · 7 Mã QR · 8 Link bình chọn.
+Trang tự đổi sang khung nhúng. Chọn video cho phép nhúng (nếu không phát được, trang có sẵn link "Mở trên YouTube").
+
+NHIỆM VỤ THỰC TẾ
+5 nhiệm vụ ở mục "Thử thách thực tế". Chứng nhận chỉ mở khi đủ 5/5 và đạt từ 6/10 điểm trắc nghiệm.
+Tiến độ lưu theo tài khoản trên trình duyệt của thiết bị đó (thoát ra vẫn giữ). Đổi máy thì chưa đồng bộ.
