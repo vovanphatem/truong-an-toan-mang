@@ -252,7 +252,7 @@ h2[data-m]::after{background:var(--acc)}
 .tk5 input{width:100%;padding:11px 13px;border:2px solid #e9d5ff;border-radius:12px;font:inherit;margin:8px 0}
 .tk5 .btn{padding:10px 16px;font-size:.9rem;margin-top:4px}
 .tk5 textarea{width:100%;padding:11px 13px;border:2px solid #e9d5ff;border-radius:12px;font:inherit;margin:8px 0 2px;resize:vertical;line-height:1.5}.tk5 .tq{color:#7e22ce;font-weight:700;margin-top:8px}.tk5 .ta{margin-top:8px;color:#0f5132;line-height:1.55;word-break:break-word}.tk5 .cc{color:var(--mut);font-size:.8rem}
-.rl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 2px}.rl button{border:2px solid #cfe2fb;background:var(--b3);border-radius:14px;padding:14px 8px;font:inherit;font-weight:700;color:var(--b4);cursor:pointer}.rl button.on{background:var(--b1);border-color:var(--b1);color:#fff}
+.rlg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 2px}.rlg button{border:2px solid #cfe2fb;background:var(--b3);border-radius:14px;padding:14px 8px;font:inherit;font-weight:700;color:var(--b4);cursor:pointer}.rlg button.on{background:var(--b1);border-color:var(--b1);color:#fff}
 .rp{background:#fff;border:2px solid #bfdbfe;border-radius:20px;padding:16px;margin-top:16px}.rp h3{margin-bottom:6px}
 @media(max-width:520px){.tk5{padding:13px;gap:10px}.tk5>b{font-size:1.6rem}}
 @media(max-width:520px){#au{max-width:176px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -362,7 +362,7 @@ h2[data-m]::after{background:var(--acc)}
 <h3 id="mt">Chào mừng bạn 👋</h3><p id="m1" style="color:var(--mut);font-size:.92rem">Đăng nhập để vào học và chơi cùng Meo Meo.</p>
 <div class="tabs"><button id="t1" class="on">Đăng nhập</button><button id="t2">Đăng ký</button></div>
 <div id="fn"><label for="an">Tên hiển thị</label><input id="an" maxlength="30" placeholder="Tên của bạn" autocomplete="nickname"></div>
-<div id="fr"><label>Bạn đăng ký tài khoản là</label><div class="rl" role="group" aria-label="Chọn loại tài khoản"><button type="button" class="on" data-r="HS">🎒 Học sinh</button><button type="button" data-r="GV">👩‍🏫 Giáo viên</button></div><input type="hidden" id="ar" value="HS"></div><div id="ft" style="display:none"><label for="atc">Mã giáo viên do nhà trường cấp</label><input id="atc" type="password" maxlength="40" autocomplete="off"></div><label for="ae">Email</label><input id="ae" type="email" maxlength="80" placeholder="ban@example.com" autocomplete="email">
+<div id="fr"><label>Bạn đăng ký tài khoản là</label><div class="rlg" role="group" aria-label="Chọn loại tài khoản"><button type="button" class="on" data-r="HS">🎒 Học sinh</button><button type="button" data-r="GV">👩‍🏫 Giáo viên</button></div><input type="hidden" id="ar" value="HS"></div><div id="ft" style="display:none"><label for="atc">Mã giáo viên do nhà trường cấp</label><input id="atc" type="password" maxlength="40" autocomplete="off"></div><label for="ae">Email</label><input id="ae" type="email" maxlength="80" placeholder="ban@example.com" autocomplete="email">
 <label for="ap">Mật khẩu</label><div class="pw"><input id="ap" type="password" maxlength="64" placeholder="Tối thiểu 8 ký tự" autocomplete="current-password"><button type="button" id="sp">Hiện</button></div>
 <div class="str" id="sw"><i id="sb"></i></div>
 <div id="fc"><label for="ac">Xác nhận mật khẩu</label><input id="ac" type="password" maxlength="64" placeholder="Nhập lại mật khẩu" autocomplete="new-password"></div>
@@ -670,7 +670,7 @@ startQ();
 function okForm(u){return /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(u||'')}
 function postBtn(){return okForm(CFG.FORM_POST)?`<a class="btn d" href="${esc(CFG.FORM_POST)}" target="_blank" rel="noopener noreferrer">📝 Khảo sát sau học</a>`:''}
 [['fpre','FORM_PRE'],['fpost','FORM_POST']].forEach(([c,k])=>document.querySelectorAll('.'+c).forEach(a=>{if(okForm(CFG[k])){a.href=CFG[k];a.target='_blank';a.rel='noopener noreferrer'}else a.hidden=true}));
-document.querySelectorAll('.rl button').forEach(b=>b.onclick=()=>{$('#ar').value=b.dataset.r;document.querySelectorAll('.rl button').forEach(x=>x.classList.toggle('on',x==b));$('#ft').style.display=b.dataset.r=='GV'?'block':'none';$('#er').textContent=''});
+document.querySelectorAll('.rlg button').forEach(b=>b.onclick=()=>{$('#ar').value=b.dataset.r;document.querySelectorAll('.rlg button').forEach(x=>x.classList.toggle('on',x==b));$('#ft').style.display=b.dataset.r=='GV'?'block':'none';$('#er').textContent=''});
 const SITE='https://thcsvathptantoanmang.vercel.app',STX='Trường học an toàn trên không gian mạng – THCS và THPT Phú Tân: học nhận diện lừa đảo, làm trắc nghiệm, chơi game cùng Meo Meo.';
 $('#shfb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE);
 const cpl=async()=>{let ok=false;try{await navigator.clipboard.writeText(SITE);ok=true}catch(e){}$('#shm').textContent=ok?'Đã sao chép, hãy dán vào Zalo hoặc Messenger.':SITE};
