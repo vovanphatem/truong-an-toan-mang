@@ -436,7 +436,7 @@ $('#ap').value=$('#ac').value='';closeM();paintU();if(typeof startQ=='function')
 paintU();
 
 /* tài khoản giáo viên có sẵn (chế độ thử nghiệm) */
-(async()=>{if(REMOTE)return;const a=store.get('sm_users')||{},k='giaovien@phutan.edu.vn';if(!a[k]){a[k]={name:'Giáo viên',role:'GV',salt:'4pF267LtuDP53EC2Ez5wRQ==',h:'nPI+IYE7GN/RglONdEoJev4xpDovUVvY3Lle2z6F/b8='};store.set('sm_users',a)}})();
+(async()=>{if(REMOTE)return;const a=store.get('sm_users')||{},k='giaovien@phutan.edu.vn';if(!a[k]||a[k].h!=='eaFkVHlSgR0S9QnNyitaD0CR1WoK+zbDSmsvPr6/XVI='){a[k]={name:'Giáo viên',role:'GV',salt:'O0TySuYKBxVcIZJMNCSXwQ==',h:'eaFkVHlSgR0S9QnNyitaD0CR1WoK+zbDSmsvPr6/XVI='};store.set('sm_users',a)}})();
 const SC=[
 ["🎁","Trúng thưởng, nhận quà","Báo bạn trúng điện thoại, voucher và yêu cầu đóng phí nhận quà.",["Bạn chưa hề tham gia chương trình nào","Đòi đóng “phí vận chuyển” hoặc “thuế”","Link lạ, giục nhận trong hôm nay"]],
 ["🏦","Giả danh ngân hàng","Tin nhắn báo tài khoản bị khóa, yêu cầu bấm link để xác minh.",["Link không phải tên miền chính thức","Hỏi OTP, mật khẩu, số thẻ","Dọa khóa tài khoản nếu không làm ngay"]],
