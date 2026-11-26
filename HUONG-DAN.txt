@@ -25,3 +25,10 @@ Trang tự đổi sang khung nhúng. Chọn video cho phép nhúng (nếu không
 NHIỆM VỤ THỰC TẾ
 5 nhiệm vụ ở mục "Thử thách thực tế". Chứng nhận chỉ mở khi đủ 5/5 và đạt từ 6/10 điểm trắc nghiệm.
 Tiến độ lưu theo tài khoản trên trình duyệt của thiết bị đó (thoát ra vẫn giữ). Đổi máy thì chưa đồng bộ.
+
+VIDEO YOUTUBE ĐÃ XÁC MINH (đã mở được trang video, đúng tiêu đề và kênh)
+- Giả mạo người quen: https://www.youtube.com/watch?v=RLPe3Glqj1o (VTV24)
+- Deepfake: https://www.youtube.com/watch?v=Rxa-YA-caXc (VTV24)
+- Mã QR (Quishing): https://www.youtube.com/watch?v=mk8wsoZN0S8 (Báo Nhân Dân)
+Chưa nhúng được video: trúng thưởng (trang video VTV, không có mã nhúng YouTube nên hiện nút "Xem video bản tin trên VTV"), nạp game (bài VOV, chỉ có chữ), link bình chọn (bài VTV, chỉ có chữ). Cả 3 hiện link bản tin tham khảo, không dùng video giả.
+Ứng viên chưa xác minh được (YouTube chặn kiểm tra): trúng thưởng https://www.youtube.com/watch?v=mEg1NwVe7JU ; nạp game https://www.youtube.com/watch?v=Dp88zLPRoio . Hãy tự mở kiểm tra rồi dán vào const VIDEOS nếu đúng.

@@ -352,7 +352,7 @@ h2[data-m]::after{background:var(--acc)}
 </div></section>
 
 <footer><img class="lgo" alt="Logo Trường THCS và THPT Phú Tân" width="56" height="56" style="border-radius:50%;margin-bottom:8px"><br>Trường THCS và THPT Phú Tân, An Giang<br>Chương trình “Trường học an toàn trên không gian mạng”
-<div class="ft"><div><b>Giáo viên hướng dẫn</b>Lê Nguyễn Tuyết Minh</div><div class="r"><b>Học sinh thực hiện</b>Võ Văn Phát Em<br>TRƯỜNG THCS VÀ THPT PHÚ TÂN</div></div></footer>
+<div class="ft"><div><b>Giáo viên hướng dẫn</b>Lê Nguyễn Tuyết Minh</div><div class="r"><b>Học sinh thực hiện</b>Võ Văn Phát Em</div></div></footer>
 
 <div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mt">
 <button class="x" id="mx" aria-label="Đóng">✕</button>
@@ -471,16 +471,18 @@ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{document.qu
 
 /* ===== VIDEO MINH HỌA ===== */
 // Gắn video thật: VID[số thứ tự tình huống 0-10]='https://www.youtube-nocookie.com/embed/MÃ_VIDEO' hoặc '/video/ten-file.mp4'. Chưa gắn thì hiện video hoạt hình minh họa 4 cảnh.
-const VIDEOS={0:'',4:'',5:'',6:'',7:'',8:''}; // 0 trúng thưởng · 4 nạp game · 5 giả mạo người quen · 6 deepfake · 7 mã QR · 8 link bình chọn. Dán link YouTube thường (youtube.com/watch?v=... hoặc youtu.be/...)
+const NEWS={0:'https://vtv.vn/video/canh-giac-chieu-lua-trung-thuong-tang-qua-108685469.htm',4:'https://vov.vn/phap-luat/lua-dao-hon-1-ty-dong-bang-chieu-ban-tai-khoan-game-post1020075.vov',8:'https://vtv.vn/canh-giac-chieu-tro-lua-dao-binh-chon-giup-co-giao-dip-20-11-100261112075716762.htm'}; // bản tin tham khảo (chỉ hiện khi chưa có video)
+const SRC={5:'VTV24',6:'VTV24',7:'Báo Nhân Dân'};
+const VIDEOS={0:'',4:'',5:'https://www.youtube.com/watch?v=RLPe3Glqj1o',6:'https://www.youtube.com/watch?v=Rxa-YA-caXc',7:'https://www.youtube.com/watch?v=mk8wsoZN0S8',8:''}; // chỉ điền video thật đã kiểm tra mở được
 const ytId=u=>{const m=String(u||'').match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:''};
 const VID={};Object.keys(VIDEOS).forEach(k=>{const id=ytId(VIDEOS[k]);if(id)VID[k]='https://www.youtube-nocookie.com/embed/'+id});
 const VMAP=[1,5,4,2];
 let vdT=null;
 const vdOK=u=>/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+/.test(u)||/^(\/|https:\/\/)[\w\-./%]+\.(mp4|webm)$/.test(u);
 function vidH(i){const u=VID[i],g=GR[i],d=DT[i];
-if(u&&vdOK(u))return `<div class="vd">${/\.(mp4|webm)$/.test(u)?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<iframe src="${esc(u)}" title="Video minh họa" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}</div>${/\/embed\//.test(u)?`<p class="qn" style="margin:-6px 0 12px"><a href="https://www.youtube.com/watch?v=${esc(u.split('/embed/')[1])}" target="_blank" rel="noopener noreferrer">Không phát được? Mở trên YouTube</a></p>`:''}`;
-const T=['🎬 Diễn biến','🔍 Nguyên nhân','⚠️ Hậu quả','🛠️ Cách xử lý'];
-return `<div class="vd" data-s="${esc(JSON.stringify(d.map((t,k)=>[T[k],t])))}"><div class="vf" style="--a:${g[0]};--b:${g[1]}"><div><div class="em">${SCN[i]}</div><b></b><p></p></div></div><div class="vc"><button type="button">▶ Phát</button><i><u></u></i><span>Video minh họa</span></div></div>`}
+if(u&&vdOK(u))return `<div class="vd">${/\.(mp4|webm)$/.test(u)?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<iframe src="${esc(u)}" title="Video minh họa" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}</div>${/\/embed\//.test(u)?`<p class="qn" style="margin:-6px 0 12px">${SRC[i]?'Nguồn: '+esc(SRC[i])+' · ':''}<a href="https://www.youtube.com/watch?v=${esc(u.split('/embed/')[1])}" target="_blank" rel="noopener noreferrer">Không phát được? Mở trên YouTube</a></p>`:''}`;
+if(NEWS[i]&&/^https:\/\/vtv\.vn\/video\//.test(NEWS[i]))return `<p class="qn" style="margin:0 0 12px">Nguồn: VTV · <a href="${NEWS[i]}" target="_blank" rel="noopener noreferrer">▶ Xem video bản tin trên VTV</a></p>`;
+return NEWS[i]?`<p class="qn" style="margin:0 0 12px">Chưa có video cho tình huống này. <a href="${NEWS[i]}" target="_blank" rel="noopener noreferrer">📰 Đọc bản tin tham khảo</a></p>`:''}
 function vdInit(r){clearInterval(vdT);vdT=null;r.querySelectorAll('.vd[data-s]').forEach(v=>{const a=JSON.parse(v.dataset.s),b=v.querySelector('button'),bt=v.querySelector('.vf b'),p=v.querySelector('.vf p'),u=v.querySelector('u');let k=0;
 const show=()=>{bt.textContent=a[k][0];p.textContent=a[k][1];u.style.width=(k+1)/a.length*100+'%'};show();
 b.onclick=()=>{if(vdT){clearInterval(vdT);vdT=null;b.textContent='▶ Phát';return}if(k>=a.length-1){k=0;show()}b.textContent='⏸ Dừng';vdT=setInterval(()=>{k++;show();if(k>=a.length-1){clearInterval(vdT);vdT=null;b.textContent='↻ Xem lại'}},4200)}})}
