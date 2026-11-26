@@ -23,10 +23,11 @@ Mở index.html, tìm "const VIDEOS=" rồi dán link YouTube thường vào t�
 Trang tự đổi sang khung nhúng. Chọn video cho phép nhúng (nếu không phát được, trang có sẵn link "Mở trên YouTube").
 
 NHIỆM VỤ THỰC TẾ
-5 nhiệm vụ ở mục "Thử thách thực tế". Chứng nhận chỉ mở khi đủ 5/5 và đạt từ 6/10 điểm trắc nghiệm.
+5 nhiệm vụ ở mục "Thử thách thực tế". Mỗi nhiệm vụ có hướng dẫn từng bước và 1 câu hỏi tự luận (tối thiểu 40 ký tự). Chứng nhận chỉ mở khi đủ 5/5 và đạt từ 6/10 điểm trắc nghiệm.
 Tiến độ lưu theo tài khoản trên trình duyệt của thiết bị đó (thoát ra vẫn giữ). Đổi máy thì chưa đồng bộ.
 
 VIDEO YOUTUBE ĐÃ XÁC MINH (đã mở được trang video, đúng tiêu đề và kênh)
+- Giả danh công an: https://youtu.be/IrxyMhSey-8 (ANTV, chỉ xem được trên YouTube nên trang hiện nút "Xem video trên YouTube"; muốn nhúng lại thì sửa const NOEMBED trong index.html)
 - Giả mạo người quen: https://www.youtube.com/watch?v=RLPe3Glqj1o (VTV24)
 - Deepfake: https://www.youtube.com/watch?v=Rxa-YA-caXc (VTV24)
 - Mã QR (Quishing): https://www.youtube.com/watch?v=mk8wsoZN0S8 (Báo Nhân Dân)

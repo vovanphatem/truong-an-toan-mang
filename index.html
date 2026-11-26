@@ -251,6 +251,7 @@ h2[data-m]::after{background:var(--acc)}
 .tk5>b{font-size:2rem;line-height:1}.tk5 h3{font-size:1.05rem}.tk5 p{font-size:.93rem;color:var(--mut)}.tk5>div{flex:1;min-width:0}
 .tk5 input{width:100%;padding:11px 13px;border:2px solid #e9d5ff;border-radius:12px;font:inherit;margin:8px 0}
 .tk5 .btn{padding:10px 16px;font-size:.9rem;margin-top:4px}
+.tk5 textarea{width:100%;padding:11px 13px;border:2px solid #e9d5ff;border-radius:12px;font:inherit;margin:8px 0 2px;resize:vertical;line-height:1.5}.tk5 .tq{color:#7e22ce;font-weight:700;margin-top:8px}.tk5 .ta{margin-top:8px;color:#0f5132;line-height:1.55;word-break:break-word}.tk5 .cc{color:var(--mut);font-size:.8rem}
 @media(max-width:520px){.tk5{padding:13px;gap:10px}.tk5>b{font-size:1.6rem}}
 @media(max-width:520px){#au{max-width:176px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
@@ -333,7 +334,7 @@ h2[data-m]::after{background:var(--acc)}
 
 <section id="thucte" style="background:linear-gradient(180deg,#fff,#fdf4ff)"><div class="wrap rv">
 <h2 data-m="🎯 Thử thách thực tế">5 nhiệm vụ thực tế ngoài đời</h2>
-<p class="sub">Làm thật trên điện thoại của em rồi ghi 1 câu đã làm. Hoàn thành đủ 5/5 nhiệm vụ và đạt từ 6/10 điểm trắc nghiệm để nhận giấy chứng nhận. Tiến độ được lưu theo tài khoản, thoát ra vẫn còn.</p>
+<p class="sub">Làm thật trên điện thoại của em theo từng bước, rồi trả lời câu hỏi tự luận bằng lời của chính em (ít nhất 40 ký tự, khoảng 3–5 câu). Không ghi mật khẩu hay mã OTP vào bài. Hoàn thành đủ 5/5 nhiệm vụ và đạt từ 6/10 điểm trắc nghiệm để nhận giấy chứng nhận. Tiến độ được lưu theo tài khoản, thoát ra vẫn còn.</p>
 <div class="tprog"><div class="prog"><i id="tpb"></i></div><b id="tpt">0/5 · 0%</b></div>
 <div id="tl"></div><div class="cta" id="tcert" style="margin-top:16px"></div>
 </div></section>
@@ -472,14 +473,16 @@ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{document.qu
 /* ===== VIDEO MINH HỌA ===== */
 // Gắn video thật: VID[số thứ tự tình huống 0-10]='https://www.youtube-nocookie.com/embed/MÃ_VIDEO' hoặc '/video/ten-file.mp4'. Chưa gắn thì hiện video hoạt hình minh họa 4 cảnh.
 const NEWS={0:'https://vtv.vn/video/canh-giac-chieu-lua-trung-thuong-tang-qua-108685469.htm',4:'https://vov.vn/phap-luat/lua-dao-hon-1-ty-dong-bang-chieu-ban-tai-khoan-game-post1020075.vov',8:'https://vtv.vn/canh-giac-chieu-tro-lua-dao-binh-chon-giup-co-giao-dip-20-11-100261112075716762.htm'}; // bản tin tham khảo (chỉ hiện khi chưa có video)
-const SRC={5:'VTV24',6:'VTV24',7:'Báo Nhân Dân'};
-const VIDEOS={0:'',4:'',5:'https://www.youtube.com/watch?v=RLPe3Glqj1o',6:'https://www.youtube.com/watch?v=Rxa-YA-caXc',7:'https://www.youtube.com/watch?v=mk8wsoZN0S8',8:''}; // chỉ điền video thật đã kiểm tra mở được
+const SRC={2:'ANTV',5:'VTV24',6:'VTV24',7:'Báo Nhân Dân'};
+const NOEMBED={2:1}; // video chỉ xem được trên YouTube: hiện nút mở YouTube thay cho khung nhúng (đổi thành {} nếu video cho phép nhúng)
+const VIDEOS={0:'',2:'https://youtu.be/IrxyMhSey-8',4:'',5:'https://www.youtube.com/watch?v=RLPe3Glqj1o',6:'https://www.youtube.com/watch?v=Rxa-YA-caXc',7:'https://www.youtube.com/watch?v=mk8wsoZN0S8',8:''}; // chỉ điền video thật đã kiểm tra mở được
 const ytId=u=>{const m=String(u||'').match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:''};
 const VID={};Object.keys(VIDEOS).forEach(k=>{const id=ytId(VIDEOS[k]);if(id)VID[k]='https://www.youtube-nocookie.com/embed/'+id});
 const VMAP=[1,5,4,2];
 let vdT=null;
 const vdOK=u=>/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+/.test(u)||/^(\/|https:\/\/)[\w\-./%]+\.(mp4|webm)$/.test(u);
 function vidH(i){const u=VID[i],g=GR[i],d=DT[i];
+if(u&&NOEMBED[i]&&/\/embed\//.test(u))return `<div class="vd" style="padding:22px 18px;text-align:center;background:linear-gradient(135deg,#0b5ed7,#06307a);color:#fff"><p style="font-size:2.2rem;margin:0">▶️</p><p style="margin:6px 0 12px;font-weight:700">Video ${SRC[i]?'của '+esc(SRC[i])+' ':''}chỉ xem được trên YouTube</p><a class="btn d" style="background:#ff0033;color:#fff" href="https://www.youtube.com/watch?v=${esc(u.split('/embed/')[1])}" target="_blank" rel="noopener noreferrer">▶ Xem video trên YouTube</a></div>`;
 if(u&&vdOK(u))return `<div class="vd">${/\.(mp4|webm)$/.test(u)?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<iframe src="${esc(u)}" title="Video minh họa" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}</div>${/\/embed\//.test(u)?`<p class="qn" style="margin:-6px 0 12px">${SRC[i]?'Nguồn: '+esc(SRC[i])+' · ':''}<a href="https://www.youtube.com/watch?v=${esc(u.split('/embed/')[1])}" target="_blank" rel="noopener noreferrer">Không phát được? Mở trên YouTube</a></p>`:''}`;
 if(NEWS[i]&&/^https:\/\/vtv\.vn\/video\//.test(NEWS[i]))return `<p class="qn" style="margin:0 0 12px">Nguồn: VTV · <a href="${NEWS[i]}" target="_blank" rel="noopener noreferrer">▶ Xem video bản tin trên VTV</a></p>`;
 return NEWS[i]?`<p class="qn" style="margin:0 0 12px">Chưa có video cho tình huống này. <a href="${NEWS[i]}" target="_blank" rel="noopener noreferrer">📰 Đọc bản tin tham khảo</a></p>`:''}
@@ -654,7 +657,7 @@ g1intro();
 function pvr(){const s=SN[0];$('#pv').innerHTML=`<h3 style="color:var(--b4);margin-bottom:14px">👀 Học thử miễn phí</h3><div class="grid">${cardH(0)}${cardH(1)}</div><div class="gt" style="margin-top:20px;grid-template-columns:1fr;text-align:left"><div><b>${s.who}</b><div class="msg" style="margin:10px 0">${s.msg}</div><p>${s.q}</p><div class="opts" id="pvo">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="fb" id="pvf"></div></div></div>`;bindC($('#pv'));
 $('#pvo').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=s.o[b.dataset.i];$('#pvo').querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add(o[1]?'ok':'bad');$('#pvf').innerHTML=`<b class="rs" style="color:${o[1]?'var(--ok)':'var(--bad)'}">${o[1]?'✅ Chính xác!':'❌ Chưa đúng'}</b>`+o[2]+' <b>Đăng nhập để học tiếp thêm 3 tình huống nữa!</b>';$('#pvf').className='fb show '+(o[1]?'g':'r')})}
 pvr();
-const SCHOOL=[["🏫","Ban Giám hiệu","Báo cáo sự việc nghiêm trọng cần nhà trường can thiệp","0296 3827 265",""],["🎽","Đoàn trường","Đồng hành, hỗ trợ và phản ánh giúp học sinh","0333 703 444",""],["🚩","Liên đội","Hỗ trợ học sinh THCS, nhận phản ánh và đồng hành cùng các em","0333 703 444",""],["💙","Tổ tư vấn tâm lý học đường","Lắng nghe, chia sẻ khi bạn lo lắng hoặc bị bắt nạt","",""],["👩‍🏫","Giáo viên chủ nhiệm","Người đầu tiên bạn nên báo khi gặp sự cố trên mạng","",""]]; // [biểu tượng, tên, mô tả, số điện thoại, số Zalo]
+const SCHOOL=[["🏫","Ban Giám hiệu","Báo cáo sự việc nghiêm trọng cần nhà trường can thiệp","0296 3827 265",""],["🎽","Đoàn trường","Đồng hành, hỗ trợ và phản ánh giúp học sinh","0333 703 444",""],["🚩","Liên đội","Hỗ trợ học sinh THCS, nhận phản ánh và đồng hành cùng các em","0986 442 215",""],["💙","Tổ tư vấn tâm lý học đường","Lắng nghe, chia sẻ khi bạn lo lắng hoặc bị bắt nạt","",""],["👩‍🏫","Giáo viên chủ nhiệm","Người đầu tiên bạn nên báo khi gặp sự cố trên mạng","",""]]; // [biểu tượng, tên, mô tả, số điện thoại, số Zalo]
 $('#schw').hidden=!CFG.SHOW_SCH;
 $('#sch').innerHTML=SCHOOL.map(c=>{const t=`<span class="n">${c[0]} ${c[1]}</span><small>${c[2]}</small>`,p=c[3].replace(/\D/g,''),z=c[4].replace(/\D/g,''),st='style="display:inline;padding:0;background:0;border:0"';return (p||z)?`<div class="sa">${t}<small>${p?`<a href="tel:${p}" ${st}><b>📞 ${esc(c[3])}</b></a> `:''}${z?`<a href="https://zalo.me/${z}" target="_blank" rel="noopener noreferrer" ${st}><b>💬 Zalo ${esc(c[4])}</b></a>`:''}</small></div>`:`<div class="sa">${t}<small>Liên hệ trực tiếp tại trường</small></div>`}).join('');
 renderH();
@@ -685,20 +688,26 @@ function g5start(){let n=0,e=0;$('#gb').innerHTML=`<p class="qn">Chạm lần l�
 document.querySelectorAll('.sg .opt').forEach(b=>b.onclick=()=>{if(+b.dataset.i==n){b.classList.add('dn');b.disabled=true;n++;$('#g5i').textContent=n<5?'Bước '+(n+1)+'/5':'';gsay(n<5?'Đúng rồi, bước tiếp theo!':'Hoàn thành'+(e?', sai '+e+' lần':' không sai lần nào')+'!','yay');if(n==5){$('#gb').insertAdjacentHTML('beforeend','<button class="btn d" id="g5r">Chơi lại</button>');$('#g5r').onclick=g5start}}else{e++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);gsay('Chưa phải bước này, thử lại nhé','sad')}});gsay('Sắp xếp đúng thứ tự nhé!')}
 
 /* ===== 5 NHIỆM VỤ THỰC TẾ + TIẾN ĐỘ THEO TÀI KHOẢN ===== */
-var TK=[["🔐","Bật xác thực 2 lớp","Mở phần bảo mật của Zalo, Facebook hoặc Gmail và bật xác thực 2 lớp (mã gửi về điện thoại hoặc ứng dụng xác thực)."],["🔑","Đổi mật khẩu mạnh","Đổi mật khẩu tài khoản quan trọng nhất sang mật khẩu dài, không trùng với tài khoản khác."],["🛡️","Kiểm tra quyền riêng tư","Vào cài đặt mạng xã hội: chuyển sang chế độ riêng tư, ẩn số điện thoại và ngày sinh với người lạ."],["👨‍👩‍👧","Kể cho người thân","Kể cho bố mẹ, ông bà hoặc bạn bè 1 chiêu lừa đảo em vừa học và cách phòng tránh."],["📵","Chặn và biết cách báo số lạ","Chặn 1 số lạ hoặc tin nhắn rác trên điện thoại, tập soạn tin LD [số] [nội dung] gửi 156 (chỉ gửi khi gặp tin thật sự lừa đảo)."]];
+var TK=[
+["🔐","Bật xác thực 2 lớp","Cách làm: (1) Mở Zalo, Facebook hoặc Gmail trên điện thoại. (2) Vào Cài đặt → Bảo mật (hoặc Mật khẩu và bảo mật). (3) Chọn Xác thực 2 lớp rồi bật lên, nhận mã qua tin nhắn hoặc ứng dụng xác thực.","Em đã bật xác thực 2 lớp cho tài khoản nào, làm theo những bước nào? Theo em, vì sao chỉ biết mật khẩu thì kẻ xấu vẫn chưa vào được tài khoản?"],
+["🔑","Đổi mật khẩu mạnh","Cách làm: (1) Chọn tài khoản quan trọng nhất của em. (2) Vào Cài đặt → Đổi mật khẩu. (3) Đặt mật khẩu dài từ 12 ký tự, có chữ hoa, chữ thường, số và ký hiệu, không trùng với tài khoản khác, không dùng ngày sinh hay tên em. Không viết mật khẩu mới vào ô bên dưới.","Em đã đổi mật khẩu cho tài khoản nào? Em đặt mật khẩu theo nguyên tắc nào (không ghi mật khẩu thật) và vì sao mật khẩu đó khó bị đoán?"],
+["🛡️","Kiểm tra quyền riêng tư","Cách làm: (1) Vào Cài đặt của Facebook hoặc Zalo. (2) Chuyển tài khoản sang chế độ riêng tư, chỉ bạn bè xem được bài đăng. (3) Ẩn số điện thoại, ngày sinh, trường học với người lạ. (4) Xem lại danh sách bạn bè, xóa người em không quen.","Em đã thay đổi những cài đặt riêng tư nào? Theo em, nếu để lộ số điện thoại, ngày sinh và trường học công khai thì kẻ lừa đảo có thể lợi dụng ra sao?"],
+["👨‍👩‍👧","Kể cho người thân","Cách làm: (1) Chọn 1 chiêu lừa đảo em vừa học trên trang này. (2) Kể cho bố mẹ, ông bà hoặc bạn bè nghe: kẻ xấu nói gì, dấu hiệu nhận biết và cách phòng tránh. (3) Hỏi xem họ đã từng gặp chiêu tương tự chưa.","Em đã kể cho ai, về chiêu lừa đảo nào? Hãy tóm tắt em đã giải thích những gì và người đó phản ứng thế nào."],
+["📵","Chặn và biết cách báo số lạ","Cách làm: (1) Chặn 1 số lạ hoặc tin nhắn rác trên điện thoại. (2) Tập soạn tin theo mẫu LD [số điện thoại lừa đảo] [nội dung] gửi 156, chỉ gửi thật khi gặp tin lừa đảo thật. (3) Ghi nhớ: nghi ngờ thì cúp máy, không bấm link, không đọc mã OTP.","Em đã chặn số hoặc tập báo cáo như thế nào? Nếu có số lạ gọi tự xưng là công an hoặc ngân hàng, em sẽ làm gì theo từng bước?"]];
 function pkey(){return 'sm_prog:'+(U?(U.em||U.name):'')}
 function tasksN(){const p=store.get(pkey())||{};return TK.filter((_,i)=>p[i]).length}
 function renderT(){const p=store.get(pkey())||{},n=tasksN(),pc=Math.round(n/5*100);
 $('#tpb').style.width=pc+'%';$('#tpt').textContent=n+'/5 · '+pc+'%';
-$('#tl').innerHTML=TK.map((t,i)=>{const d=p[i];return `<div class="tk5${d?' ok':''}"><b>${t[0]}</b><div><h3>${t[1]}</h3><p>${t[2]}</p>${d?`<p style="margin-top:6px">✅ Đã làm ngày ${esc(d.d)}: “${esc(d.n)}”</p><button class="btn gr" data-u="${i}">Bỏ đánh dấu</button>`:`<input maxlength="80" placeholder="Em đã làm gì? (ghi 1 câu)" data-n="${i}"><button class="btn d" data-t="${i}">Đánh dấu hoàn thành</button>`}</div></div>`}).join('');
+$('#tl').innerHTML=TK.map((t,i)=>{const d=p[i];return `<div class="tk5${d?' ok':''}"><b>${t[0]}</b><div><h3>${t[1]}</h3><p>${t[2]}</p><p class="tq">✍️ Câu hỏi tự luận: ${t[3]}</p>${d?`<p class="ta">✅ Đã làm ngày ${esc(d.d)}:<br>${esc(d.n).replace(/\n/g,'<br>')}</p><button class="btn gr" data-u="${i}">Bỏ đánh dấu</button>`:`<textarea rows="5" maxlength="800" placeholder="Viết câu trả lời của em (khoảng 3–5 câu, bằng lời của chính em)…" data-n="${i}"></textarea><small class="cc" data-c="${i}">0/800 ký tự · cần ít nhất 40 ký tự</small><br><button class="btn d" data-t="${i}">Nộp bài và đánh dấu hoàn thành</button>`}</div></div>`}).join('');
 const ps=store.get('sm_pass:'+(U?(U.em||U.name):''));
 $('#tcert').innerHTML=n<5?`<p class="qn">Hoàn thành thêm ${5-n} nhiệm vụ để mở chứng nhận.</p>`:ps?'<button class="btn d" id="tc1">🎓 Tải chứng nhận PNG</button><button class="btn d" id="tc2" style="background:var(--b4)">🖨️ In chứng nhận</button>':'<p class="qn">Bạn đã xong 5/5 nhiệm vụ! Làm bài trắc nghiệm và đạt từ 6/10 để nhận chứng nhận.</p>';
 if($('#tc1')){$('#tc1').onclick=()=>cert(false,ps);$('#tc2').onclick=()=>cert(true,ps)}}
 $('#tl').onclick=e=>{const b=e.target.closest('button');if(!b||!U)return;const p=store.get(pkey())||{};
-if(b.dataset.t!=null){const i=b.dataset.t,v=$('#tl input[data-n="'+i+'"]').value.trim();if(v.length<5)return alert('Hãy ghi 1 câu em đã làm nhé.');p[i]={d:today(),n:v}}
+if(b.dataset.t!=null){const i=b.dataset.t,v=$('#tl textarea[data-n="'+i+'"]').value.trim();if(v.length<40)return alert('Hãy viết câu trả lời đầy đủ hơn (ít nhất 40 ký tự, khoảng 3–5 câu) nhé.');p[i]={d:today(),n:v}}
 else if(b.dataset.u!=null)delete p[b.dataset.u];else return;
 store.set(pkey(),p);renderT()};
 if(U)renderT();
+$('#tl').oninput=e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const c=$('#tl small[data-c="'+t.dataset.n+'"]');if(c)c.textContent=t.value.trim().length+'/800 ký tự · cần ít nhất 40 ký tự'};
 
 $('#burger').onclick=()=>$('#links').classList.toggle('show');
 document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('show'));
