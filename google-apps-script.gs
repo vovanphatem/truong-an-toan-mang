@@ -1,16 +1,58 @@
 // Dán vào Google Apps Script của một Google Sheets thuộc tài khoản giáo viên.
-const KEY = 'DOI-MA-NAY'; // mã giáo viên dùng để xem kết quả trên trang. HÃY ĐỔI
+// Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
+const KEY = 'PT-2KER-T7VG-ELGK'; // mã giáo viên dùng để xem kết quả trên trang. Chỉ giáo viên được biết
 const q = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
+const out = s => ContentService.createTextOutput(s);
+
 function doPost(e) {
+  if (!e.postData || e.postData.contents.length > 20000) return out('too big');
   const r = JSON.parse(e.postData.contents);
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sh.getLastRow() == 0) sh.appendRow(['Thời gian','Họ tên','Lớp','Điểm','Tổng câu','Xếp loại','Ngày','Tài khoản','Vai trò']);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  // Tiến độ học: mỗi tài khoản 1 dòng, cập nhật liên tục
+  if (r.k == 'prog') {
+    const s = r.snap || {};
+    const key = String(s.key || '').slice(0, 100);
+    if (!key) return out('no key');
+    const sh = ss.getSheetByName('TienDo') || ss.insertSheet('TienDo');
+    if (sh.getLastRow() == 0) sh.appendRow(['Cập nhật', 'Tài khoản', 'Họ tên', 'Vai trò', 'Tiến độ %', 'Vị trí gần nhất', 'Dữ liệu (JSON)']);
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      let row = -1;
+      const n = sh.getLastRow() - 1;
+      if (n > 0) {
+        const vals = sh.getRange(2, 2, n, 1).getValues();
+        for (let i = 0; i < n; i++) if (String(vals[i][0]) === key) { row = i + 2; break; }
+      }
+      const g = s.pg || {};
+      const rec = [new Date(), q(key), q(String(s.name || '').slice(0, 60)), q(s.role || 'HS'), Number(g.pct) || 0, q(String(g.l || '').slice(0, 120)), JSON.stringify(s)];
+      if (row > 0) sh.getRange(row, 1, 1, 7).setValues([rec]); else sh.appendRow(rec);
+    } finally { lock.releaseLock(); }
+    return out('ok');
+  }
+
+  // Kết quả trắc nghiệm (như cũ)
+  const sh = ss.getSheets()[0];
+  if (sh.getLastRow() == 0) sh.appendRow(['Thời gian', 'Họ tên', 'Lớp', 'Điểm', 'Tổng câu', 'Xếp loại', 'Ngày', 'Tài khoản', 'Vai trò']);
   sh.appendRow([new Date(), q(r.n), q(r.c), r.s, r.t, q(r.r), q(r.d), q(r.u), q(r.o)]);
-  return ContentService.createTextOutput('ok');
+  return out('ok');
 }
+
 function doGet(e) {
-  const out = ContentService.createTextOutput().setMimeType(ContentService.MimeType.JSON);
-  if (e.parameter.key !== KEY) return out.setContent(JSON.stringify({error: 'key'}));
-  const v = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getDataRange().getValues().slice(1);
-  return out.setContent(JSON.stringify(v.map(x => ({n:x[1],c:x[2],s:x[3],t:x[4],r:x[5],d:x[6],u:x[7],o:x[8]}))));
+  const res = ContentService.createTextOutput().setMimeType(ContentService.MimeType.JSON);
+  if (e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  if (e.parameter.type == 'prog') {
+    const sh = ss.getSheetByName('TienDo');
+    if (!sh || sh.getLastRow() < 2) return res.setContent('[]');
+    const v = sh.getRange(2, 7, sh.getLastRow() - 1, 1).getValues();
+    const arr = [];
+    v.forEach(x => { try { arr.push(JSON.parse(x[0])); } catch (err) {} });
+    return res.setContent(JSON.stringify(arr));
+  }
+
+  const v = ss.getSheets()[0].getDataRange().getValues().slice(1);
+  return res.setContent(JSON.stringify(v.map(x => ({ n: x[1], c: x[2], s: x[3], t: x[4], r: x[5], d: x[6], u: x[7], o: x[8] }))));
 }

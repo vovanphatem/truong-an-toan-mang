@@ -33,3 +33,24 @@ VIDEO YOUTUBE ĐÃ XÁC MINH (đã mở được trang video, đúng tiêu đề
 - Mã QR (Quishing): https://www.youtube.com/watch?v=mk8wsoZN0S8 (Báo Nhân Dân)
 Chưa nhúng được video: trúng thưởng (trang video VTV, không có mã nhúng YouTube nên hiện nút "Xem video bản tin trên VTV"), nạp game (bài VOV, chỉ có chữ), link bình chọn (bài VTV, chỉ có chữ). Cả 3 hiện link bản tin tham khảo, không dùng video giả.
 Ứng viên chưa xác minh được (YouTube chặn kiểm tra): trúng thưởng https://www.youtube.com/watch?v=mEg1NwVe7JU ; nạp game https://www.youtube.com/watch?v=Dp88zLPRoio . Hãy tự mở kiểm tra rồi dán vào const VIDEOS nếu đúng.
+
+
+ĐĂNG KÝ VÀ BÁO CÁO (bản mới)
+- Đăng ký có 2 nút chọn: Học sinh / Giáo viên. Chọn Giáo viên thì phải nhập mã giáo viên (CFG.TCODE).
+- Học sinh: mục "5 nhiệm vụ thực tế" có khung "Báo cáo tiến trình của em" với nút tải CSV và in / lưu PDF (trắc nghiệm, 5 nhiệm vụ cùng câu trả lời tự luận, điều kiện chứng nhận).
+- Giáo viên: "Khu vực giáo viên" có bảng "Tiến trình học sinh" và nút tải CSV / in PDF cả lớp (gồm câu trả lời tự luận 5 nhiệm vụ), cùng bảng kết quả trắc nghiệm như trước.
+- Lưu ý: dữ liệu lưu theo trình duyệt của từng thiết bị. Giáo viên chỉ thấy học sinh đã đăng nhập trên cùng thiết bị. Muốn gom nhiều máy phải dùng Google Sheet hoặc Supabase.
+
+TIẾN ĐỘ HỌC (ghi nhận tự động)
+- Mỗi thao tác của học sinh được ghi ngay vào trình duyệt: xem thẻ lừa đảo (Nhiệm vụ 1), trả lời tình huống (2), hoàn thành trắc nghiệm (3), chơi mini game (4), xem phần xử lý khi bị lừa (5) và 5 nhiệm vụ thực tế. Mất điện hay tắt máy thì đăng nhập lại vẫn còn tiến độ.
+- Tiến độ tổng % = trung bình 10 phần (5 nhiệm vụ học + 5 nhiệm vụ thực tế), có tính phần dở dang (ví dụ xem 3/11 thẻ = 27%).
+- Tài khoản giáo viên thấy bảng "Tiến độ học sinh": % từng em, đang ở phần nào, hoạt động lần cuối, chi tiết từng phần, tự cập nhật mỗi 3 giây. Tải CSV hoặc in PDF cả lớp.
+- Giới hạn: dữ liệu theo từng thiết bị. Muốn xem học sinh ở máy khác phải nối Google Sheet.
+
+XEM TIẾN ĐỘ HỌC SINH Ở MÁY KHÁC (Google Sheet) - làm 1 lần
+1. Tạo Google Sheets mới bằng tài khoản giáo viên > Tiện ích mở rộng > Apps Script.
+2. Xóa mã cũ, dán toàn bộ file google-apps-script.gs (bản mới đã có phần tiến độ). Đổi dòng KEY thành mã riêng.
+3. Triển khai > Ứng dụng web: Thực thi bằng "Tôi", quyền truy cập "Bất kỳ ai". Cho phép quyền khi Google hỏi. Copy link (.../exec).
+4. Mở index.html, tìm "const CFG=", dán link vào SHEET:'...'. Đưa lại lên Vercel.
+5. Từ đó mỗi thao tác của học sinh tự gửi về trang tính "TienDo" (mỗi tài khoản 1 dòng). Giáo viên đăng nhập, mở Khu vực giáo viên, bấm "Tải tiến độ từ Google Sheet", nhập KEY. Sau đó trang tự cập nhật mỗi 10 giây.
+Nếu đã dán bản Apps Script cũ thì phải dán lại bản mới và Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới.
