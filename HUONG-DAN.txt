@@ -54,3 +54,26 @@ XEM TIẾN ĐỘ HỌC SINH Ở MÁY KHÁC (Google Sheet) - làm 1 lần
 4. Mở index.html, tìm "const CFG=", dán link vào SHEET:'...'. Đưa lại lên Vercel.
 5. Từ đó mỗi thao tác của học sinh tự gửi về trang tính "TienDo" (mỗi tài khoản 1 dòng). Giáo viên đăng nhập, mở Khu vực giáo viên, bấm "Tải tiến độ từ Google Sheet", nhập KEY. Sau đó trang tự cập nhật mỗi 10 giây.
 Nếu đã dán bản Apps Script cũ thì phải dán lại bản mới và Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới.
+
+==== BỔ SUNG THEO FILE "ĐIỀU CHỈNH" ====
+1) Khảo sát trước/sau: nút "Khảo sát trước học" và "Khảo sát sau học" mở thẳng bộ 10 câu (thang 1–5) ngay trên web,
+   dùng chung một mảng SURVEY_QUESTIONS, ghép cặp theo tài khoản đăng nhập (studentId). Lưu: studentId, stage (pre/post),
+   answers[10], avgScore, submittedAt.
+2) Nhãn "bẫy tâm lý" (THAM, SỢ, VỘI, THƯƠNG) hiện ngay trên phần giải thích ở Tình huống tương tác và game "Săn lừa đảo".
+3) Tự luận 5 nhiệm vụ thực tế: chặn ký tự lặp, gõ bừa (asdf, qwerty, test), kiểm tra độ đa dạng từ và từ khóa theo từng nhiệm vụ.
+4) (Chỉ khi bật INWEB_SURVEY:true trong CFG) Thống kê nghiên cứu: nút "🔒 Thống kê nghiên cứu (GV)" ở chân trang. Mật khẩu mặc định: phutan2026 (muốn đổi, nhờ người
+   làm web tạo lại giá trị STPW trong index.html). Tài khoản giáo viên đang đăng nhập thì mở thẳng, không hỏi mật khẩu.
+   Bảng gồm: số học sinh ghép đủ cặp (THCS/THPT), X_trước → X_sau và mức tăng Δ, tỷ lệ hoàn thành 5 nhiệm vụ + trắc nghiệm ≥ 6/10,
+   và nút "Xuất CSV tổng hợp" (UTF-8 BOM, mở thẳng bằng Excel).
+5) Dữ liệu khảo sát mặc định lưu trên TỪNG MÁY. Muốn gom từ nhiều điện thoại về một nơi: dán lại file google-apps-script.gs
+   mới vào Apps Script, triển khai lại, điền link vào CFG.SHEET trong index.html. Dữ liệu sẽ nằm ở trang tính "KhaoSat".
+
+==== CHẾ ĐỘ KHẢO SÁT HIỆN TẠI ====
+Mặc định CFG.INWEB_SURVEY=false: hai nút "Khảo sát trước/sau" mở Google Form (FORM_PRE, FORM_POST); câu trả lời tự về
+tài khoản Google của giáo viên (tab "Câu trả lời" -> liên kết với Google Sheets). Muốn dùng khảo sát 10 câu trong web
+kèm thống kê ghép cặp: đổi INWEB_SURVEY:true và điền CFG.SHEET (xem mục 5 phía trên).
+
+==== ĐÃ BẬT GỬI VỀ GOOGLE SHEET ====
+CFG.SHEET đã điền link Apps Script, CFG.INWEB_SURVEY=true. Học sinh làm khảo sát/nhiệm vụ/trắc nghiệm ở máy nào cũng gửi về Sheet.
+Giáo viên đăng nhập trên web -> Khu vực giáo viên (hoặc nút "Thống kê nghiên cứu") -> "Tải từ Google Sheet" -> nhập mã KEY.
+Kiểm tra nhanh: mở  <link Apps Script>?key=<KEY>&type=survey  trên trình duyệt, thấy [] hoặc danh sách là chạy tốt.

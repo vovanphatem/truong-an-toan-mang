@@ -1,6 +1,6 @@
 // Dán vào Google Apps Script của một Google Sheets thuộc tài khoản giáo viên.
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
-const KEY = 'PT-2KER-T7VG-ELGK'; // mã giáo viên dùng để xem kết quả trên trang. Chỉ giáo viên được biết
+const KEY = 'PT-0E2E-06BA-9A77'; // mã giáo viên dùng để xem kết quả trên trang. Chỉ giáo viên được biết
 const q = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
 const out = s => ContentService.createTextOutput(s);
 
@@ -32,6 +32,29 @@ function doPost(e) {
     return out('ok');
   }
 
+  // Khảo sát trước/sau (10 câu): mỗi học sinh + giai đoạn 1 dòng, ghép cặp theo Tài khoản
+  if (r.k == 'survey') {
+    const v = r.rec || {};
+    const id = String(v.studentId || '').slice(0, 100), st = v.stage == 'post' ? 'post' : 'pre';
+    if (!id || !Array.isArray(v.answers) || v.answers.length != 10) return out('bad');
+    const sh = ss.getSheetByName('KhaoSat') || ss.insertSheet('KhaoSat');
+    if (sh.getLastRow() == 0) sh.appendRow(['Cập nhật', 'Tài khoản', 'Giai đoạn', 'Họ tên', 'Cấp', 'Lớp', 'Điểm TB', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Số NV thực tế', 'Đạt trắc nghiệm', 'Dữ liệu (JSON)']);
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      let row = -1;
+      const n = sh.getLastRow() - 1;
+      if (n > 0) {
+        const vals = sh.getRange(2, 2, n, 2).getValues();
+        for (let i = 0; i < n; i++) if (String(vals[i][0]) === id && String(vals[i][1]) === st) { row = i + 2; break; }
+      }
+      const a = v.answers.map(x => Math.max(1, Math.min(5, Number(x) || 1)));
+      const rec = [new Date(), q(id), st, q(String(v.name || '').slice(0, 60)), v.level == 't' ? 'THPT' : 'THCS', q(String(v.cls || '').slice(0, 10)), Number(v.avgScore) || 0].concat(a, [Number(v.nt) || 0, v.pass ? 'Có' : 'Chưa', JSON.stringify(v)]);
+      if (row > 0) sh.getRange(row, 1, 1, rec.length).setValues([rec]); else sh.appendRow(rec);
+    } finally { lock.releaseLock(); }
+    return out('ok');
+  }
+
   // Kết quả trắc nghiệm (như cũ)
   const sh = ss.getSheets()[0];
   if (sh.getLastRow() == 0) sh.appendRow(['Thời gian', 'Họ tên', 'Lớp', 'Điểm', 'Tổng câu', 'Xếp loại', 'Ngày', 'Tài khoản', 'Vai trò']);
@@ -48,6 +71,15 @@ function doGet(e) {
     const sh = ss.getSheetByName('TienDo');
     if (!sh || sh.getLastRow() < 2) return res.setContent('[]');
     const v = sh.getRange(2, 7, sh.getLastRow() - 1, 1).getValues();
+    const arr = [];
+    v.forEach(x => { try { arr.push(JSON.parse(x[0])); } catch (err) {} });
+    return res.setContent(JSON.stringify(arr));
+  }
+
+  if (e.parameter.type == 'survey') {
+    const sh = ss.getSheetByName('KhaoSat');
+    if (!sh || sh.getLastRow() < 2) return res.setContent('[]');
+    const v = sh.getRange(2, 20, sh.getLastRow() - 1, 1).getValues();
     const arr = [];
     v.forEach(x => { try { arr.push(JSON.parse(x[0])); } catch (err) {} });
     return res.setContent(JSON.stringify(arr));
