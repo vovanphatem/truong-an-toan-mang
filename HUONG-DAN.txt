@@ -1,6 +1,6 @@
 CẤU HÌNH NHANH (mở index.html, tìm "const CFG=")
 - FORM_PRE / FORM_POST / FORM_RESULTS: dán liên kết Google Forms (docs.google.com/forms/... hoặc forms.gle/...). Để trống thì nút khảo sát tự ẩn.
-- TCODE: mã đăng ký tài khoản giáo viên (mặc định PHUTAN-GV, HÃY ĐỔI). Chỉ là chế độ thử nghiệm trên trình duyệt; muốn bảo mật thật hãy dùng Supabase (điền URL, KEY) và gán app_metadata.role = "teacher" cho tài khoản giáo viên.
+- TCODE: mã đăng ký tài khoản giáo viên (mặc định GV-8DF0-AA66, HÃY ĐỔI). Chỉ là chế độ thử nghiệm trên trình duyệt; muốn bảo mật thật hãy dùng Supabase (điền URL, KEY) và gán app_metadata.role = "teacher" cho tài khoản giáo viên.
 - SHOW_SCH: false để ẩn "Kênh hỗ trợ trong nhà trường". Điền số điện thoại/Zalo trong mảng SCHOOL để hiện nút gọi.
 - VID: gắn video thật cho từng tình huống (0-10), ví dụ VID[1]='https://www.youtube-nocookie.com/embed/MÃ_VIDEO' hoặc '/video/ngan-hang.mp4'. Chưa gắn thì hiện video hoạt hình minh họa 4 cảnh.
 - Kết quả trắc nghiệm lưu theo từng thiết bị; muốn gom về một nơi hãy điền CFG.SHEET (Google Apps Script).
@@ -77,3 +77,42 @@ kèm thống kê ghép cặp: đổi INWEB_SURVEY:true và điền CFG.SHEET (xe
 CFG.SHEET đã điền link Apps Script, CFG.INWEB_SURVEY=true. Học sinh làm khảo sát/nhiệm vụ/trắc nghiệm ở máy nào cũng gửi về Sheet.
 Giáo viên đăng nhập trên web -> Khu vực giáo viên (hoặc nút "Thống kê nghiên cứu") -> "Tải từ Google Sheet" -> nhập mã KEY.
 Kiểm tra nhanh: mở  <link Apps Script>?key=<KEY>&type=survey  trên trình duyệt, thấy [] hoặc danh sách là chạy tốt.
+
+
+==== CẬP NHẬT THEO GÓP Ý CÔ VY VÀ FILE "KHO 30 TÌNH HUỐNG" / "4 HẠNG MỤC" ====
+1) Tình huống tương tác: kho 30 tình huống (15 THCS + 15 THPT). Mỗi lượt 6 tình huống ngẫu nhiên, ưu tiên tình huống
+   học sinh chưa gặp; có nút lọc THCS/THPT. Đã đổi 4 tình huống nhắc acc/game (THCS 1, 8, 10, 13) sang nội dung không
+   liên quan game, theo yêu cầu bỏ nội dung acc game.
+2) Khảo sát: bỏ các nút ở 3 bước đầu trang và ở mục trắc nghiệm. Chỉ còn 1 thẻ "Khảo sát trước" ở đầu hành trình
+   và 1 thẻ "Khảo sát sau" cuối 5 nhiệm vụ thực tế (khóa cho tới khi xong 5/5). Có câu dẫn cho từng thẻ.
+   Sau khi nộp khảo sát sau, học sinh thấy điểm hành vi trước -> sau.
+3) 5 nhiệm vụ thực tế làm được trên điện thoại hoặc máy tính; học sinh phải chọn thiết bị đã dùng (lưu trường dv).
+   Nhiệm vụ 5 thêm bước tra cứu website lừa đảo tại tinnhiemmang.vn/website-lua-dao.
+4) Thống kê GV: thêm biểu đồ thanh Trước - Sau và khung "Cơ sở khoa học hành vi".
+5) MÃ ĐĂNG KÝ GIÁO VIÊN MỚI (CFG.TCODE): GV-8DF0-AA66  (mã cũ PHUTAN-GV không còn dùng được). Không đăng mã này lên nhóm học sinh.
+
+==== KHO 42 TÌNH HUỐNG, CÓ DẪN NGUỒN VTV ====
+Đã thêm 12 tình huống (6 THCS + 6 THPT), nâng kho lên 42 (21 THCS + 21 THPT). Tổng 13 tình huống có dòng "📺 Nguồn: VTV.vn"
+kèm đường link bài gốc, hiện ngay dưới phần giải thích. Các bài VTV đã dùng:
+ - 01/08/2026  Công an cảnh báo hàng loạt chiêu lừa nhắm vào tân sinh viên mùa nhập học
+ - 28/08/2026  Cho thuê tài khoản ngân hàng, nhiều sinh viên thành “mắt xích” đường dây rửa tiền
+ - 20/07/2026  Cảnh giác thủ đoạn giả mạo tuyển sinh trên không gian mạng
+ - 17/07/2026  Mùa tuyển sinh, phụ huynh cảnh giác cuộc gọi giả mạo yêu cầu cung cấp mã định danh
+ - VTV Chuyển động 24h: Cảnh báo giả mạo cán bộ ngân hàng “hỗ trợ hoàn tiền” (vtvgo.vn/watch/4k0D)
+Muốn thêm tình huống: thêm một mục vào mảng SN trong index.html theo mẫu {lv:'c'|'t', t:'nhãn bẫy', who, msg, q, o:[[chữ,1|0,giải thích],...], src:{n,t,u,d}}.
+Khi đăng lại nội dung từ VTV.vn, luôn ghi rõ nguồn và dẫn link bài gốc như hiện tại.
+
+==== KHO 55 TÌNH HUỐNG, CÓ VIDEO CỦA VTV ====
+Kho nay có 55 tình huống (28 THCS + 27 THPT); 20 tình huống có dẫn bài VTV, 9 tình huống có video.
+Video do kênh VTV24 (chương trình Chuyển động 24h, phát sóng VTV1) đăng trên YouTube. Bấm "▶ Xem video" để phát ngay trong trang
+(nhúng youtube-nocookie); nếu video không phát được thì bấm "Mở trên YouTube" ngay dưới thẻ. Video đã dùng (mã YouTube):
+ - m54G5C3PK_k  Cảnh báo thủ đoạn bắt cóc trực tuyến nhắm vào học sinh, sinh viên
+ - 6V2nnknFtTE  "Bẫy lừa đảo" từ dịch vụ tư vấn du học, chưa đi đã bị lừa mất tiền
+ - n-0cu7NsYhs  Cảnh báo lừa đảo "Học kỳ quân đội" dành cho trẻ em
+ - TDNJntmN3fg  Cảnh báo thủ đoạn lừa đảo "hỗ trợ Tết"
+ - J62wRimJoHI  Lừa đảo trực tuyến, mất sạch hàng trăm triệu mới biết bị lừa
+ - QjY7ObO8M-c  Nhiều "Bẫy lừa" qua ví điện tử
+ - Link VTVgo (mở trang VTV): vtvgo.vn/watch/4k0D  Cảnh báo giả mạo cán bộ ngân hàng "hỗ trợ hoàn tiền"
+Bài VTV mới dùng thêm: Cảnh báo lừa đảo việc làm thêm dịp hè (23/05/2025); Tuyển cộng tác viên online để lừa đảo có thể bị xử lý hình sự
+(VTV Money, 10/03/2026); Lừa đảo trực tuyến: Cái bẫy đã biết rõ nhưng vẫn mắc phải (22/05/2025).
+Thêm video vào tình huống: thêm trường yt:{id:'MÃ_11_KÝ_TỰ',t:'Tên video'} vào mục tình huống trong mảng SN (index.html).
