@@ -149,3 +149,12 @@ nộp nhiệm vụ khác đều không mất. Nháp tự xóa sau khi nộp thà
 Để đúng cam kết "ẩn danh khi phân tích": file CSV xuất từ khu vực Thống kê nay dùng MÃ ẨN DANH (HS-xxxxxx), không còn email và họ tên.
 Lưu ý: dữ liệu gốc trong Google Sheet vẫn có tên tài khoản, nên chỉ giáo viên được giữ quyền truy cập Sheet.
 Số hiệu đã kiểm: Thông tư 02/2025/TT-BGDĐT (Khung năng lực số cho người học) và Luật 91/2025/QH15. "CV 6206" trong file Word chưa kiểm chứng được nên chưa đưa lên web.
+
+==== CÁCH ĐƯA BẢN MỚI LÊN VERCEL VÀ KIỂM TRA ====
+Vercel KHÔNG nhận trực tiếp file .zip. Giải nén safe-school-fixed.zip ra một thư mục rồi: (a) vào vercel.com, mở dự án, kéo thả CẢ THƯ MỤC
+vừa giải nén vào trang tạo bản triển khai mới, hoặc (b) nếu dự án nối GitHub thì chép đè các tệp rồi commit/push.
+Sau khi triển khai xong, mở web và nhấn Ctrl+F5 (điện thoại: tải lại hoặc mở tab ẩn danh). Kéo xuống CUỐI TRANG: dòng
+"Phiên bản web: 29/11/2026" cho biết web đang chạy đúng bản mới.
+Nhiều phần (Nhận diện, Tình huống, Trắc nghiệm, Nhiệm vụ) chỉ hiện SAU KHI ĐĂNG NHẬP.
+
+Góp ý cô Vy: nút lọc ở phần Tình huống tương tác chỉ ghi "Tất cả / THCS / THPT", không ghi số lượng tình huống.

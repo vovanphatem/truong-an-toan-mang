@@ -306,7 +306,7 @@ h2[data-m]::after{background:var(--acc)}
 <section id="tinhhuong" style="background:#fff"><div class="wrap rv">
 <h2 data-m="🎯 Nhiệm vụ 2">Tình huống tương tác</h2><p style="font-size:.82rem;font-weight:700;color:#c2410c;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM1, ATM2 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Đặt mình vào vai nhân vật, dù em đang dùng điện thoại hay máy tính. Mỗi lượt có 6 tình huống ngẫu nhiên lấy từ kho tình huống theo cấp học, nhiều tình huống dựa trên tin và video do VTV đăng tải (xem video ngay trong trang hoặc bấm vào nguồn để đọc bài gốc). Chọn cách xử lý và xem điều gì xảy ra.</p>
-<div class="chips" id="schips"><button class="on" data-f="">Tất cả</button><button data-f="c">THCS (lớp 6–9)</button><button data-f="t">THPT (lớp 10–12)</button></div>
+<div class="chips" id="schips"><button class="on" data-f="">Tất cả</button><button data-f="c">THCS</button><button data-f="t">THPT</button></div>
 <div class="stage">
 <div class="phone"><div class="screen" id="screen"></div></div>
 <div><div class="prog"><i id="sprog"></i></div><div id="svid"></div><div id="sq"></div><div class="opts" id="sopts"></div><div class="fb" id="sfb"></div><div id="snext"></div></div>
@@ -366,7 +366,7 @@ h2[data-m]::after{background:var(--acc)}
 <div class="ov" id="sv"><div class="md" style="max-width:640px"><button class="x" id="svx" aria-label="Đóng">✕</button><div id="svb"></div></div></div>
 <div class="ov" id="st"><div class="md" style="max-width:760px"><button class="x" id="stx" aria-label="Đóng">✕</button><div id="stb"></div></div></div>
 <footer><img class="lgo" alt="Logo Trường THCS và THPT Phú Tân" width="56" height="56" style="border-radius:50%;margin-bottom:8px"><br>Trường THCS và THPT Phú Tân, An Giang<br>Chương trình “Trường học an toàn trên không gian mạng”
-<div class="ft"><div><b>Giáo viên hướng dẫn</b>Lê Nguyễn Tuyết Minh</div><div class="r"><b>Học sinh thực hiện</b>Võ Văn Phát Em</div></div><p style="margin-top:16px"><button type="button" id="stbtn" class="stl">🔒 Thống kê nghiên cứu (GV)</button></p></footer>
+<div class="ft"><div><b>Giáo viên hướng dẫn</b>Lê Nguyễn Tuyết Minh</div><div class="r"><b>Học sinh thực hiện</b>Võ Văn Phát Em</div></div><p style="margin-top:16px"><button type="button" id="stbtn" class="stl">🔒 Thống kê nghiên cứu (GV)</button></p><p id="ver" style="margin-top:10px;font-size:.75rem;opacity:.65"></p></footer>
 
 <div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mt">
 <button class="x" id="mx" aria-label="Đóng">✕</button>
@@ -610,7 +610,6 @@ $('#nx').onclick=()=>{si++;si<snPool.length?loadS():endS()}})}
 function endS(){$('#svid').innerHTML='';$('#sprog').style.width='100%';$('#screen').innerHTML='<div style="margin:auto;text-align:center"><div style="font-size:4rem">🏅</div><p style="font-weight:700;color:var(--b4);margin-top:8px">Hoàn thành lượt luyện tập!</p></div>';
 $('#sq').innerHTML=`<h3>Bạn xử lý đúng ${sc}/${snPool.length} tình huống</h3><p style="margin:6px 0">${sc==snPool.length?'Quá xuất sắc, bạn đã nhận diện đúng tất cả các bẫy tâm lý!':'Hãy thử lượt mới với bộ tình huống khác để rèn phản xạ vững hơn nhé.'}</p>`;
 $('#sopts').innerHTML='';$('#sfb').className='fb';$('#snext').innerHTML='<button class="btn d" id="rs">Luyện bộ tình huống mới</button>';$('#rs').onclick=initS}
-(()=>{const c=l=>SN.filter(x=>x.lv==l).length,bs=document.querySelectorAll('#schips button');bs[0].textContent='Tất cả ('+SN.length+' tình huống)';bs[1].textContent='THCS ('+c('c')+' tình huống)';bs[2].textContent='THPT ('+c('t')+' tình huống)'})();
 document.querySelectorAll('#schips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#schips button').forEach(x=>x.classList.toggle('on',x==b));snLv=b.dataset.f;initS()});
 
 const Q=[
@@ -762,6 +761,7 @@ g1intro();
 function pvr(){const s=SN[Math.random()*SN.length|0];$('#pv').innerHTML=`<h3 style="color:var(--b4);margin-bottom:14px">👀 Học thử miễn phí</h3><div class="grid">${cardH(0)}${cardH(1)}</div><div class="gt" style="margin-top:20px;grid-template-columns:1fr;text-align:left"><div><b>${s.who}</b><div class="msg" style="margin:10px 0">${s.msg}</div><p>${s.q}</p><div class="opts" id="pvo">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="fb" id="pvf"></div></div></div>`;bindC($('#pv'));
 $('#pvo').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=s.o[b.dataset.i];$('#pvo').querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add(o[1]?'ok':'bad');$('#pvf').innerHTML=`<b class="rs" style="color:${o[1]?'var(--ok)':'var(--bad)'}">${o[1]?'✅ Chính xác!':'❌ Chưa đúng'}</b>`+tagH(s,o[1])+o[2]+srcH(s)+' <b>Đăng nhập để học tiếp thêm '+(SN.length-1)+' tình huống nữa!</b>';$('#pvf').className='fb show '+(o[1]?'g':'r')})}
 pvr();initS();
+setTimeout(()=>{try{$('#ver').textContent='Phiên bản web: 29/11/2026'}catch(e){}},0);
 const SCHOOL=[["🏫","Ban Giám hiệu","Báo cáo sự việc nghiêm trọng cần nhà trường can thiệp","0296 3827 265",""],["🎽","Đoàn trường","Đồng hành, hỗ trợ và phản ánh giúp học sinh","0333 703 444",""],["🚩","Liên đội","Hỗ trợ học sinh THCS, nhận phản ánh và đồng hành cùng các em","0986 442 215",""],["💙","Tổ tư vấn tâm lý học đường","Lắng nghe, chia sẻ khi bạn lo lắng hoặc bị bắt nạt","",""],["👩‍🏫","Giáo viên chủ nhiệm","Người đầu tiên bạn nên báo khi gặp sự cố trên mạng","",""]]; // [biểu tượng, tên, mô tả, số điện thoại, số Zalo]
 $('#schw').hidden=!CFG.SHOW_SCH;
 $('#sch').innerHTML=SCHOOL.map(c=>{const t=`<span class="n">${c[0]} ${c[1]}</span><small>${c[2]}</small>`,p=c[3].replace(/\D/g,''),z=c[4].replace(/\D/g,''),st='style="display:inline;padding:0;background:0;border:0"';return (p||z)?`<div class="sa">${t}<small>${p?`<a href="tel:${p}" ${st}><b>📞 ${esc(c[3])}</b></a> `:''}${z?`<a href="https://zalo.me/${z}" target="_blank" rel="noopener noreferrer" ${st}><b>💬 Zalo ${esc(c[4])}</b></a>`:''}</small></div>`:`<div class="sa">${t}<small>Liên hệ trực tiếp tại trường</small></div>`}).join('');
