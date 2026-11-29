@@ -116,3 +116,36 @@ Video do kênh VTV24 (chương trình Chuyển động 24h, phát sóng VTV1) đ
 Bài VTV mới dùng thêm: Cảnh báo lừa đảo việc làm thêm dịp hè (23/05/2025); Tuyển cộng tác viên online để lừa đảo có thể bị xử lý hình sự
 (VTV Money, 10/03/2026); Lừa đảo trực tuyến: Cái bẫy đã biết rõ nhưng vẫn mắc phải (22/05/2025).
 Thêm video vào tình huống: thêm trường yt:{id:'MÃ_11_KÝ_TỰ',t:'Tên video'} vào mục tình huống trong mảng SN (index.html).
+
+==== PHẦN "NHẬN DIỆN CÁC KIỂU LỪA ĐẢO": 20 THẺ, NHIỀU THẺ TỪ VTV ====
+Đã thêm 10 thẻ mới (từ 10 lên 20 thẻ), mỗi thẻ có Tình huống, Nguyên nhân, Hậu quả, Cách khắc phục:
+ Bắt cóc online; Giả mạo tuyển sinh, nhập học; Lừa thuê phòng trọ, đặt cọc; Cho thuê, mở tài khoản ngân hàng;
+ Lừa việc làm thêm dịp hè; Lừa tư vấn du học, học bổng; Lừa "hỗ trợ", quà tặng dịp lễ Tết;
+ Quảng cáo trại hè "Học kỳ quân đội"; Bẫy lừa qua ví điện tử; Mạo danh xin mã định danh.
+Thẻ có video VTV24 (bấm ▶ phát ngay trong trang): Bắt cóc online, Tư vấn du học, Hỗ trợ Tết, Học kỳ quân đội, Ví điện tử.
+Thẻ có khung "📰 Tin tham khảo từ VTV" kèm link bài gốc: Giả danh công an, Việc nhẹ lương cao, Giả mạo người quen, Bắt cóc online,
+ Giả mạo tuyển sinh, Thuê phòng trọ, Tài khoản ngân hàng, Việc làm thêm dịp hè, Mã định danh.
+Thêm thẻ mới: nối thêm 1 mục vào các mảng SC, LV, DT, SCN, GR (index.html); video thêm vào YTV, bài báo thêm vào ARTL theo số thứ tự thẻ.
+
+==== BỔ SUNG NGUỒN VTV CHO 4 THẺ NHẬN DIỆN CŨ ====
+ - Việc nhẹ lương cao: video VTV24 "Tuyển cộng tác viên bán hàng, chốt đơn online - Bẫy lừa đảo tinh vi chiếm đoạt 10.000 tỷ đồng" (phát ngay trong thẻ),
+   video VTV Digital "Tân sinh viên và cạm bẫy việc nhẹ, lương cao" (link) và 4 bài VTV.
+ - Chiếm tài khoản qua link bình chọn: 3 bài VTV (bình chọn giúp cô giáo dịp 20/11; chiếm Zalo dùng AI giả giọng người thân; link chia sẻ đề thi, tài liệu ôn tập).
+ - Kết bạn người lạ, bắt nạt mạng: 4 bài VTV (làm quen qua mạng dụ gọi video tống tiền; sập bẫy tình ảo; kết bạn trên mạng sập bẫy tống tiền;
+   kẻ xấu dụ dỗ nữ sinh ở lớp học trực tuyến).
+ - Lừa đầu tư, tài chính ảo: video VTV24 "Cảnh báo tình trạng lừa đảo đa cấp thông qua tiền ảo" và 3 bài VTV (gồm VTV8).
+Các thẻ này nay không còn dòng "Chưa có video cho tình huống này". Mọi link đều là trang của VTV (vtv.vn, money.vtv.vn, vtv8.vtv.vn).
+
+==== CẬP NHẬT THEO FILE "CẬP NHẬT WEB HOÀN CHỈNH 2 CẤP" VÀ SỬA LỖI CÔ VY BÁO ====
+LỖI "KHÔNG LƯU ĐƯỢC": trước đây nộp hoặc bỏ đánh dấu 1 nhiệm vụ thì web vẽ lại cả 5 nhiệm vụ, làm mất chữ đang gõ, ô tích bước và thiết bị đã chọn
+của các nhiệm vụ chưa nộp. Nay web TỰ LƯU NHÁP từng nhiệm vụ (chữ, ô tích, thiết bị) và cả khảo sát đang làm dở, trên máy đó. Đóng tab, mở lại,
+nộp nhiệm vụ khác đều không mất. Nháp tự xóa sau khi nộp thành công. (Nháp lưu theo từng máy, chưa chuyển sang máy khác.)
+5 mục của file Word:
+ 1) Thẻ AI an toàn (thẻ thứ 21, 'ct'), kèm 4 bài VTV về AI.
+ 2) Khung "Nhận biết – Suy xét – Hành động" (SIFT) đặt trên các bước ở mục "Nếu lỡ bị lừa".
+ 3) Bước 4 "Lưu bằng chứng" có ngoại lệ: ảnh/video nhạy cảm của người dưới 18 tuổi thì KHÔNG chụp, KHÔNG lưu, KHÔNG gửi tiếp.
+ 4) Người quan sát tích cực ở thẻ "Kết bạn người lạ, bắt nạt mạng" và nhiệm vụ thực tế 4.
+ 5) Nhãn Chuẩn NLS dưới 6 tiêu đề phần + câu cam kết dữ liệu (Luật 91/2025/QH15) ở thẻ Khảo sát trước.
+Để đúng cam kết "ẩn danh khi phân tích": file CSV xuất từ khu vực Thống kê nay dùng MÃ ẨN DANH (HS-xxxxxx), không còn email và họ tên.
+Lưu ý: dữ liệu gốc trong Google Sheet vẫn có tên tài khoản, nên chỉ giáo viên được giữ quyền truy cập Sheet.
+Số hiệu đã kiểm: Thông tư 02/2025/TT-BGDĐT (Khung năng lực số cho người học) và Luật 91/2025/QH15. "CV 6206" trong file Word chưa kiểm chứng được nên chưa đưa lên web.
