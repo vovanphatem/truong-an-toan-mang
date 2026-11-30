@@ -158,3 +158,16 @@ Sau khi triển khai xong, mở web và nhấn Ctrl+F5 (điện thoại: tải l
 Nhiều phần (Nhận diện, Tình huống, Trắc nghiệm, Nhiệm vụ) chỉ hiện SAU KHI ĐĂNG NHẬP.
 
 Góp ý cô Vy: nút lọc ở phần Tình huống tương tác chỉ ghi "Tất cả / THCS / THPT", không ghi số lượng tình huống.
+
+==== NÂNG CẤP TÀI KHOẢN GIÁO VIÊN (theo file "Nâng cấp tính năng tài khoản Giáo viên") ====
+1) Thẻ "Khu vực dành riêng cho Giáo viên" (#gvc): chỉ hiện khi đăng nhập bằng tài khoản GV; có nút mở Thống kê Trước – Sau, nút xem điểm
+   trắc nghiệm và tiến độ HS, và Sổ tay xử lý sự cố 3 mức, bảo vệ dữ liệu (Luật 91/2025/QH15).
+2) Tách luồng GV - HS: GV đăng nhập thì ẩn "5 nhiệm vụ thực tế" của học sinh, tự mở sẵn bảng kết quả; HS đăng nhập không thấy khung GV.
+3) Thống kê nghiên cứu: thêm bộ lọc Tất cả cấp học / Khối THCS / Khối THPT và "Nhận định tự động" (hành vi tăng mạnh nhất, hành vi cần rèn thêm).
+4) Đổi tên hàm vidH0 thành vidHBase (đúng như file hướng dẫn).
+Trong khung GV, nhãn văn bản ghi "TT 02/2025/TT-BGDĐT" thay vì "TT 02/2025 · CV 6206" (CV 6206 chưa kiểm chứng được).
+
+==== CHỨNG NHẬN (PDF "Chiến binh an toàn mạng") ====
+Bản in/PDF của giấy chứng nhận nay là trang chữ thật (không phải ảnh): chữ nét, dùng font Times New Roman/Noto Serif có đủ dấu tiếng Việt.
+Lỗi cũ: font Georgia thiếu dấu chồng nên "Chiến", "xuất sắc", "huấn" bị tách dấu ("Chiê´n", "xuâ´t să´c", "huâ´n").
+Nút "Tải ảnh" vẫn xuất ảnh PNG như trước.
