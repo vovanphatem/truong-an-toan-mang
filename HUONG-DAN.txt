@@ -171,3 +171,22 @@ Trong khung GV, nhãn văn bản ghi "TT 02/2025/TT-BGDĐT" thay vì "TT 02/2025
 Bản in/PDF của giấy chứng nhận nay là trang chữ thật (không phải ảnh): chữ nét, dùng font Times New Roman/Noto Serif có đủ dấu tiếng Việt.
 Lỗi cũ: font Georgia thiếu dấu chồng nên "Chiến", "xuất sắc", "huấn" bị tách dấu ("Chiê´n", "xuâ´t să´c", "huâ´n").
 Nút "Tải ảnh" vẫn xuất ảnh PNG như trước.
+
+==== PHÂN LUỒNG 3 ĐỐI TƯỢNG + ẨN DANH + BẢO MẬT (theo ĐIỀU CHỈNH 2) ====
+1) KHÁCH / PHỤ HUYNH (không đăng nhập): thấy Hướng dẫn 3 bước, Học thử, Quy trình xử lý (#xuly), GÓC PHỤ HUYNH (#phc, nay công khai) và Đường dây nóng.
+   HỌC SINH: thấy toàn bộ phần học + khảo sát + 5 nhiệm vụ thực tế + chứng nhận (không thấy khu giáo viên).
+   GIÁO VIÊN: chỉ thấy Khu vực GV (#gvc), Thống kê Trước – Sau (tự mở khi đăng nhập), bảng kết quả trắc nghiệm và tiến độ lớp (#tp);
+   ẩn phần học của học sinh và khung làm bài.
+2) ẨN DANH các file xuất: 
+   - bao-cao-tien-do-ca-lop-an-danh.csv và bản In/PDF cả lớp: dùng Mã ẩn danh HS-xxxxxx, không có họ tên, tài khoản, không có nội dung tự luận
+     (chỉ ghi "Đã làm/Chưa làm" cho 5 nhiệm vụ thực tế).
+   - ket-qua-trac-nghiem.csv: Mã ẩn danh + Khối (số khối, không ghi tên lớp) thay Họ tên và Lớp.
+   - thong-ke-khao-sat-truoc-sau.csv: Mã ẩn danh + Cấp + Khối.
+   - Trên MÀN HÌNH giáo viên, mỗi học sinh có ghi kèm mã ẩn danh cạnh tài khoản để đối chiếu.
+   - Báo cáo tiến trình CÁ NHÂN của học sinh (nút "Tải báo cáo", "In / lưu PDF") vẫn có họ tên vì là học sinh tự lưu cho mình.
+3) BẢO MẬT phía trình duyệt: mã đăng ký giáo viên không còn nằm trong mã nguồn (chỉ lưu dạng băm); tài khoản GV không được nhớ sau khi đóng
+   trình duyệt; lâu không thao tác 10 phút thì tự khóa bảng thống kê và xóa mã Google Sheet đã nhập; 30 phút thì tự đăng xuất GV;
+   có nút "🔒 Khóa ngay". Khi chiếu máy chiếu: bấm "Khóa ngay" trước khi quay sang học sinh.
+   GIỚI HẠN: mọi kiểm tra chạy trong trình duyệt đều có thể bị người rành kỹ thuật vượt qua (ví dụ sửa dữ liệu trong máy của chính họ). Muốn bảo mật
+   thật sự cần máy chủ xác thực (ví dụ Supabase). Với khảo sát tại trường 60–100 học sinh, bộ biện pháp trên là đủ cho mục đích nghiên cứu.
+   Mã GV hiện tại vẫn là GV-8DF0-AA66 (chỉ đổi nơi lưu, không đổi mã). Muốn đổi mã: nhờ người làm web tạo lại giá trị TCH trong index.html.
