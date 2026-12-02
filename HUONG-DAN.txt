@@ -190,3 +190,10 @@ Nút "Tải ảnh" vẫn xuất ảnh PNG như trước.
    GIỚI HẠN: mọi kiểm tra chạy trong trình duyệt đều có thể bị người rành kỹ thuật vượt qua (ví dụ sửa dữ liệu trong máy của chính họ). Muốn bảo mật
    thật sự cần máy chủ xác thực (ví dụ Supabase). Với khảo sát tại trường 60–100 học sinh, bộ biện pháp trên là đủ cho mục đích nghiên cứu.
    Mã GV hiện tại vẫn là GV-8DF0-AA66 (chỉ đổi nơi lưu, không đổi mã). Muốn đổi mã: nhờ người làm web tạo lại giá trị TCH trong index.html.
+
+==== MÀU SẮC: SỐ ĐIỆN THOẠI NỔI BẬT MÀU ĐỎ, BỚT XANH ====
+- Mục "Đường dây nóng cần nhớ": đổi từ nền xanh đậm sang nền kem hồng; mỗi số (156, 113, 111, 024.3209.1616) in đỏ đậm cỡ lớn trên thẻ trắng viền đỏ.
+- Mọi số điện thoại khác trong trang (156, 113, 111, 114, 115, 024.3209.1616) tự được tô đỏ, kể cả ở nội dung hiện sau như giải thích tình huống, thẻ nhận diện.
+  Không tô trong nút bấm và nền xanh đậm (đầu trang) để chữ không bị chìm. Nút "📞 Gọi 156" ở đầu trang chuyển sang màu đỏ.
+- Góc phụ huynh đổi nền xanh nhạt sang nền vàng kem để khác với các phần khác.
+- Chỉnh màu: sửa khối CSS "Số điện thoại nổi bật màu đỏ" trong index.html (class .tel và các dòng section.hot, .hl).
