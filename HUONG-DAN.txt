@@ -197,3 +197,23 @@ Nút "Tải ảnh" vẫn xuất ảnh PNG như trước.
   Không tô trong nút bấm và nền xanh đậm (đầu trang) để chữ không bị chìm. Nút "📞 Gọi 156" ở đầu trang chuyển sang màu đỏ.
 - Góc phụ huynh đổi nền xanh nhạt sang nền vàng kem để khác với các phần khác.
 - Chỉnh màu: sửa khối CSS "Số điện thoại nổi bật màu đỏ" trong index.html (class .tel và các dòng section.hot, .hl).
+
+==== GỌN KHU VỰC GIÁO VIÊN (góp ý cô Vy: bỏ số 2, số 1 và số 3 trùng nhau) ====
+- Bỏ mục "Trắc nghiệm kiểm tra kiến thức" (tiêu đề và khung làm bài) khỏi giao diện giáo viên; học sinh vẫn thấy bình thường.
+- Gộp "Khu vực giáo viên" và bảng kết quả thành MỘT khu vực duy nhất: nút "Mở thống kê Trước – Sau" -> bảng "Kết quả trắc nghiệm và tiến độ học sinh"
+  -> mục gập "Sổ tay xử lý sự cố 3 mức và bảo vệ dữ liệu học sinh". Đã bỏ nút "Xem điểm trắc nghiệm & tiến độ HS" vì chỉ dẫn xuống chính bảng ngay bên dưới.
+- Bảng kết quả không còn các nút "Khảo sát trước / Khảo sát sau / Kết quả khảo sát" mở Google Form cũ (khi bật khảo sát trong web). Xem khảo sát bằng nút Thống kê.
+
+==== ĐIỀU CHỈNH LẦN 3 (file "ĐIỀU CHỈNH LẦN 3" + hình cô Vy khoanh) ====
+1) Giáo viên xem bảng ẨN DANH mặc định: bảng "kết quả trắc nghiệm" và bảng "Tiến độ học sinh" hiện mã HS-xxxxxx, KHÔNG hiện họ tên, email hay tên đăng nhập.
+   Có nút "🕵️ Đang ẩn danh (bấm để hiện tên)": bấm để hiện họ tên thật khi cần đối chiếu (vẫn không hiện email). Bấm "Khóa ngay" hoặc để máy 10 phút là tự ẩn tên lại.
+2) LỚP: mỗi học sinh ghi lớp nào (ở khảo sát hoặc bài trắc nghiệm) thì giáo viên thấy đúng lớp đó:
+   - cột "Lớp" ở bảng kết quả và bảng tiến độ; bấm vào từng học sinh sẽ thấy "Lớp học sinh đã ghi: ..." và mã ẩn danh.
+   - báo cáo tiến độ tải về (CSV) và bản In/PDF cả lớp đều có cột "Lớp". Lớp của học sinh dùng máy khác cũng về qua Google Sheet.
+3) Tự nạp Google Sheet khi giáo viên đăng nhập: web tự hỏi mã xem kết quả MỘT LẦN (nhập mã PT-… trong script) rồi tự tải khảo sát và tiến độ từ các máy khác.
+4) Theo hình: bỏ nút "Bắt đầu học ngay" ở đầu trang khi giáo viên đăng nhập; bỏ tiêu đề thu gọn "Khu vực giáo viên: kết quả trắc nghiệm..." (bảng kết quả hiện thẳng);
+   tên các đơn vị hỗ trợ (Ban Giám hiệu, Đoàn trường...) trở lại màu tối, chỉ SỐ ĐIỆN THOẠI màu đỏ; số 024.3209.1616 thu nhỏ vừa thẻ.
+5) VIỆC BẠN CẦN LÀM TRƯỚC KHI GỬI LINK CHO HỌC SINH (file lần 3, mục 1 và 4):
+   - Chỉ đưa lên Vercel MỘT bộ: index.html (+ vercel.json giữ nguyên để có các chặn bảo mật). Không để 2 file GV.html và HS.html riêng.
+   - Xóa dữ liệu thử: (a) trên máy dùng thử, mở tab ẩn danh để kiểm tra lại; (b) trong Google Sheet, mở các trang tính KhaoSat, TienDo và Ket qua trac nghiem,
+     xóa các dòng thử (giữ dòng tiêu đề). Nên làm đúng trước khi khảo sát thật để số liệu 60–100 học sinh sạch.

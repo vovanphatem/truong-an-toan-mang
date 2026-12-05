@@ -252,6 +252,11 @@ section.hot::before{display:none}
 a.btn.s[href="#hotline"]{background:#dc2626;color:#fff;border-color:#dc2626}
 a.btn.s[href="#hotline"]:hover{background:#b91c1c}
 #phc{background:#fffbeb!important}
+
+/* ===== Chỉnh theo góp ý: tên đơn vị trung tính, chỉ số điện thoại màu đỏ, số dài thu nhỏ cho vừa ===== */
+.hl .sa .n{color:var(--ink);font-size:1.12rem;text-shadow:none}
+.hl .sa small a,.hl .sa small a b{color:#dc2626!important;font-weight:800}
+.hl a:nth-of-type(4) .n{font-size:clamp(1.15rem,5.4vw,1.7rem);letter-spacing:-.01em;white-space:nowrap}
 .vd iframe,.vd video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .vf{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:#fff;padding:14px 16px;background:linear-gradient(135deg,var(--a),var(--b))}
 .vf .em{font-size:3rem;animation:fl 4s ease-in-out infinite}.vf b{display:block;font-size:.8rem;opacity:.9;letter-spacing:.04em;text-transform:uppercase}.vf p{font-size:.98rem;max-width:520px;margin:4px auto 0;animation:pop .5s}
@@ -318,13 +323,15 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
       <p class="sub" style="margin:8px 0 16px">Quản lý khảo sát thực nghiệm Trước – Sau, theo dõi tiến độ học sinh và tra cứu quy trình hỗ trợ sự cố số theo hướng dẫn của Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT).</p>
       <div class="cta" style="margin-bottom:16px">
         <button type="button" class="btn d" id="gvst">📊 Mở thống kê Trước – Sau (Pre/Post)</button>
-        <a class="btn d" href="#tp" id="gvtp" style="background:var(--b4)">👥 Xem điểm trắc nghiệm &amp; tiến độ HS</a>
       </div>
+      <div id="tp" hidden style="margin:0 0 16px"><div id="hd"></div></div>
+      <details style="margin-top:4px"><summary style="font-weight:700;cursor:pointer;color:var(--b4)">📘 Sổ tay xử lý sự cố 3 mức và bảo vệ dữ liệu học sinh</summary>
       <div class="pht">
         <div><b>1. Nguyên tắc tiếp nhận HS gặp sự cố:</b> Lắng nghe bình tĩnh, không hỏi “tại sao em lại làm thế”, không đổ lỗi, không hứa giữ bí mật tuyệt đối mà chỉ chia sẻ với người có trách nhiệm hỗ trợ.</div>
         <div><b>2. Phân loại 3 mức độ sự cố:</b> <i>Mức 1 (nhẹ):</i> GVCN/GVBM hỗ trợ đổi mật khẩu, bật 2FA. <i>Mức 2 (lặp lại):</i> Phối hợp tư vấn học đường &amp; phụ huynh. <i>Mức 3 (nghiêm trọng/tống tiền/ảnh nhạy cảm):</i> Báo ngay BGH, Công an (113) và Tổng đài 111.</div>
         <div><b>3. Bảo vệ dữ liệu HS (Luật 91/2025/QH15):</b> Không đưa tên thật, điểm số hay thông tin sự cố của HS lên nhóm chat chung hoặc công cụ AI công cộng; chỉ xuất file CSV đã ẩn danh mã học sinh.</div>
       </div>
+      </details>
     </div>
   </div>
 </section>
@@ -349,7 +356,6 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
 <h2 data-m="🎯 Nhiệm vụ 3">Trắc nghiệm kiểm tra kiến thức</h2><p style="font-size:.82rem;font-weight:700;color:#6d28d9;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM1–ATM4 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Mỗi lượt gồm 10 câu lấy ngẫu nhiên từ ngân hàng 200 câu, chia 3 mức: nhận biết, thông hiểu, vận dụng. Đáp án được xáo trộn. Làm tốt để nhận giấy chứng nhận mang tên bạn.</p>
 <div class="quiz"><div class="prog"><i id="qprog"></i></div><div id="qbox"></div></div>
-<details class="quiz" id="tp" hidden style="margin-top:16px"><summary style="font-weight:700;cursor:pointer;color:var(--b4)">📊 Khu vực giáo viên: kết quả trắc nghiệm và đánh giá</summary><div id="hd"></div></details>
 </div></section>
 
 <section id="game" style="background:var(--b3)"><div class="wrap rv">
@@ -750,7 +756,7 @@ if($('#cert')){$('#cert').onclick=()=>cert();$('#prt').onclick=()=>cert(true)}
 if(p>=.9)confetti()}
 function clsKey(){return 'sm_cls:'+(U?(U.em||U.name):'guest')}
 function clsGet(){return store.get(clsKey())||''}
-function clsSet(c){c=String(c||'').trim().toUpperCase().replace(/\s+/g,'').slice(0,12);if(c)store.set(clsKey(),c);return c}
+function clsSet(c){c=String(c||'').trim().toUpperCase().replace(/\s+/g,'').slice(0,12);if(c){store.set(clsKey(),c);if(typeof syncPg=='function')syncPg()}return c}
 function certData(pa){const A=Object.assign({},pa||{n:P.n,c:P.c,s:qs,t:QS.length});A.c=clsSet(A.c)||clsGet();if(!A.c){A.c=clsSet(prompt('Em học lớp nào? (ví dụ 11A6)')||'')}return A}
 function certHTML(A){const lg=(typeof LG!=='undefined'&&LG&&LG.src&&LG.complete)?`<img class="lg" src="${LG.src}" alt="">`:'';
 return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Giấy chứng nhận - Trường THCS và THPT Phú Tân</title><style>
@@ -780,9 +786,12 @@ if(pr){const w=window.open('','_blank');if(!w){alert('Hãy cho phép cửa sổ 
 else c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='giay-chung-nhan-an-toan-mang.png';a.click()})}
 function saveH(r){store.set('sm_last',r);const h=store.get('sm_hist')||[];h.push(r);store.set('sm_hist',h.slice(-300));if(CFG.SHEET)try{fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify(r)}).catch(()=>{})}catch(e){}renderH()}
 function csv(){const h=store.get('sm_hist')||[];const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const t='\ufeff'+['Mã ẩn danh,Khối,Điểm,Tổng câu,Xếp loại,Ngày',...h.map(r=>[anonId(r.e||r.u||r.n),gradeOf(r.c),r.s,r.t,r.r,r.d].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ket-qua-trac-nghiem.csv';a.click()}
+let gvHideName=true; // mặc định ẩn danh HS-xxxxxx khi giáo viên mở trang (an toàn khi chụp hình, chiếu)
+const showName=(key,realName)=>gvHideName?anonId(key):esc(realName);
 function renderH(){const all=REM||store.get('sm_hist')||[],h=all.slice().reverse().slice(0,60),n=all.length,avg=n?(all.reduce((a,r)=>a+r.s/r.t,0)/n*10).toFixed(1):0,ok=n?Math.round(all.filter(r=>r.s/r.t>=.6).length/n*100):0;
 const lk=(k,t)=>okForm(CFG[k])?`<a class="btn d" href="${esc(CFG[k])}" target="_blank" rel="noopener noreferrer">${t}</a> `:'';
-$('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px">${lk('FORM_PRE','📝 Khảo sát trước')}${lk('FORM_POST','📝 Khảo sát sau')}${lk('FORM_RESULTS','📈 Kết quả khảo sát')}${/^https:\/\/script\.google\.com\/macros\//.test(CFG.SHEET)?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ Google Sheet</button>':''}${okForm(CFG.FORM_PRE)||okForm(CFG.FORM_POST)?'':'<span class="qn">Chưa gắn Google Forms: điền FORM_PRE, FORM_POST, FORM_RESULTS trong CFG.</span>'}</div>`+(h.length?`<div style="overflow-x:auto;margin:12px 0"><table class="ht"><tr><th>Họ tên</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Tài khoản</th><th>Ngày</th></tr>${h.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.c||'')}</td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${esc(r.u||'')} ${esc(r.o||'')}</td><td>${esc(r.d)}</td></tr>`).join('')}</table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn gom từ nhiều máy, điền CFG.SHEET (Google Apps Script).</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
+$('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px"><button type="button" class="btn d" id="tg_anon" style="background:${gvHideName?'#0f766e':'#b45309'}">${gvHideName?'🕵️ Đang ẩn danh (bấm để hiện tên)':'👁️ Đang hiện tên (bấm để ẩn danh)'}</button>${CFG.INWEB_SURVEY?'':lk('FORM_PRE','📝 Khảo sát trước')+lk('FORM_POST','📝 Khảo sát sau')+lk('FORM_RESULTS','📈 Kết quả khảo sát')}${shOK()?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ Google Sheet</button>':''}</div>`+(h.length?`<div style="overflow-x:auto;margin:12px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Mã ẩn danh</th><th>Ngày</th></tr>${h.map(r=>{const k=r.e||r.u||r.n;return `<tr><td>${gvHideName?'<i>Đã ẩn danh</i>':esc(r.n)}</td><td><b>${esc(String(r.c||'').toUpperCase())}</b></td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${anonId(k)}</td><td>${esc(r.d)}</td></tr>`}).join('')}</table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV (ẩn danh)</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn gom từ nhiều máy, bấm "Tải kết quả từ Google Sheet".</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
+if($('#tg_anon'))$('#tg_anon').onclick=()=>{gvHideName=!gvHideName;renderH()};
 if($('#csv')){$('#csv').onclick=csv;$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){store.set('sm_hist',[]);renderH()}}};if($('#ldsh'))$('#ldsh').onclick=ldSheet;bindProg()}
 let REM=null;async function ldSheet(){const k=prompt('Nhập mã xem kết quả (đặt trong Google Apps Script):');if(!k)return;try{const d=await(await fetch(CFG.SHEET+'?key='+encodeURIComponent(k))).json();if(!Array.isArray(d))return alert('Mã chưa đúng.');REM=d.filter(x=>x&&x.t);sessionStorage.setItem('sm_gk',k);renderH()}catch(e){alert('Không tải được. Kiểm tra link Apps Script (quyền truy cập: Bất kỳ ai).')}}
 function confetti(){const cs=['#0b5ed7','#2f8cff','#f5a524','#12a36b','#e5484d'];for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*2}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
@@ -795,6 +804,7 @@ let ti=0,want=0;$('#hsay').textContent=TIPS[0];setInterval(()=>{ti=(ti+1)%TIPS.l
 function mood(c){const m=$('#gmas svg');m.classList.remove('yay','sad');void m.getBoundingClientRect();m.classList.add(c);setTimeout(()=>m.classList.remove(c),700)}
 function gsay(t,c){$('#gsay').textContent=t;if(c)mood(c)}
 let stAuto=false;
+function gvAutoLoad(){if(typeof shOK=='function'&&shOK()){ldSurvey().then(()=>ldProg(false)).catch(()=>{})}}
 function gate(){
   const isGV=!!(U&&U.role=='GV');
   $('#learn').hidden=!U;
@@ -802,13 +812,14 @@ function gate(){
   $('#gvc').hidden=!isGV;
   // GV: ẩn toàn bộ phần học tập của học sinh và Góc phụ huynh; khách và học sinh vẫn thấy Góc phụ huynh
   ['#huongdan','#khaosat','#nhandien','#tinhhuong','#game','#xuly','#thucte','#phc','#links'].forEach(sel=>{const el=$(sel);if(el)el.hidden=isGV});
+  const st0=$('#start');if(st0)st0.hidden=isGV;
   const qb=$('#qbox'),qf=qb&&qb.closest('.quiz');if(qf)qf.hidden=isGV;
-  $('#tracnghiem').hidden=!U;
+  $('#tracnghiem').hidden=!U||isGV;
   $('#tp').hidden=!isGV;
   if(isGV){
     $('#tp').open=true;
     renderH();
-    if(!stAuto){stAuto=true;stRender();$('#st').classList.add('show')}
+    if(!stAuto){stAuto=true;stRender();$('#st').classList.add('show');gvAutoLoad()}
   }else{stAuto=false;if(U)syncPg()}
   if(U&&!isGV&&TK)renderT();
 }
@@ -845,7 +856,7 @@ pvr();initS();
 setTimeout(()=>{try{$('#ver').textContent='Phiên bản web: 29/11/2026'}catch(e){}},0);
 /* ===== Tô đỏ số điện thoại (156, 113, 111, 114, 115, 024.3209.1616) ở mọi nơi có nền sáng ===== */
 (function(){const RE=/(?<![\d.])(156|113|111|114|115|024\.?3209\.?1616)(?![\d])/g,BAD='SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,BUTTON,A.btn,.btn,.hero,#hero,header,footer,.ytf,.vlk,.opt,summary,.n,.tel,.chips,.tk,.vtx,.step b,#qbox .opt';
-function mark(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;const w=document.createTreeWalker(root.nodeType===3?root.parentNode:root,NodeFilter.SHOW_TEXT,{acceptNode(n){if(!n.nodeValue||!/\d/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;const el=n.parentElement;if(!el||el.closest(BAD))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),list=[];let n;while((n=w.nextNode()))list.push(n);
+function mark(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;const base=root.nodeType===3?root.parentNode:root;if(!base||!base.isConnected)return;const w=document.createTreeWalker(base,NodeFilter.SHOW_TEXT,{acceptNode(n){if(!n.nodeValue||!/\d/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;const el=n.parentElement;if(!el||el.closest(BAD))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),list=[];let n;while((n=w.nextNode()))list.push(n);
 list.forEach(t=>{const f=document.createDocumentFragment();let last=0,v=t.nodeValue;RE.lastIndex=0;let m;while((m=RE.exec(v))){f.appendChild(document.createTextNode(v.slice(last,m.index)));const sp=document.createElement('span');sp.className='tel';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length}f.appendChild(document.createTextNode(v.slice(last)));t.parentNode.replaceChild(f,t)})}
 let q=0;new MutationObserver(ms=>{if(q)return;q=requestAnimationFrame(()=>{q=0;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.classList.contains('tel')||n.nodeType===3)mark(n)}))})}).observe(document.body,{childList:true,subtree:true});
 mark(document.body);window.telMark=mark})();
@@ -978,7 +989,7 @@ function stCSV(){const X=stStats(),h=['Mã ẩn danh','Cấp','Khối','Ghép c�
 function stChartHTML(X){if(!X.pairs.length)return '';return `<div style="margin:14px 0;padding:12px;border:1px solid #cfe0ff;border-radius:14px;background:#fff"><b style="color:#06307a">📊 Biểu đồ so sánh 10 hành vi (Trước học: xám · Sau học: xanh)</b>${X.items.map((r,i)=>`<div style="margin:8px 0;font-size:.82rem"><div>${i+1}. ${SURVEY_QUESTIONS[i][1]} (<b>${r[0].toFixed(2)} → ${r[1].toFixed(2)}</b>)</div><div style="background:#e2e8f0;height:7px;border-radius:6px;margin:3px 0"><i style="display:block;height:7px;border-radius:6px;background:#94a3b8;width:${r[0]*20}%"></i></div><div style="background:#dbeafe;height:7px;border-radius:6px"><i style="display:block;height:7px;border-radius:6px;background:#0b5ed7;width:${r[1]*20}%"></i></div></div>`).join('')}</div>`}
 async function ldSurvey(){let k=sessionStorage.getItem('sm_gk')||prompt('Nhập mã xem kết quả (KEY đặt trong Google Apps Script):');if(!k)return;try{const d=await(await fetch(CFG.SHEET+'?key='+encodeURIComponent(k)+'&type=survey')).json();if(!Array.isArray(d)){sessionStorage.removeItem('sm_gk');alert('Mã chưa đúng.');return}sessionStorage.setItem('sm_gk',k);REMS=d.map(cleanRec).filter(Boolean);stRender()}catch(e){alert('Không tải được. Kiểm tra link Apps Script (quyền truy cập: Bất kỳ ai).')}}
 var idleT=Date.now();
-function stLock(){$('#st').classList.remove('show');REMS=null;try{REMP=null}catch(e){}try{sessionStorage.removeItem('sm_gk')}catch(e){}$('#stb').innerHTML='';const tp=$('#tp');if(tp)tp.open=false}
+function stLock(){$('#st').classList.remove('show');REMS=null;try{REMP=null}catch(e){}try{sessionStorage.removeItem('sm_gk')}catch(e){}$('#stb').innerHTML='';gvHideName=true;if(U&&U.role=='GV'){try{renderH()}catch(e){}}}
 function idleCheck(){if(!(U&&U.role=='GV'))return;const d=Date.now()-idleT;
  if(d>18e5){U=null;sessionStorage.removeItem('sm_sess');try{localStorage.removeItem('sm_keep')}catch(e){}stLock();paintU();if(typeof startQ=='function')startQ();alert('Đã tự đăng xuất tài khoản giáo viên vì lâu không thao tác.')}
  else if(d>6e5&&$('#st').classList.contains('show'))stLock()}
@@ -1047,24 +1058,25 @@ function renderRep(){const el=$('#rep');if(!el)return;if(!U||U.role=='GV'){el.in
 const r=repOf(U.em||U.name,U.name,U.role||'HS');
 el.innerHTML='<div class="rp"><h3>📄 Báo cáo tiến trình của em</h3><div style="margin:8px 0">'+bar(r.pg.pct)+'</div><p class="qn" style="margin:6px 0 12px"><b>'+esc(r.name)+'</b> · Tiến độ học được lưu tự động, lần sau đăng nhập em học tiếp từ chỗ đang dở. Nhiệm vụ thực tế: <b>'+r.nt+'/5</b> · Trắc nghiệm: <b>'+r.att+'</b> lượt, cao nhất <b>'+(r.att?(r.best*10).toFixed(1):0)+'/10</b> · Chứng nhận: <b>'+(certOK(r)?'đã đủ điều kiện':'chưa đủ điều kiện')+'</b></p><div class="cta"><button class="btn d" id="rpc">⬇️ Tải báo cáo (CSV)</button><button class="btn d" id="rpp" style="background:var(--b4)">🖨️ In / lưu PDF</button></div></div>';
 $('#rpc').onclick=()=>dl('bao-cao-tien-trinh-'+(r.name||'hs').replace(/\s+/g,'-')+'.csv',repRows(r));$('#rpp').onclick=()=>prt('Báo cáo tiến trình - '+r.name,repHTML(r))}
+function clsOfKey(k,name,h){const sv=(typeof svAll=='function'?svAll():{})[k]||{},hc=(h||[]).filter(q=>(q.e?q.e===k:q.u===name)&&q.c).map(q=>q.c).pop();return store.get('sm_cls:'+k)||(sv.post||sv.pre||{}).cls||hc||''}
 function studs(){const u=store.get('sm_users')||{},h=store.get('sm_hist')||[],m={};
 Object.entries(u).forEach(([k,a])=>{if(a.role!='GV')m[k]={name:a.name,role:a.role||'HS'}});
 h.forEach(q=>{const k=q.e||q.u;if(k&&q.o!='GV'&&!m[k]&&!Object.values(m).some(z=>z.name==q.u))m[k]={name:q.u||k,role:q.o||'HS'}});
-const o={};Object.entries(m).forEach(([k,a])=>{o[k]=repOf(k,a.name,a.role)});
-(REMP||[]).forEach(r=>{const l=o[r.key];if(!l||r.pg.t>l.pg.t)o[r.key]=r});
+const o={};Object.entries(m).forEach(([k,a])=>{o[k]=repOf(k,a.name,a.role);o[k].cls=clsOfKey(k,a.name,h)});
+(REMP||[]).forEach(r=>{const l=o[r.key];if(!l||r.pg.t>l.pg.t){if(l&&!r.cls)r.cls=l.cls;o[r.key]=r}else if(l&&!l.cls&&r.cls)l.cls=r.cls});
 return Object.values(o).sort((a,b)=>b.pg.t-a.pg.t)}
 function shLine(){return (shOK()?(REMP?' ☁️ Đang gộp cả dữ liệu từ Google Sheet (học sinh ở máy khác).':' <button class="btn d" id="pgs" style="padding:6px 12px;font-size:.85rem">☁️ Tải tiến độ từ Google Sheet</button>'):' Muốn xem học sinh ở máy khác: điền CFG.SHEET (xem HUONG-DAN.txt).')}
 function progHTML(L){
 if(!L.length)return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh</h3><p class="qn">Chưa có tài khoản học sinh nào trên thiết bị này.'+shLine()+'</p>';
-const avg=Math.round(L.reduce((a,r)=>a+r.pg.pct,0)/L.length);
-return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+' tài khoản · trung bình '+avg+'%)</h3><p class="qn" style="margin-bottom:8px">🔄 Tự cập nhật mỗi vài giây. Mỗi thao tác của học sinh được ghi ngay, tắt máy hay mất điện vẫn giữ nguyên.'+shLine()+'</p><div style="overflow-x:auto;margin:8px 0"><table class="ht"><tr><th>Họ tên</th><th>Tiến độ</th><th>Đang ở / hoạt động gần nhất</th><th>Trắc nghiệm</th><th>Nhiệm vụ thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td><b>'+esc(r.name)+'</b><br><small>'+esc(r.key)+' · '+anonId(r.key)+'</small></td><td>'+bar(r.pg.pct)+'</td><td style="white-space:normal;min-width:200px">'+(r.pg.t?esc(r.pg.l)+'<br><small>'+esc(fmtT(r.pg.t))+'</small>':'<small>Chưa bắt đầu</small>')+'</td><td>'+(r.att?r.att+' lượt · '+(r.best*10).toFixed(1)+'/10':'Chưa làm')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'✅ Đủ điều kiện':'⏳ Chưa')+'</td></tr>').join('')+'</table></div>'
-+L.map(r=>'<details class="quiz" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">'+esc(r.name)+' · '+r.pg.pct+'% · xem chi tiết từng phần</summary><table class="ht" style="margin-top:8px"><tr><th>Phần</th><th>Hoàn thành</th><th>Chi tiết</th></tr>'+r.pg.L.map(z=>'<tr><td style="white-space:normal">'+esc(z[0])+'</td><td>'+Math.round(z[1]*100)+'%</td><td style="white-space:normal">'+esc(z[2])+'</td></tr>').join('')+'</table></details>').join('')
-+'<div class="cta" style="margin-top:12px"><button class="btn d" id="pgc">⬇️ Tải báo cáo tiến độ (CSV)</button><button class="btn d" id="pgp" style="background:var(--b4)">🖨️ In / lưu PDF báo cáo lớp</button></div><p class="qn" style="margin-top:8px">File CSV và bản in đã ẩn danh: dùng Mã ẩn danh (HS-xxxxxx) thay họ tên, tài khoản và không kèm nội dung tự luận. Tên học sinh chỉ xem trên màn hình này, mã ẩn danh ghi cạnh tài khoản để đối chiếu.</p>'}
+const avg=Math.round(L.reduce((a,r)=>a+r.pg.pct,0)/L.length),cl_=r=>esc(String(r.cls||'').toUpperCase()||'—');
+return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+' tài khoản · trung bình '+avg+'%)</h3><p class="qn" style="margin-bottom:8px">🔄 Tự cập nhật mỗi vài giây. Mỗi thao tác của học sinh được ghi ngay, tắt máy hay mất điện vẫn giữ nguyên.'+shLine()+'</p><div style="overflow-x:auto;margin:8px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Tiến độ</th><th>Đang ở / hoạt động gần nhất</th><th>Trắc nghiệm</th><th>Nhiệm vụ thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td><b>'+showName(r.key,r.name)+'</b><br><small>'+(gvHideName?'Đã ẩn danh':anonId(r.key))+'</small></td><td><b>'+cl_(r)+'</b></td><td>'+bar(r.pg.pct)+'</td><td style="white-space:normal;min-width:200px">'+(r.pg.t?esc(r.pg.l)+'<br><small>'+esc(fmtT(r.pg.t))+'</small>':'<small>Chưa bắt đầu</small>')+'</td><td>'+(r.att?r.att+' lượt · '+(r.best*10).toFixed(1)+'/10':'Chưa làm')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'✅ Đủ điều kiện':'⏳ Chưa')+'</td></tr>').join('')+'</table></div>'
++L.map(r=>'<details class="quiz" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">'+showName(r.key,r.name)+' · Lớp '+cl_(r)+' · '+r.pg.pct+'% · xem chi tiết từng phần</summary><p class="qn" style="margin:8px 0 0">Lớp học sinh đã ghi: <b>'+cl_(r)+'</b> · Mã ẩn danh: <b>'+anonId(r.key)+'</b></p><table class="ht" style="margin-top:8px"><tr><th>Phần</th><th>Hoàn thành</th><th>Chi tiết</th></tr>'+r.pg.L.map(z=>'<tr><td style="white-space:normal">'+esc(z[0])+'</td><td>'+Math.round(z[1]*100)+'%</td><td style="white-space:normal">'+esc(z[2])+'</td></tr>').join('')+'</table></details>').join('')
++'<div class="cta" style="margin-top:12px"><button class="btn d" id="pgc">⬇️ Tải báo cáo tiến độ (CSV ẩn danh, có lớp)</button><button class="btn d" id="pgp" style="background:var(--b4)">🖨️ In / lưu PDF báo cáo lớp</button></div><p class="qn" style="margin-top:8px">File CSV và bản in đã ẩn danh: dùng Mã ẩn danh (HS-xxxxxx), có cột Lớp (lớp học sinh đã ghi), không có họ tên, tài khoản hay nội dung tự luận.</p>'}
 var pgSig='';
-function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);
+function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt,r.cls,gvHideName]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);
 if($('#pgs'))$('#pgs').onclick=()=>ldProg(true);
-if($('#pgc'))$('#pgc').onclick=()=>dl('bao-cao-tien-do-ca-lop-an-danh.csv',[['Mã ẩn danh','Vai trò','Tiến độ tổng (%)','Hoạt động gần nhất','Vị trí gần nhất','NV1 Nhận diện (%)','NV2 Tình huống (%)','NV3 Trắc nghiệm (%)','NV4 Mini game (%)','NV5 Xử lý khi bị lừa (%)','Lượt trắc nghiệm','Điểm cao nhất (/10)','Nhiệm vụ thực tế','Chứng nhận','TT1 Xác thực 2 lớp (đã làm?)','TT2 Mật khẩu mạnh (đã làm?)','TT3 Quyền riêng tư (đã làm?)','TT4 Kể người thân (đã làm?)','TT5 Chặn và báo số lạ (đã làm?)'],...L.map(r=>[anonId(r.key),ROLEL[r.role]||'Học sinh',r.pg.pct,fmtT(r.pg.t),r.pg.l,...r.pg.L.slice(0,5).map(z=>Math.round(z[1]*100)),r.att,r.att?(r.best*10).toFixed(1):0,r.nt+'/5',certOK(r)?'Đủ điều kiện':'Chưa',...r.tasks.map(t=>t.d?'Đã làm':'Chưa làm')])]);
-if($('#pgp'))$('#pgp').onclick=()=>prt('Báo cáo tiến độ cả lớp (ẩn danh)','<h1>Báo cáo tiến độ học sinh</h1><p class="m">Dữ liệu đã ẩn danh: dùng Mã ẩn danh thay họ tên và tài khoản, không kèm nội dung tự luận.</p><table><tr><th>Mã ẩn danh</th><th>Tiến độ</th><th>Gần nhất</th><th>Trắc nghiệm</th><th>Thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td>'+anonId(r.key)+'</td><td>'+r.pg.pct+'%</td><td>'+esc(r.pg.l)+'<br><span class="m">'+esc(fmtT(r.pg.t))+'</span></td><td>'+(r.att?(r.best*10).toFixed(1)+'/10':'-')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'Đủ điều kiện':'Chưa')+'</td></tr>').join('')+'</table>'+L.map(r=>'<h2>'+anonId(r.key)+' · '+r.pg.pct+'%</h2><table>'+r.pg.L.map(z=>'<tr><td style="width:40%">'+esc(z[0])+'</td><td style="width:12%">'+Math.round(z[1]*100)+'%</td><td>'+esc(z[2])+'</td></tr>').join('')+'</table>').join(''))}
+if($('#pgc'))$('#pgc').onclick=()=>dl('bao-cao-tien-do-ca-lop-an-danh.csv',[['Mã ẩn danh','Lớp','Vai trò','Tiến độ tổng (%)','Hoạt động gần nhất','Vị trí gần nhất','NV1 Nhận diện (%)','NV2 Tình huống (%)','NV3 Trắc nghiệm (%)','NV4 Mini game (%)','NV5 Xử lý khi bị lừa (%)','Lượt trắc nghiệm','Điểm cao nhất (/10)','Nhiệm vụ thực tế','Chứng nhận','TT1 Xác thực 2 lớp (đã làm?)','TT2 Mật khẩu mạnh (đã làm?)','TT3 Quyền riêng tư (đã làm?)','TT4 Kể người thân (đã làm?)','TT5 Chặn và báo số lạ (đã làm?)'],...L.map(r=>[anonId(r.key),String(r.cls||'').toUpperCase(),ROLEL[r.role]||'Học sinh',r.pg.pct,fmtT(r.pg.t),r.pg.l,...r.pg.L.slice(0,5).map(z=>Math.round(z[1]*100)),r.att,r.att?(r.best*10).toFixed(1):0,r.nt+'/5',certOK(r)?'Đủ điều kiện':'Chưa',...r.tasks.map(t=>t.d?'Đã làm':'Chưa làm')])]);
+if($('#pgp'))$('#pgp').onclick=()=>prt('Báo cáo tiến độ cả lớp (ẩn danh)','<h1>Báo cáo tiến độ học sinh</h1><p class="m">Dữ liệu đã ẩn danh: dùng Mã ẩn danh thay họ tên và tài khoản, có cột Lớp (lớp học sinh đã ghi), không kèm nội dung tự luận.</p><table><tr><th>Mã ẩn danh</th><th>Lớp</th><th>Tiến độ</th><th>Gần nhất</th><th>Trắc nghiệm</th><th>Thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td>'+anonId(r.key)+'</td><td>'+esc(String(r.cls||'').toUpperCase())+'</td><td>'+r.pg.pct+'%</td><td>'+esc(r.pg.l)+'<br><span class="m">'+esc(fmtT(r.pg.t))+'</span></td><td>'+(r.att?(r.best*10).toFixed(1)+'/10':'-')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'Đủ điều kiện':'Chưa')+'</td></tr>').join('')+'</table>'+L.map(r=>'<h2>'+anonId(r.key)+(r.cls?' · Lớp '+esc(String(r.cls).toUpperCase()):'')+' · '+r.pg.pct+'%</h2><table>'+r.pg.L.map(z=>'<tr><td style="width:40%">'+esc(z[0])+'</td><td style="width:12%">'+Math.round(z[1]*100)+'%</td><td>'+esc(z[2])+'</td></tr>').join('')+'</table>').join(''))}
 function bindProg(){const h=$('#hd');if(!h||!(U&&U.role=='GV'))return;h.insertAdjacentHTML('beforeend','<div id="pgbox"></div>');paintProg(true)}
 setInterval(()=>{if(U&&U.role=='GV'&&!document.hidden&&!$('#tp').hidden)paintProg()},3000);
 addEventListener('storage',()=>{if(U&&U.role=='GV')paintProg()});
@@ -1072,10 +1084,10 @@ addEventListener('storage',()=>{if(U&&U.role=='GV')paintProg()});
 /* ===== ĐỒNG BỘ TIẾN ĐỘ VỀ GOOGLE SHEET (xem từ máy khác) ===== */
 function shOK(){return /^https:\/\/script\.google\.com\/macros\//.test(CFG.SHEET||'')}
 var syncT=null,REMP=null;
-function syncPg(){if(!shOK()||!U||U.role=='GV')return;clearTimeout(syncT);syncT=setTimeout(()=>{try{const r=repOf(U.em||U.name,U.name,U.role||'HS');fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify({k:'prog',snap:{key:r.key,name:r.name,role:r.role,pg:r.pg,att:r.att,best:r.best,nt:r.nt,pass:r.pass,tasks:r.tasks}})}).catch(()=>{})}catch(e){}},1500)}
+function syncPg(){if(!shOK()||!U||U.role=='GV')return;clearTimeout(syncT);syncT=setTimeout(()=>{try{const r=repOf(U.em||U.name,U.name,U.role||'HS');fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify({k:'prog',snap:{key:r.key,name:r.name,role:r.role,pg:r.pg,att:r.att,best:r.best,nt:r.nt,pass:r.pass,tasks:r.tasks,cls:clsGet()}})}).catch(()=>{})}catch(e){}},1500)}
 const cl=(v,a,b)=>Math.max(a,Math.min(b,+v||0)),S=(v,n)=>String(v==null?'':v).slice(0,n||200);
 function cleanSnap(x){if(!x||typeof x!='object'||!x.key)return null;const g=x.pg||{};
-return {key:S(x.key,100),name:S(x.name,60),role:['HS','PH'].includes(x.role)?x.role:'HS',h:[],best:cl(x.best,0,1),att:cl(x.att,0,9999),nt:cl(x.nt,0,5),pass:!!x.pass,
+return {key:S(x.key,100),name:S(x.name,60),role:['HS','PH'].includes(x.role)?x.role:'HS',h:[],best:cl(x.best,0,1),att:cl(x.att,0,9999),nt:cl(x.nt,0,5),pass:!!x.pass,cls:S(x.cls,12),
 tasks:(Array.isArray(x.tasks)?x.tasks:[]).slice(0,5).map(t=>({t:S(t&&t.t,80),d:S(t&&t.d,20),a:S(t&&t.a,800)})),
 pg:{pct:Math.round(cl(g.pct,0,100)),t:cl(g.t,0,4e12),l:S(g.l,120),L:(Array.isArray(g.L)?g.L:[]).slice(0,12).map(z=>[S(z&&z[0],80),cl(z&&z[1],0,1),S(z&&z[2],80)])},remote:1}}
 async function ldProg(ask){if(!shOK())return;let k=sessionStorage.getItem('sm_gk')||'';if(!k){if(!ask)return;k=prompt('Nhập mã xem kết quả (KEY đặt trong Google Apps Script):');if(!k)return}
