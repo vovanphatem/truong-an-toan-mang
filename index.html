@@ -758,32 +758,37 @@ function clsKey(){return 'sm_cls:'+(U?(U.em||U.name):'guest')}
 function clsGet(){return store.get(clsKey())||''}
 function clsSet(c){c=String(c||'').trim().toUpperCase().replace(/\s+/g,'').slice(0,12);if(c){store.set(clsKey(),c);if(typeof syncPg=='function')syncPg()}return c}
 function certData(pa){const A=Object.assign({},pa||{n:P.n,c:P.c,s:qs,t:QS.length});A.c=clsSet(A.c)||clsGet();if(!A.c){A.c=clsSet(prompt('Em học lớp nào? (ví dụ 11A6)')||'')}return A}
-function certHTML(A){const lg=(typeof LG!=='undefined'&&LG&&LG.src&&LG.complete)?`<img class="lg" src="${LG.src}" alt="">`:'';
-return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Giấy chứng nhận - Trường THCS và THPT Phú Tân</title><style>
-@page{size:A4 landscape;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html,body{margin:0;background:#fff}body{font-family:'Times New Roman','Noto Serif','Liberation Serif',serif;color:#10213f}
-.pg{width:297mm;height:209mm;background:#fffdf8;padding:9mm;margin:0 auto;overflow:hidden}
-.o{height:100%;border:2.2mm double #1e3a8a;padding:3mm}.i{height:100%;border:.4mm solid #b45309;text-align:center;padding:10mm 20mm;display:flex;flex-direction:column;align-items:center}
-.lg{width:24mm;height:24mm;object-fit:contain;margin-bottom:3mm}
-.sc{font-weight:700;font-size:15pt;letter-spacing:.12em;color:#1e3a8a}.ad{font-weight:700;font-size:10pt;letter-spacing:.22em;color:#b45309;margin-top:1.5mm;padding:0 10mm 2.5mm;border-bottom:.3mm solid #1e3a8a}
-h1{margin:16mm 0 2mm;font-size:36pt;letter-spacing:.08em;color:#b91c1c}.st{font-weight:700;font-size:16pt;color:#1e3a8a}
-.nm{margin-top:18mm;font-weight:700;font-size:30pt;border-bottom:.3mm solid #cbd5e1;padding:0 12mm 1.5mm}.cl{margin-top:2mm;font-size:13pt;color:#475569}
-.tx{margin-top:7mm;font-size:13pt;line-height:1.5;max-width:200mm}.dt{margin-top:auto;font-style:italic;font-size:11pt}
-</style></head><body><div class="pg"><div class="o"><div class="i">${lg}<div class="sc">TRƯỜNG THCS VÀ THPT PHÚ TÂN</div><div class="ad">PHÚ TÂN – AN GIANG</div><h1>CHỨNG NHẬN</h1><div class="st">Chiến binh an toàn mạng</div><div class="nm">${esc(A.n)}</div>${A.c?`<div class="cl">Lớp ${esc(String(A.c).toUpperCase())}</div>`:''}<div class="tx">Đã hoàn thành xuất sắc chương trình tập huấn và thực hành kỹ năng <b>An toàn trên không gian mạng</b>.</div><div class="dt">Phú Tân, ngày ${today()}</div></div></div></div></body></html>`}
-function cert(pr,pa){const A=certData(pa);const c=document.createElement('canvas');c.width=1200;c.height=820;const x=c.getContext('2d'),F="'Be Vietnam Pro',sans-serif";
-let g=x.createLinearGradient(0,0,1200,820);g.addColorStop(0,'#06307a');g.addColorStop(1,'#2f8cff');x.fillStyle=g;x.fillRect(0,0,1200,820);
-x.fillStyle='#fff';x.beginPath();x.roundRect(30,30,1140,760,28);x.fill();
-x.strokeStyle='#2f8cff';x.lineWidth=4;x.setLineDash([14,10]);x.beginPath();x.roundRect(55,55,1090,710,20);x.stroke();x.setLineDash([]);
-x.textAlign='center';if(LG.complete)x.drawImage(LG,530,66,140,140);
-x.fillStyle='#0b5ed7';x.font=`800 54px ${F}`;x.fillText('GIẤY CHỨNG NHẬN',600,260);
-x.fillStyle='#55678a';x.font=`400 26px ${F}`;x.fillText('Chiến binh an toàn trên không gian mạng',600,310);
-x.fillStyle='#06307a';x.font=`800 64px ${F}`;x.fillText(A.n,600,430);
-if(A.c){x.font=`500 28px ${F}`;x.fillStyle='#55678a';x.fillText('Lớp '+String(A.c).toUpperCase(),600,475)}
-x.fillStyle='#10213f';x.font=`400 28px ${F}`;x.fillText('đã đạt bài kiểm tra và hoàn thành 5 nhiệm vụ thực tế về an toàn mạng',600,550);
-x.fillStyle='#0b5ed7';x.font=`800 56px ${F}`;x.fillText(`Điểm: ${A.s}/${A.t} · Xếp loại: ${rank(A.s/A.t)}`,600,640);
-x.fillStyle='#55678a';x.font=`400 24px ${F}`;x.fillText('Ngày '+today(),600,700);x.fillStyle='#06307a';x.font=`800 30px ${F}`;x.fillText('Trường THCS và THPT Phú Tân',600,748);
-if(pr){const w=window.open('','_blank');if(!w){alert('Hãy cho phép cửa sổ bật lên để in.');return}w.document.write(certHTML(A));w.document.close();setTimeout(()=>w.print(),600)}
+function certPct(){try{return pgOf(U?(U.em||U.name):'').pct}catch(e){return null}}
+async function certDraw(A){
+const F="'Be Vietnam Pro','Segoe UI',Arial,sans-serif";
+try{await Promise.all(['400','500','700','800'].map(w=>document.fonts.load(w+' 40px "Be Vietnam Pro"')))}catch(e){}
+try{if(LG&&!LG.complete)await new Promise(r=>{LG.onload=r;LG.onerror=r;setTimeout(r,3000)})}catch(e){}
+const W=2400,H=1697,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+x.fillStyle='#fffdf8';x.fillRect(0,0,W,H);
+x.strokeStyle='#1e3a8a';x.lineWidth=12;x.strokeRect(60,60,W-120,H-120);x.lineWidth=4;x.strokeRect(86,86,W-172,H-172);
+x.strokeStyle='#b45309';x.lineWidth=3;x.strokeRect(120,120,W-240,H-240);
+x.textAlign='center';x.textBaseline='alphabetic';
+if(LG&&LG.naturalWidth){x.save();x.globalAlpha=.07;x.drawImage(LG,W/2-420,H/2-420,840,840);x.restore();x.drawImage(LG,W/2-115,150,230,230)}
+x.fillStyle='#1e3a8a';x.font='800 54px '+F;x.fillText('TRƯỜNG THCS VÀ THPT PHÚ TÂN',W/2,470);
+x.fillStyle='#b45309';x.font='700 34px '+F;x.fillText('PHÚ TÂN – AN GIANG',W/2,526);
+x.strokeStyle='#1e3a8a';x.lineWidth=3;x.beginPath();x.moveTo(W/2-240,552);x.lineTo(W/2+240,552);x.stroke();
+x.fillStyle='#b91c1c';x.font='800 140px '+F;x.fillText('CHỨNG NHẬN',W/2,740);
+x.fillStyle='#1e3a8a';x.font='700 56px '+F;x.fillText('Chiến binh an toàn mạng',W/2,820);
+let fs=96,nm=String(A.n||'');x.font='800 '+fs+'px '+F;while(x.measureText(nm).width>1700&&fs>40){fs-=4;x.font='800 '+fs+'px '+F}
+x.fillStyle='#10213f';x.fillText(nm,W/2,970);
+const nw=Math.max(700,Math.min(1800,x.measureText(nm).width+160));x.strokeStyle='#cbd5e1';x.lineWidth=3;x.beginPath();x.moveTo(W/2-nw/2,1000);x.lineTo(W/2+nw/2,1000);x.stroke();
+let y=1050;if(A.c){x.fillStyle='#475569';x.font='500 42px '+F;x.fillText('Lớp '+String(A.c).toUpperCase(),W/2,y);y+=30}
+x.fillStyle='#10213f';x.font='400 44px '+F;x.fillText('Đã hoàn thành xuất sắc chương trình tập huấn và thực hành kỹ năng',W/2,y+60);
+x.font='800 44px '+F;x.fillText('An toàn trên không gian mạng.',W/2,y+120);
+if(A.p!=null){const p=Math.max(0,Math.min(100,A.p)),bw=900,bx=W/2-bw/2,by=y+215;x.fillStyle='#dbe8fb';x.beginPath();x.roundRect(bx,by,bw,22,11);x.fill();x.fillStyle='#12a36b';x.beginPath();x.roundRect(bx,by,Math.max(22,bw*p/100),22,11);x.fill();x.fillStyle='#10213f';x.font='700 34px '+F;x.fillText('Tiến độ hoàn thành: '+p+'%',W/2,by+72)}
+return c}
+function certOut(c,pr,w){
+if(pr){const u=c.toDataURL('image/png');w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Giấy chứng nhận - Trường THCS và THPT Phú Tân</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}img{display:block;width:297mm;height:209mm;margin:0 auto}@media screen{img{max-width:100%;height:auto}}</style></head><body><img src="'+u+'" alt="Giấy chứng nhận"></body></html>');w.document.close();const im=w.document.querySelector('img');const go=()=>setTimeout(()=>w.print(),300);if(im.complete)go();else im.onload=go}
 else c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='giay-chung-nhan-an-toan-mang.png';a.click()})}
+async function certRun(A,pr){let w=null;if(pr){w=window.open('','_blank');if(!w){alert('Hãy cho phép cửa sổ bật lên để in.');return}w.document.write('<p style="font:16px Arial;padding:20px">Đang tạo giấy chứng nhận…</p>')}
+const c=await certDraw(A);if(w)w.document.open();certOut(c,pr,w)}
+function cert(pr,pa){const A=certData(pa);if(A.p==null)A.p=certPct();return certRun(A,pr)}
+function certOf(r){const ps=store.get('sm_pass:'+r.key)||{};return {n:ps.n||r.name,c:String(r.cls||ps.c||'').toUpperCase(),s:ps.s!=null?ps.s:Math.round(r.best*10),t:ps.t||10,p:r.pg.pct}}
 function saveH(r){store.set('sm_last',r);const h=store.get('sm_hist')||[];h.push(r);store.set('sm_hist',h.slice(-300));if(CFG.SHEET)try{fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify(r)}).catch(()=>{})}catch(e){}renderH()}
 function csv(){const h=store.get('sm_hist')||[];const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const t='\ufeff'+['Mã ẩn danh,Khối,Điểm,Tổng câu,Xếp loại,Ngày',...h.map(r=>[anonId(r.e||r.u||r.n),gradeOf(r.c),r.s,r.t,r.r,r.d].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ket-qua-trac-nghiem.csv';a.click()}
 let gvHideName=true; // mặc định ẩn danh HS-xxxxxx khi giáo viên mở trang (an toàn khi chụp hình, chiếu)
@@ -1069,11 +1074,11 @@ function shLine(){return (shOK()?(REMP?' ☁️ Đang gộp cả dữ liệu t�
 function progHTML(L){
 if(!L.length)return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh</h3><p class="qn">Chưa có tài khoản học sinh nào trên thiết bị này.'+shLine()+'</p>';
 const avg=Math.round(L.reduce((a,r)=>a+r.pg.pct,0)/L.length),cl_=r=>esc(String(r.cls||'').toUpperCase()||'—');
-return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+' tài khoản · trung bình '+avg+'%)</h3><p class="qn" style="margin-bottom:8px">🔄 Tự cập nhật mỗi vài giây. Mỗi thao tác của học sinh được ghi ngay, tắt máy hay mất điện vẫn giữ nguyên.'+shLine()+'</p><div style="overflow-x:auto;margin:8px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Tiến độ</th><th>Đang ở / hoạt động gần nhất</th><th>Trắc nghiệm</th><th>Nhiệm vụ thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td><b>'+showName(r.key,r.name)+'</b><br><small>'+(gvHideName?'Đã ẩn danh':anonId(r.key))+'</small></td><td><b>'+cl_(r)+'</b></td><td>'+bar(r.pg.pct)+'</td><td style="white-space:normal;min-width:200px">'+(r.pg.t?esc(r.pg.l)+'<br><small>'+esc(fmtT(r.pg.t))+'</small>':'<small>Chưa bắt đầu</small>')+'</td><td>'+(r.att?r.att+' lượt · '+(r.best*10).toFixed(1)+'/10':'Chưa làm')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'✅ Đủ điều kiện':'⏳ Chưa')+'</td></tr>').join('')+'</table></div>'
+return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+' tài khoản · trung bình '+avg+'%)</h3><p class="qn" style="margin-bottom:8px">🔄 Tự cập nhật mỗi vài giây. Mỗi thao tác của học sinh được ghi ngay, tắt máy hay mất điện vẫn giữ nguyên.'+shLine()+'</p><div style="overflow-x:auto;margin:8px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Tiến độ</th><th>Đang ở / hoạt động gần nhất</th><th>Trắc nghiệm</th><th>Nhiệm vụ thực tế</th><th>Chứng nhận</th><th>In chứng nhận</th></tr>'+L.map(r=>'<tr><td><b>'+showName(r.key,r.name)+'</b><br><small>'+(gvHideName?'Đã ẩn danh':anonId(r.key))+'</small></td><td><b>'+cl_(r)+'</b></td><td>'+bar(r.pg.pct)+'</td><td style="white-space:normal;min-width:200px">'+(r.pg.t?esc(r.pg.l)+'<br><small>'+esc(fmtT(r.pg.t))+'</small>':'<small>Chưa bắt đầu</small>')+'</td><td>'+(r.att?r.att+' lượt · '+(r.best*10).toFixed(1)+'/10':'Chưa làm')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'✅ Đủ điều kiện':'⏳ Chưa')+'</td><td>'+(certOK(r)?'<button class="btn d" data-pc="'+esc(r.key)+'" data-pm="1" style="padding:6px 12px;font-size:.8rem;background:var(--b4)">🖨️ In</button> <button class="btn d" data-pc="'+esc(r.key)+'" style="padding:6px 12px;font-size:.8rem">🎓 PNG</button>':'<small>Chưa đủ điều kiện</small>')+'</td></tr>').join('')+'</table></div>'
 +L.map(r=>'<details class="quiz" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">'+showName(r.key,r.name)+' · Lớp '+cl_(r)+' · '+r.pg.pct+'% · xem chi tiết từng phần</summary><p class="qn" style="margin:8px 0 0">Lớp học sinh đã ghi: <b>'+cl_(r)+'</b> · Mã ẩn danh: <b>'+anonId(r.key)+'</b></p><table class="ht" style="margin-top:8px"><tr><th>Phần</th><th>Hoàn thành</th><th>Chi tiết</th></tr>'+r.pg.L.map(z=>'<tr><td style="white-space:normal">'+esc(z[0])+'</td><td>'+Math.round(z[1]*100)+'%</td><td style="white-space:normal">'+esc(z[2])+'</td></tr>').join('')+'</table></details>').join('')
 +'<div class="cta" style="margin-top:12px"><button class="btn d" id="pgc">⬇️ Tải báo cáo tiến độ (CSV ẩn danh, có lớp)</button><button class="btn d" id="pgp" style="background:var(--b4)">🖨️ In / lưu PDF báo cáo lớp</button></div><p class="qn" style="margin-top:8px">File CSV và bản in đã ẩn danh: dùng Mã ẩn danh (HS-xxxxxx), có cột Lớp (lớp học sinh đã ghi), không có họ tên, tài khoản hay nội dung tự luận.</p>'}
 var pgSig='';
-function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt,r.cls,gvHideName]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);
+function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt,r.cls,gvHideName]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);box.querySelectorAll('[data-pc]').forEach(bt=>bt.onclick=()=>{const r=L.find(q=>q.key===bt.dataset.pc);if(r)certRun(certOf(r),!!bt.dataset.pm)});
 if($('#pgs'))$('#pgs').onclick=()=>ldProg(true);
 if($('#pgc'))$('#pgc').onclick=()=>dl('bao-cao-tien-do-ca-lop-an-danh.csv',[['Mã ẩn danh','Lớp','Vai trò','Tiến độ tổng (%)','Hoạt động gần nhất','Vị trí gần nhất','NV1 Nhận diện (%)','NV2 Tình huống (%)','NV3 Trắc nghiệm (%)','NV4 Mini game (%)','NV5 Xử lý khi bị lừa (%)','Lượt trắc nghiệm','Điểm cao nhất (/10)','Nhiệm vụ thực tế','Chứng nhận','TT1 Xác thực 2 lớp (đã làm?)','TT2 Mật khẩu mạnh (đã làm?)','TT3 Quyền riêng tư (đã làm?)','TT4 Kể người thân (đã làm?)','TT5 Chặn và báo số lạ (đã làm?)'],...L.map(r=>[anonId(r.key),String(r.cls||'').toUpperCase(),ROLEL[r.role]||'Học sinh',r.pg.pct,fmtT(r.pg.t),r.pg.l,...r.pg.L.slice(0,5).map(z=>Math.round(z[1]*100)),r.att,r.att?(r.best*10).toFixed(1):0,r.nt+'/5',certOK(r)?'Đủ điều kiện':'Chưa',...r.tasks.map(t=>t.d?'Đã làm':'Chưa làm')])]);
 if($('#pgp'))$('#pgp').onclick=()=>prt('Báo cáo tiến độ cả lớp (ẩn danh)','<h1>Báo cáo tiến độ học sinh</h1><p class="m">Dữ liệu đã ẩn danh: dùng Mã ẩn danh thay họ tên và tài khoản, có cột Lớp (lớp học sinh đã ghi), không kèm nội dung tự luận.</p><table><tr><th>Mã ẩn danh</th><th>Lớp</th><th>Tiến độ</th><th>Gần nhất</th><th>Trắc nghiệm</th><th>Thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td>'+anonId(r.key)+'</td><td>'+esc(String(r.cls||'').toUpperCase())+'</td><td>'+r.pg.pct+'%</td><td>'+esc(r.pg.l)+'<br><span class="m">'+esc(fmtT(r.pg.t))+'</span></td><td>'+(r.att?(r.best*10).toFixed(1)+'/10':'-')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'Đủ điều kiện':'Chưa')+'</td></tr>').join('')+'</table>'+L.map(r=>'<h2>'+anonId(r.key)+(r.cls?' · Lớp '+esc(String(r.cls).toUpperCase()):'')+' · '+r.pg.pct+'%</h2><table>'+r.pg.L.map(z=>'<tr><td style="width:40%">'+esc(z[0])+'</td><td style="width:12%">'+Math.round(z[1]*100)+'%</td><td>'+esc(z[2])+'</td></tr>').join('')+'</table>').join(''))}
