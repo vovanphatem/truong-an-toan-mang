@@ -217,3 +217,27 @@ Nút "Tải ảnh" vẫn xuất ảnh PNG như trước.
    - Chỉ đưa lên Vercel MỘT bộ: index.html (+ vercel.json giữ nguyên để có các chặn bảo mật). Không để 2 file GV.html và HS.html riêng.
    - Xóa dữ liệu thử: (a) trên máy dùng thử, mở tab ẩn danh để kiểm tra lại; (b) trong Google Sheet, mở các trang tính KhaoSat, TienDo và Ket qua trac nghiem,
      xóa các dòng thử (giữ dòng tiêu đề). Nên làm đúng trước khi khảo sát thật để số liệu 60–100 học sinh sạch.
+
+
+==== SỬA LỖI 06/12/2026 (cô Vy báo: tiến trình không lên 100%; tải Google Sheet báo lỗi) ====
+1) Tiến trình kẹt 90%: có 2 nguyên nhân, đã sửa cả hai.
+   - Nhiệm vụ 2 (Tình huống): trước đây chỉ tính số câu TRẢ LỜI ĐÚNG, nên em nào chọn sai dù 1 câu thì không bao giờ đạt 6/6. Nay tính theo số tình huống ĐÃ LÀM.
+   - Nhiệm vụ 5 (Xử lý khi bị lừa): trước đây chỉ ghi nhận khi 30% phần này hiện trên màn hình; phần này rất dài nên trên điện thoại không bao giờ đủ 30%. Nay chỉ cần cuộn tới và xem phần này.
+   Học sinh đã bị kẹt: đăng nhập lại, làm thêm 1 lượt Tình huống (6 câu) và cuộn tới mục "Nếu lỡ bị lừa" là lên 100% (dữ liệu cũ vẫn giữ trên máy).
+   Phần Nhiệm vụ 1 vẫn cần xem đủ 21 thẻ SAU KHI đã đăng nhập (thẻ xem lúc chưa đăng nhập không tính).
+2) Tải Google Sheet: web nay báo ĐÚNG nguyên nhân thay vì một câu chung "Không tải được":
+   - sai mã KEY; Apps Script đòi đăng nhập (quyền chưa là "Bất kỳ ai"); Apps Script còn bản cũ; link trả trang lỗi; mạng chậm/không có mạng.
+   Đã bỏ việc vẽ lại bảng mỗi 10 giây, không hỏi lại KEY mỗi lần (nhớ trong phiên), chống bấm nhiều lần.
+   BẮT BUỘC làm lại 1 lần: dán lại toàn bộ google-apps-script.gs mới vào Apps Script > Triển khai > Quản lý bản triển khai > Sửa > Phiên bản MỚI > Triển khai.
+   (Bản mới: khóa chống ghi trùng cho mọi loại dữ liệu, báo lỗi dạng JSON, ngày không còn bị đổi định dạng.)
+Sau khi đưa lên Vercel, kéo xuống cuối trang xem dòng "Phiên bản web: 06/12/2026".
+
+==== CẬP NHẬT: Ô TÌM KIẾM Ở TÀI KHOẢN GIÁO VIÊN + CHÂN TRANG MÀU VÀNG ====
+- Tài khoản giáo viên có ô "🔍 Tìm học sinh" phía trên bảng thống kê: gõ tên (không cần dấu), lớp (vd 8a1) hoặc mã HS-xxxxxx. Lọc cùng lúc bảng tiến độ, chi tiết từng em và bảng lịch sử làm bài.
+  Lưu ý: khi đang ở chế độ ẩn danh thì tên không hiện nên chỉ tìm được theo lớp hoặc mã HS; muốn tìm theo tên hãy bấm "Đang ẩn danh (bấm để hiện tên)".
+- Chân trang (footer) đổi sang nền vàng, chữ xanh đậm để nổi bật. Muốn đổi sắc vàng: sửa dòng CSS "footer{background:linear-gradient(180deg,#ffd84d,#ffb703)...".
+
+==== MÀU NỀN TỪNG KHU VỰC (theo file Ma_nguon_web_index_html_hoan_chinh.docx) ====
+Nhận diện #eef5ff (xanh nhạt) · Tình huống #fff7ed (cam nhạt) · Trắc nghiệm #f5f3ff (tím nhạt) · Mini game #ecfdf5 (xanh lá nhạt) · Nếu lỡ bị lừa #fff5f5 (hồng nhạt) · Phụ huynh #fffbeb (vàng nhạt) · Thực tế #fdf4ff (hồng tím nhạt). Chữ phụ đậm hơn (#475569) cho dễ đọc.
+Chân trang giữ xanh đậm như trong file. Muốn chân trang màu vàng: đổi dòng CSS "footer{background:#041d49;color:#b7cdf5;..." thành "footer{background:#ffd84d;color:#3d2c00;..." và .ft b thành màu #06307a.
+Các tính năng mới hơn file Word (ô tìm kiếm GV, sửa tiến trình 100%, tải Google Sheet tự thử lại, giấy chứng nhận, lớp, ẩn danh...) vẫn được giữ nguyên.

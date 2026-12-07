@@ -5,6 +5,18 @@ const q = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
 const out = s => ContentService.createTextOutput(s);
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    return handlePost(e);
+  } catch (err) {
+    return out('error: ' + err);
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+}
+
+function handlePost(e) {
   if (!e.postData || e.postData.contents.length > 20000) return out('too big');
   const r = JSON.parse(e.postData.contents);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -16,9 +28,7 @@ function doPost(e) {
     if (!key) return out('no key');
     const sh = ss.getSheetByName('TienDo') || ss.insertSheet('TienDo');
     if (sh.getLastRow() == 0) sh.appendRow(['Cập nhật', 'Tài khoản', 'Họ tên', 'Vai trò', 'Tiến độ %', 'Vị trí gần nhất', 'Dữ liệu (JSON)']);
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
+    {
       let row = -1;
       const n = sh.getLastRow() - 1;
       if (n > 0) {
@@ -28,7 +38,7 @@ function doPost(e) {
       const g = s.pg || {};
       const rec = [new Date(), q(key), q(String(s.name || '').slice(0, 60)), q(s.role || 'HS'), Number(g.pct) || 0, q(String(g.l || '').slice(0, 120)), JSON.stringify(s)];
       if (row > 0) sh.getRange(row, 1, 1, 7).setValues([rec]); else sh.appendRow(rec);
-    } finally { lock.releaseLock(); }
+    }
     return out('ok');
   }
 
@@ -39,9 +49,7 @@ function doPost(e) {
     if (!id || !Array.isArray(v.answers) || v.answers.length != 10) return out('bad');
     const sh = ss.getSheetByName('KhaoSat') || ss.insertSheet('KhaoSat');
     if (sh.getLastRow() == 0) sh.appendRow(['Cập nhật', 'Tài khoản', 'Giai đoạn', 'Họ tên', 'Cấp', 'Lớp', 'Điểm TB', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Số NV thực tế', 'Đạt trắc nghiệm', 'Dữ liệu (JSON)']);
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
+    {
       let row = -1;
       const n = sh.getLastRow() - 1;
       if (n > 0) {
@@ -51,7 +59,7 @@ function doPost(e) {
       const a = v.answers.map(x => Math.max(1, Math.min(5, Number(x) || 1)));
       const rec = [new Date(), q(id), st, q(String(v.name || '').slice(0, 60)), v.level == 't' ? 'THPT' : 'THCS', q(String(v.cls || '').slice(0, 10)), Number(v.avgScore) || 0].concat(a, [Number(v.nt) || 0, v.pass ? 'Có' : 'Chưa', JSON.stringify(v)]);
       if (row > 0) sh.getRange(row, 1, 1, rec.length).setValues([rec]); else sh.appendRow(rec);
-    } finally { lock.releaseLock(); }
+    }
     return out('ok');
   }
 
@@ -64,7 +72,15 @@ function doPost(e) {
 
 function doGet(e) {
   const res = ContentService.createTextOutput().setMimeType(ContentService.MimeType.JSON);
-  if (e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
+  try {
+    return handleGet(e, res);
+  } catch (err) {
+    return res.setContent(JSON.stringify({ error: 'server', msg: String(err) }));
+  }
+}
+
+function handleGet(e, res) {
+  if (!e || !e.parameter || e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
   if (e.parameter.type == 'prog') {
@@ -85,6 +101,8 @@ function doGet(e) {
     return res.setContent(JSON.stringify(arr));
   }
 
-  const v = ss.getSheets()[0].getDataRange().getValues().slice(1);
-  return res.setContent(JSON.stringify(v.map(x => ({ n: x[1], c: x[2], s: x[3], t: x[4], r: x[5], d: x[6], u: x[7], o: x[8] }))));
+  const tz = ss.getSpreadsheetTimeZone();
+  const txt = v => v instanceof Date ? Utilities.formatDate(v, tz, 'dd/MM/yyyy') : v;
+  const v = ss.getSheets()[0].getDataRange().getValues().slice(1).slice(-2000);
+  return res.setContent(JSON.stringify(v.map(x => ({ n: x[1], c: x[2], s: x[3], t: x[4], r: x[5], d: txt(x[6]), u: x[7], o: x[8] }))));
 }

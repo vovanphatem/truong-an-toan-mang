@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--b1:#0b5ed7;--b2:#2f8cff;--b3:#e8f2ff;--b4:#06307a;--ink:#10213f;--mut:#55678a;--bg:#f6faff;--ok:#12a36b;--bad:#e5484d;--warn:#f5a524;--r:22px}
+:root{--b1:#0b5ed7;--b2:#2f8cff;--b3:#e8f2ff;--b4:#06307a;--ink:#10213f;--mut:#475569;--bg:#f6faff;--ok:#12a36b;--bad:#e5484d;--warn:#f5a524;--r:22px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
@@ -324,7 +324,7 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
       <div class="cta" style="margin-bottom:16px">
         <button type="button" class="btn d" id="gvst">📊 Mở thống kê Trước – Sau (Pre/Post)</button>
       </div>
-      <div id="tp" hidden style="margin:0 0 16px"><div id="hd"></div></div>
+      <div id="tp" hidden style="margin:0 0 16px"><div id="gvsr" style="position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="gvq" type="search" placeholder="🔍 Tìm học sinh theo tên, lớp (vd: 8a1), mã HS-…" autocomplete="off" style="flex:1 1 240px;min-width:0;padding:10px 14px;border:2px solid #b7cdf5;border-radius:99px;font:inherit;background:#fff;color:var(--ink)"><span id="gvcnt" class="qn" style="margin:0"></span></div><div id="hd"></div></div>
       <details style="margin-top:4px"><summary style="font-weight:700;cursor:pointer;color:var(--b4)">📘 Sổ tay xử lý sự cố 3 mức và bảo vệ dữ liệu học sinh</summary>
       <div class="pht">
         <div><b>1. Nguyên tắc tiếp nhận HS gặp sự cố:</b> Lắng nghe bình tĩnh, không hỏi “tại sao em lại làm thế”, không đổ lỗi, không hứa giữ bí mật tuyệt đối mà chỉ chia sẻ với người có trách nhiệm hỗ trợ.</div>
@@ -336,14 +336,14 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
   </div>
 </section>
 <section id="khaosat" style="padding:20px 0 0"><div class="wrap"><div id="svpre"></div></div></section>
-<section id="nhandien"><div class="wrap rv">
+<section id="nhandien" style="background:#eef5ff"><div class="wrap rv">
 <h2 data-m="🎯 Nhiệm vụ 1">Nhận diện các kiểu lừa đảo</h2><p style="font-size:.82rem;font-weight:700;color:#0b5ed7;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM1, ATM7 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Chạm vào từng thẻ để xem tình huống, nguyên nhân, hậu quả và cách khắc phục. Kẻ lừa đảo thay đổi chiêu thức, nhưng thường chỉ dùng vài cách đánh vào tâm lý: tham, sợ, vội, thương.</p>
 <div class="chips" id="chips"><button class="on" data-f="">Tất cả</button><button data-f="c">THCS (lớp 6–9)</button><button data-f="t">THPT (lớp 10–12)</button></div>
 <div class="grid" id="scams"></div>
 </div></section>
 
-<section id="tinhhuong" style="background:#fff"><div class="wrap rv">
+<section id="tinhhuong" style="background:#fff7ed"><div class="wrap rv">
 <h2 data-m="🎯 Nhiệm vụ 2">Tình huống tương tác</h2><p style="font-size:.82rem;font-weight:700;color:#c2410c;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM1, ATM2 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Đặt mình vào vai nhân vật, dù em đang dùng điện thoại hay máy tính. Mỗi lượt có 6 tình huống ngẫu nhiên lấy từ kho tình huống theo cấp học, nhiều tình huống dựa trên tin và video do VTV đăng tải (xem video ngay trong trang hoặc bấm vào nguồn để đọc bài gốc). Chọn cách xử lý và xem điều gì xảy ra.</p>
 <div class="chips" id="schips"><button class="on" data-f="">Tất cả</button><button data-f="c">THCS</button><button data-f="t">THPT</button></div>
@@ -352,20 +352,20 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
 <div><div class="prog"><i id="sprog"></i></div><div id="svid"></div><div id="sq"></div><div class="opts" id="sopts"></div><div class="fb" id="sfb"></div><div id="snext"></div></div>
 </div></div></section>
 
-<section id="tracnghiem"><div class="wrap rv">
+<section id="tracnghiem" style="background:#f5f3ff"><div class="wrap rv">
 <h2 data-m="🎯 Nhiệm vụ 3">Trắc nghiệm kiểm tra kiến thức</h2><p style="font-size:.82rem;font-weight:700;color:#6d28d9;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM1–ATM4 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Mỗi lượt gồm 10 câu lấy ngẫu nhiên từ ngân hàng 200 câu, chia 3 mức: nhận biết, thông hiểu, vận dụng. Đáp án được xáo trộn. Làm tốt để nhận giấy chứng nhận mang tên bạn.</p>
 <div class="quiz"><div class="prog"><i id="qprog"></i></div><div id="qbox"></div></div>
 </div></section>
 
-<section id="game" style="background:var(--b3)"><div class="wrap rv">
+<section id="game" style="background:#ecfdf5"><div class="wrap rv">
 <h2 data-m="🎯 Nhiệm vụ 4">Mini game cùng Meo Meo</h2><p style="font-size:.82rem;font-weight:700;color:#047857;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM3, ATM4 · Bậc TC1–NC1 (THCS &amp; THPT)</p><p class="sub">Vừa chơi vừa luyện phản xạ. Meo Meo sẽ cổ vũ và giải thích sau mỗi lượt.</p>
 <div class="gm"><div class="gside"><div class="say" id="gsay">Chọn trò chơi nhé!</div><div id="gmas"></div></div>
 <div class="gbox"><div class="tabs t5"><button id="g1" class="on">🎯 Săn lừa đảo</button><button id="g2">🧩 Ghép thẻ</button><button id="g3">🔒 Giữ bí mật</button><button id="g4">🚩 Soi dấu hiệu</button><button id="g5">🪜 Xếp bước</button></div><div id="gb"></div></div></div>
 </div></section>
 </div>
 <section id="gate"><div class="wrap"><div class="gt"><div id="gtmas"></div><div><h2>Đăng nhập để vào học cùng Meo Meo</h2><p class="sub">Bài học nhận diện, tình huống, trắc nghiệm và mini game dành cho học sinh có tài khoản. Hướng dẫn xử lý khi bị lừa và đường dây nóng luôn mở cho mọi người.</p><button class="btn d" id="gtb">🔐 Đăng nhập hoặc đăng ký</button></div></div><div id="pv" style="margin-top:28px"></div></div></section>
-<section id="xuly" style="background:#fff"><div class="wrap rv">
+<section id="xuly" style="background:#fff5f5"><div class="wrap rv">
 <h2 data-m="🎯 Nhiệm vụ 5">Nếu lỡ bị lừa, hãy làm ngay</h2><p style="font-size:.82rem;font-weight:700;color:#b91c1c;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM4, ATM8 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Càng báo sớm càng có cơ hội giữ lại tiền và thông tin. Bị lừa không phải là lỗi của bạn.</p>
 <div style="background:#fff1f2;border:2px solid #fecdd3;border-radius:18px;padding:16px 18px;margin-bottom:18px">
@@ -381,7 +381,7 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
 </div>
 <div class="golden"><div><span>🚫</span>Không đưa OTP, mật khẩu, mã QR cho bất kỳ ai</div><div><span>🔍</span>Nghi ngờ thì gọi lại số chính thức để xác minh</div><div><span>⏳</span>Ai giục “làm ngay” thì càng phải chậm lại</div><div><span>🤝</span>Chuyện tiền bạc luôn hỏi người lớn trước</div></div>
 </div></section>
-<section id="phc" style="padding:54px 0;background:var(--b3)">
+<section id="phc" style="padding:54px 0;background:#fffbeb">
   <div class="wrap">
     <h2>Góc phụ huynh đồng hành cùng con</h2>
     <p class="sub">Vài việc nhỏ giúp con an toàn hơn trên không gian mạng (xem trực tiếp không cần đăng nhập).</p>
@@ -395,7 +395,7 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
 </section>
 
 
-<section id="thucte" style="background:linear-gradient(180deg,#fff,#fdf4ff)"><div class="wrap rv">
+<section id="thucte" style="background:#fdf4ff"><div class="wrap rv">
 <h2 data-m="🎯 Thử thách thực tế">5 nhiệm vụ thực tế ngoài đời</h2><p style="font-size:.82rem;font-weight:700;color:#a21caf;margin-top:6px">📘 Chuẩn NLS Bộ GD&amp;ĐT (TT 02/2025/TT-BGDĐT): ATM3, ATM4, ATM8 · Bậc TC1–NC1 (THCS &amp; THPT)</p>
 <p class="sub">Làm thật theo từng bước, bằng điện thoại hoặc máy tính đều được, rồi trả lời câu hỏi tự luận bằng lời của chính em (ít nhất 40 ký tự, khoảng 3–5 câu). Không ghi mật khẩu hay mã OTP vào bài. Hệ thống sẽ kiểm tra: em phải tích đủ các bước đã làm thật và trả lời đúng trọng tâm thì nhiệm vụ mới được ghi nhận. Hoàn thành đủ 5/5 nhiệm vụ và đạt từ 6/10 điểm trắc nghiệm để nhận giấy chứng nhận. Tiến độ được lưu theo tài khoản, thoát ra vẫn còn.</p>
 <div class="tprog"><div class="prog"><i id="tpb"></i></div><b id="tpt">0/5 · 0%</b></div>
@@ -655,7 +655,7 @@ $('#sfb').className='fb';$('#snext').innerHTML='';$('#svid').innerHTML=scVid(s);
 const opts=shuf(s.o);$('#sopts').innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('');
 document.querySelectorAll('#sopts .opt').forEach(b=>b.onclick=()=>{const o=opts[b.dataset.i];
 document.querySelectorAll('#sopts .opt').forEach((x,k)=>{x.disabled=true;if(opts[k][1])x.classList.add('ok')});
-if(!o[1])b.classList.add('bad');else{sc++;mark('s',sc)}
+if(!o[1])b.classList.add('bad');else sc++;mark('s',si+1)
 const f=$('#sfb');f.innerHTML=`<b class="rs" style="color:${o[1]?'var(--ok)':'var(--bad)'}">${o[1]?'✅ Chính xác!':'❌ Chưa đúng'}</b>${tagH(s,o[1])}${o[2]}${srcH(s)}`;f.className='fb show '+(o[1]?'g':'r');f.scrollIntoView({behavior:'smooth',block:'nearest'});
 $('#snext').innerHTML=`<button class="btn d" id="nx">${si<snPool.length-1?'Tình huống tiếp theo':'Xem kết quả'}</button>`;
 $('#nx').onclick=()=>{si++;si<snPool.length?loadS():endS()}})}
@@ -797,8 +797,24 @@ function renderH(){const all=REM||store.get('sm_hist')||[],h=all.slice().reverse
 const lk=(k,t)=>okForm(CFG[k])?`<a class="btn d" href="${esc(CFG[k])}" target="_blank" rel="noopener noreferrer">${t}</a> `:'';
 $('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px"><button type="button" class="btn d" id="tg_anon" style="background:${gvHideName?'#0f766e':'#b45309'}">${gvHideName?'🕵️ Đang ẩn danh (bấm để hiện tên)':'👁️ Đang hiện tên (bấm để ẩn danh)'}</button>${CFG.INWEB_SURVEY?'':lk('FORM_PRE','📝 Khảo sát trước')+lk('FORM_POST','📝 Khảo sát sau')+lk('FORM_RESULTS','📈 Kết quả khảo sát')}${shOK()?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ Google Sheet</button>':''}</div>`+(h.length?`<div style="overflow-x:auto;margin:12px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Mã ẩn danh</th><th>Ngày</th></tr>${h.map(r=>{const k=r.e||r.u||r.n;return `<tr><td>${gvHideName?'<i>Đã ẩn danh</i>':esc(r.n)}</td><td><b>${esc(String(r.c||'').toUpperCase())}</b></td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${anonId(k)}</td><td>${esc(r.d)}</td></tr>`}).join('')}</table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV (ẩn danh)</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn gom từ nhiều máy, bấm "Tải kết quả từ Google Sheet".</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
 if($('#tg_anon'))$('#tg_anon').onclick=()=>{gvHideName=!gvHideName;renderH()};
-if($('#csv')){$('#csv').onclick=csv;$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){store.set('sm_hist',[]);renderH()}}};if($('#ldsh'))$('#ldsh').onclick=ldSheet;bindProg()}
-let REM=null;async function ldSheet(){const k=prompt('Nhập mã xem kết quả (đặt trong Google Apps Script):');if(!k)return;try{const d=await(await fetch(CFG.SHEET+'?key='+encodeURIComponent(k))).json();if(!Array.isArray(d))return alert('Mã chưa đúng.');REM=d.filter(x=>x&&x.t);sessionStorage.setItem('sm_gk',k);renderH()}catch(e){alert('Không tải được. Kiểm tra link Apps Script (quyền truy cập: Bất kỳ ai).')}}
+if($('#csv')){$('#csv').onclick=csv;$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){store.set('sm_hist',[]);renderH()}}};if($('#ldsh'))$('#ldsh').onclick=ldSheet;bindProg();gvFilter()}
+var shBusy={};
+function shMsg(c){return {key:'Mã xem kết quả chưa đúng. Hãy nhập đúng KEY đã đặt trong Google Apps Script.',auth:'Google Apps Script đang đòi đăng nhập. Vào Triển khai > Quản lý bản triển khai > Sửa: "Thực thi bằng: Tôi", "Quyền truy cập: Bất kỳ ai", rồi chọn Phiên bản mới.',old:'Apps Script đang chạy bản cũ (chưa có phần tiến độ/khảo sát). Dán lại file google-apps-script.gs mới, rồi Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới.',srv:'Apps Script báo lỗi: ',html:'Link Apps Script trả về trang lỗi thay vì dữ liệu. Kiểm tra lại link /exec và triển khai phiên bản mới.',time:'Google Sheet phản hồi quá chậm (hơn 25 giây). Hãy thử lại sau ít phút.',net:'Không kết nối được tới Google Sheet. Kiểm tra mạng, hoặc mở trang bằng Chrome/Safari thay vì trình duyệt trong Zalo.'}[c]||'Không tải được.'}
+async function shGet1(type,k){const ctl=typeof AbortController=='function'?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),20000):0;
+try{const r=await fetch(CFG.SHEET+'?key='+encodeURIComponent(k)+(type?'&type='+type:'')+'&_='+Date.now(),ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'});const tx=await r.text();let d;
+try{d=JSON.parse(tx)}catch(e){return {e:/accounts\.google|ServiceLogin|Sign in|Đăng nhập/i.test(tx)?'auth':'html'}}
+if(Array.isArray(d)){if(type=='prog'&&d.length&&!d.some(x=>x&&x.key))return {e:'old'};if(type=='survey'&&d.length&&!d.some(x=>x&&x.studentId))return {e:'old'};return {d}}
+if(d&&d.error=='key')return {e:'key'};if(d&&d.error)return {e:'srv',m:String(d.msg||d.error)};return {e:'html'}}
+catch(e){return {e:e&&e.name=='AbortError'?'time':'net'}}finally{if(tm)clearTimeout(tm)}}
+// Google Apps Script hay chậm/lỗi ở lần đầu (khởi động nguội): tự thử lại tối đa 5 lần, không cần bấm nhiều lần
+async function shGet(type,k,on){let x;for(let i=1;i<=5;i++){if(on)try{on(i,5)}catch(e){}x=await shGet1(type,k);if(!x.e||!['net','html','time'].includes(x.e))return x;await new Promise(r=>setTimeout(r,800*i))}return x}
+// đánh thức Apps Script sớm (không cần mã) để lần tải thật nhanh hơn
+function shWarm(){try{if(shOK())fetch(CFG.SHEET+'?warm=1',{cache:'no-store'}).catch(()=>{})}catch(e){}}
+setTimeout(shWarm,1500);
+let REM=null;async function ldSheet(){let k=sessionStorage.getItem('sm_gk')||prompt('Nhập mã xem kết quả (đặt trong Google Apps Script):');if(!k||shBusy.r)return;shBusy.r=1;const b=$('#ldsh');if(b){b.disabled=true;b.textContent='⏳ Đang tải…'}
+const x=await shGet('',k,(i,n)=>{const bb=$('#ldsh');if(bb)bb.textContent='⏳ Đang tải (lần '+i+'/'+n+')…'});shBusy.r=0;
+if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');if(b){b.disabled=false;b.textContent='☁️ Tải kết quả từ Google Sheet'}return alert(shMsg(x.e)+(x.m||''))}
+sessionStorage.setItem('sm_gk',k);REM=x.d.filter(r=>r&&r.t);try{renderH()}catch(e){console.error(e);alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
 function confetti(){const cs=['#0b5ed7','#2f8cff','#f5a524','#12a36b','#e5484d'];for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*2}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
 
 /* ===== NHÂN VẬT & MINI GAME ===== */
@@ -858,7 +874,7 @@ g1intro();
 function pvr(){const s=SN[Math.random()*SN.length|0];$('#pv').innerHTML=`<h3 style="color:var(--b4);margin-bottom:14px">👀 Học thử miễn phí</h3><div class="grid">${cardH(0)}${cardH(1)}</div><div class="gt" style="margin-top:20px;grid-template-columns:1fr;text-align:left"><div><b>${s.who}</b><div class="msg" style="margin:10px 0">${s.msg}</div><p>${s.q}</p><div class="opts" id="pvo">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="fb" id="pvf"></div></div></div>`;bindC($('#pv'));
 $('#pvo').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=s.o[b.dataset.i];$('#pvo').querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add(o[1]?'ok':'bad');$('#pvf').innerHTML=`<b class="rs" style="color:${o[1]?'var(--ok)':'var(--bad)'}">${o[1]?'✅ Chính xác!':'❌ Chưa đúng'}</b>`+tagH(s,o[1])+o[2]+srcH(s)+' <b>Đăng nhập để học tiếp thêm '+(SN.length-1)+' tình huống nữa!</b>';$('#pvf').className='fb show '+(o[1]?'g':'r')})}
 pvr();initS();
-setTimeout(()=>{try{$('#ver').textContent='Phiên bản web: 29/11/2026'}catch(e){}},0);
+setTimeout(()=>{try{$('#ver').textContent='Phiên bản web: 06/12/2026'}catch(e){}},0);
 /* ===== Tô đỏ số điện thoại (156, 113, 111, 114, 115, 024.3209.1616) ở mọi nơi có nền sáng ===== */
 (function(){const RE=/(?<![\d.])(156|113|111|114|115|024\.?3209\.?1616)(?![\d])/g,BAD='SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,BUTTON,A.btn,.btn,.hero,#hero,header,footer,.ytf,.vlk,.opt,summary,.n,.tel,.chips,.tk,.vtx,.step b,#qbox .opt';
 function mark(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;const base=root.nodeType===3?root.parentNode:root;if(!base||!base.isConnected)return;const w=document.createTreeWalker(base,NodeFilter.SHOW_TEXT,{acceptNode(n){if(!n.nodeValue||!/\d/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;const el=n.parentElement;if(!el||el.closest(BAD))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),list=[];let n;while((n=w.nextNode()))list.push(n);
@@ -992,7 +1008,9 @@ function gradeOf(c){const m=String(c||'').match(/^\s*(\d{1,2})/);return m?m[1]:'
 function stCSV(){const X=stStats(),h=['Mã ẩn danh','Cấp','Khối','Ghép cặp'];['Trước','Sau'].forEach(p=>{for(let i=1;i<=10;i++)h.push(p+' Q'+i);h.push(p+' TB',p+' ngày')});h.push('Δ (Sau-Trước)','Số NV thực tế','Đạt trắc nghiệm ≥6/10','Tự luận trước','Tự luận sau');
  const rows=[h];X.ids.forEach(k=>{const a=X.m[k].pre,b=X.m[k].post,r=b||a,row=[anonId(k),r.level=='t'?'THPT':'THCS',gradeOf(r.cls),a&&b?'Có':'Chưa'];[a,b].forEach(z=>{for(let i=0;i<10;i++)row.push(z?z.answers[i]:'');row.push(z?z.avgScore.toFixed(2):'',z?z.date:'')});row.push(a&&b?(b.avgScore-a.avgScore).toFixed(2):'',b?b.nt:'',b?(b.pass?'Có':'Chưa'):'',a?a.open:'',b?b.open:'');rows.push(row)});dl('thong-ke-khao-sat-truoc-sau.csv',rows)}
 function stChartHTML(X){if(!X.pairs.length)return '';return `<div style="margin:14px 0;padding:12px;border:1px solid #cfe0ff;border-radius:14px;background:#fff"><b style="color:#06307a">📊 Biểu đồ so sánh 10 hành vi (Trước học: xám · Sau học: xanh)</b>${X.items.map((r,i)=>`<div style="margin:8px 0;font-size:.82rem"><div>${i+1}. ${SURVEY_QUESTIONS[i][1]} (<b>${r[0].toFixed(2)} → ${r[1].toFixed(2)}</b>)</div><div style="background:#e2e8f0;height:7px;border-radius:6px;margin:3px 0"><i style="display:block;height:7px;border-radius:6px;background:#94a3b8;width:${r[0]*20}%"></i></div><div style="background:#dbeafe;height:7px;border-radius:6px"><i style="display:block;height:7px;border-radius:6px;background:#0b5ed7;width:${r[1]*20}%"></i></div></div>`).join('')}</div>`}
-async function ldSurvey(){let k=sessionStorage.getItem('sm_gk')||prompt('Nhập mã xem kết quả (KEY đặt trong Google Apps Script):');if(!k)return;try{const d=await(await fetch(CFG.SHEET+'?key='+encodeURIComponent(k)+'&type=survey')).json();if(!Array.isArray(d)){sessionStorage.removeItem('sm_gk');alert('Mã chưa đúng.');return}sessionStorage.setItem('sm_gk',k);REMS=d.map(cleanRec).filter(Boolean);stRender()}catch(e){alert('Không tải được. Kiểm tra link Apps Script (quyền truy cập: Bất kỳ ai).')}}
+async function ldSurvey(){let k=sessionStorage.getItem('sm_gk')||prompt('Nhập mã xem kết quả (KEY đặt trong Google Apps Script):');if(!k||shBusy.s)return;shBusy.s=1;const x=await shGet('survey',k);shBusy.s=0;
+if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');return alert(shMsg(x.e)+(x.m||''))}
+sessionStorage.setItem('sm_gk',k);REMS=x.d.map(cleanRec).filter(Boolean);try{stRender()}catch(e){console.error(e);alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
 var idleT=Date.now();
 function stLock(){$('#st').classList.remove('show');REMS=null;try{REMP=null}catch(e){}try{sessionStorage.removeItem('sm_gk')}catch(e){}$('#stb').innerHTML='';gvHideName=true;if(U&&U.role=='GV'){try{renderH()}catch(e){}}}
 function idleCheck(){if(!(U&&U.role=='GV'))return;const d=Date.now()-idleT;
@@ -1078,10 +1096,16 @@ return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+'
 +L.map(r=>'<details class="quiz" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">'+showName(r.key,r.name)+' · Lớp '+cl_(r)+' · '+r.pg.pct+'% · xem chi tiết từng phần</summary><p class="qn" style="margin:8px 0 0">Lớp học sinh đã ghi: <b>'+cl_(r)+'</b> · Mã ẩn danh: <b>'+anonId(r.key)+'</b></p><table class="ht" style="margin-top:8px"><tr><th>Phần</th><th>Hoàn thành</th><th>Chi tiết</th></tr>'+r.pg.L.map(z=>'<tr><td style="white-space:normal">'+esc(z[0])+'</td><td>'+Math.round(z[1]*100)+'%</td><td style="white-space:normal">'+esc(z[2])+'</td></tr>').join('')+'</table></details>').join('')
 +'<div class="cta" style="margin-top:12px"><button class="btn d" id="pgc">⬇️ Tải báo cáo tiến độ (CSV ẩn danh, có lớp)</button><button class="btn d" id="pgp" style="background:var(--b4)">🖨️ In / lưu PDF báo cáo lớp</button></div><p class="qn" style="margin-top:8px">File CSV và bản in đã ẩn danh: dùng Mã ẩn danh (HS-xxxxxx), có cột Lớp (lớp học sinh đã ghi), không có họ tên, tài khoản hay nội dung tự luận.</p>'}
 var pgSig='';
-function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt,r.cls,gvHideName]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);box.querySelectorAll('[data-pc]').forEach(bt=>bt.onclick=()=>{const r=L.find(q=>q.key===bt.dataset.pc);if(r)certRun(certOf(r),!!bt.dataset.pm)});
+function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt,r.cls,gvHideName]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);gvFilter();box.querySelectorAll('[data-pc]').forEach(bt=>bt.onclick=()=>{const r=L.find(q=>q.key===bt.dataset.pc);if(r)certRun(certOf(r),!!bt.dataset.pm)});
 if($('#pgs'))$('#pgs').onclick=()=>ldProg(true);
 if($('#pgc'))$('#pgc').onclick=()=>dl('bao-cao-tien-do-ca-lop-an-danh.csv',[['Mã ẩn danh','Lớp','Vai trò','Tiến độ tổng (%)','Hoạt động gần nhất','Vị trí gần nhất','NV1 Nhận diện (%)','NV2 Tình huống (%)','NV3 Trắc nghiệm (%)','NV4 Mini game (%)','NV5 Xử lý khi bị lừa (%)','Lượt trắc nghiệm','Điểm cao nhất (/10)','Nhiệm vụ thực tế','Chứng nhận','TT1 Xác thực 2 lớp (đã làm?)','TT2 Mật khẩu mạnh (đã làm?)','TT3 Quyền riêng tư (đã làm?)','TT4 Kể người thân (đã làm?)','TT5 Chặn và báo số lạ (đã làm?)'],...L.map(r=>[anonId(r.key),String(r.cls||'').toUpperCase(),ROLEL[r.role]||'Học sinh',r.pg.pct,fmtT(r.pg.t),r.pg.l,...r.pg.L.slice(0,5).map(z=>Math.round(z[1]*100)),r.att,r.att?(r.best*10).toFixed(1):0,r.nt+'/5',certOK(r)?'Đủ điều kiện':'Chưa',...r.tasks.map(t=>t.d?'Đã làm':'Chưa làm')])]);
 if($('#pgp'))$('#pgp').onclick=()=>prt('Báo cáo tiến độ cả lớp (ẩn danh)','<h1>Báo cáo tiến độ học sinh</h1><p class="m">Dữ liệu đã ẩn danh: dùng Mã ẩn danh thay họ tên và tài khoản, có cột Lớp (lớp học sinh đã ghi), không kèm nội dung tự luận.</p><table><tr><th>Mã ẩn danh</th><th>Lớp</th><th>Tiến độ</th><th>Gần nhất</th><th>Trắc nghiệm</th><th>Thực tế</th><th>Chứng nhận</th></tr>'+L.map(r=>'<tr><td>'+anonId(r.key)+'</td><td>'+esc(String(r.cls||'').toUpperCase())+'</td><td>'+r.pg.pct+'%</td><td>'+esc(r.pg.l)+'<br><span class="m">'+esc(fmtT(r.pg.t))+'</span></td><td>'+(r.att?(r.best*10).toFixed(1)+'/10':'-')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'Đủ điều kiện':'Chưa')+'</td></tr>').join('')+'</table>'+L.map(r=>'<h2>'+anonId(r.key)+(r.cls?' · Lớp '+esc(String(r.cls).toUpperCase()):'')+' · '+r.pg.pct+'%</h2><table>'+r.pg.L.map(z=>'<tr><td style="width:40%">'+esc(z[0])+'</td><td style="width:12%">'+Math.round(z[1]*100)+'%</td><td>'+esc(z[2])+'</td></tr>').join('')+'</table>').join(''))}
+function vn(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function gvFilter(){const tp=$('#tp'),inp=$('#gvq');if(!tp||!inp)return;const q=vn(inp.value).trim().split(/\s+/).filter(Boolean),ok=t=>{const v=vn(t);return q.every(w=>v.includes(w))};let tot=0,sh=0;
+tp.querySelectorAll('table.ht').forEach(t=>{if(t.closest('details'))return;t.querySelectorAll('tr').forEach(r=>{if(r.querySelector('th'))return;tot++;const m=ok(r.textContent);if(m)sh++;r.style.display=m?'':'none'})});
+tp.querySelectorAll('details.quiz').forEach(d=>{const s=d.querySelector('summary');d.style.display=ok(s?s.textContent:'')?'':'none'});
+const c=$('#gvcnt');if(c)c.textContent=q.length?('Hiển thị '+sh+'/'+tot+' dòng'):''}
+document.addEventListener('input',e=>{if(e.target&&e.target.id=='gvq')gvFilter()});
 function bindProg(){const h=$('#hd');if(!h||!(U&&U.role=='GV'))return;h.insertAdjacentHTML('beforeend','<div id="pgbox"></div>');paintProg(true)}
 setInterval(()=>{if(U&&U.role=='GV'&&!document.hidden&&!$('#tp').hidden)paintProg()},3000);
 addEventListener('storage',()=>{if(U&&U.role=='GV')paintProg()});
@@ -1095,9 +1119,12 @@ function cleanSnap(x){if(!x||typeof x!='object'||!x.key)return null;const g=x.pg
 return {key:S(x.key,100),name:S(x.name,60),role:['HS','PH'].includes(x.role)?x.role:'HS',h:[],best:cl(x.best,0,1),att:cl(x.att,0,9999),nt:cl(x.nt,0,5),pass:!!x.pass,cls:S(x.cls,12),
 tasks:(Array.isArray(x.tasks)?x.tasks:[]).slice(0,5).map(t=>({t:S(t&&t.t,80),d:S(t&&t.d,20),a:S(t&&t.a,800)})),
 pg:{pct:Math.round(cl(g.pct,0,100)),t:cl(g.t,0,4e12),l:S(g.l,120),L:(Array.isArray(g.L)?g.L:[]).slice(0,12).map(z=>[S(z&&z[0],80),cl(z&&z[1],0,1),S(z&&z[2],80)])},remote:1}}
-async function ldProg(ask){if(!shOK())return;let k=sessionStorage.getItem('sm_gk')||'';if(!k){if(!ask)return;k=prompt('Nhập mã xem kết quả (KEY đặt trong Google Apps Script):');if(!k)return}
-try{const d=await(await fetch(CFG.SHEET+'?key='+encodeURIComponent(k)+'&type=prog')).json();if(!Array.isArray(d)){sessionStorage.removeItem('sm_gk');if(ask)alert('Mã chưa đúng.');return}
-sessionStorage.setItem('sm_gk',k);REMP=d.map(cleanSnap).filter(Boolean);paintProg(true)}catch(e){if(ask)alert('Không tải được. Kiểm tra link Apps Script (quyền truy cập: Bất kỳ ai).')}}
+async function ldProg(ask){if(!shOK()||shBusy.p)return;let k=sessionStorage.getItem('sm_gk')||'';if(!k){if(!ask)return;k=prompt('Nhập mã xem kết quả (KEY đặt trong Google Apps Script):');if(!k)return}
+shBusy.p=1;const x=await shGet('prog',k);shBusy.p=0;
+if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');if(ask)alert(shMsg(x.e)+(x.m||''));return}
+const first=!REMP;sessionStorage.setItem('sm_gk',k);REMP=x.d.map(cleanSnap).filter(Boolean);try{paintProg(!!ask||first)}catch(e){console.error(e);if(ask)alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
+
+
 setInterval(()=>{if(U&&U.role=='GV'&&!document.hidden&&!$('#tp').hidden&&sessionStorage.getItem('sm_gk'))ldProg(false)},10000);
 
 function pkey(){return 'sm_prog:'+(U?(U.em||U.name):'')}
@@ -1144,7 +1171,8 @@ if(U)renderT();if(U&&U.role=='GV')renderH();
 
 for(let k=2;k<=5;k++)$('#g'+k).addEventListener('click',()=>mark('g',k));
 $('#gb').addEventListener('click',e=>{if(e.target.closest('#g1go'))mark('g',1)});
-new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))mark('x')},{threshold:.3}).observe($('#xuly'))})();
+function xChk(){if(!U||U.role=='GV')return;const p=store.get('sm_pg:'+(U.em||U.name))||{};if(p.x)return;const el=$('#xuly');if(!el)return;const r=el.getBoundingClientRect(),vh=innerHeight||600,vis=Math.min(r.bottom,vh)-Math.max(r.top,0);if(vis>0&&vis>=Math.min(r.height*.3,vh*.4))mark('x')}
+addEventListener('scroll',xChk,{passive:true});setInterval(xChk,1500)})();
 $('#tl').oninput=e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const c=$('#tl small[data-c="'+t.dataset.n+'"]');if(c)c.textContent=t.value.trim().length+'/800 ký tự · cần ít nhất 40 ký tự · đã tự lưu nháp';tdSave(t.dataset.n)};
 $('#tl').onchange=e=>{const t=e.target;if(t.tagName!=='INPUT')return;const k=t.closest('.stk'),i=k&&(k.dataset.k!=null?k.dataset.k:k.dataset.d);if(i!=null)tdSave(i)};
 
