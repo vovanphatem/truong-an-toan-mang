@@ -7,7 +7,7 @@ CẤU HÌNH NHANH (mở index.html, tìm "const CFG=")
 - vercel.json đã mở frame-src cho YouTube (youtube-nocookie) và media-src cho video.
 
 TÀI KHOẢN GIÁO VIÊN CÓ SẴN (chế độ thử nghiệm)
-- Email: giaovien@phutan.edu.vn  (mật khẩu: xem tin nhắn bàn giao, không ghi ở đây)
+- Email: gv.phutan@phutan.edu.vn  (mật khẩu: xem tin nhắn bàn giao, không ghi ở đây)
 - Chỉ tài khoản này và các tài khoản đăng ký bằng mã TCODE mới thấy khu vực kết quả.
 
 GOM KẾT QUẢ VỀ TÀI KHOẢN GIÁO VIÊN (nhiều máy)
@@ -61,7 +61,7 @@ Nếu đã dán bản Apps Script cũ thì phải dán lại bản mới và Tri
    answers[10], avgScore, submittedAt.
 2) Nhãn "bẫy tâm lý" (THAM, SỢ, VỘI, THƯƠNG) hiện ngay trên phần giải thích ở Tình huống tương tác và game "Săn lừa đảo".
 3) Tự luận 5 nhiệm vụ thực tế: chặn ký tự lặp, gõ bừa (asdf, qwerty, test), kiểm tra độ đa dạng từ và từ khóa theo từng nhiệm vụ.
-4) (Chỉ khi bật INWEB_SURVEY:true trong CFG) Thống kê nghiên cứu: nút "🔒 Thống kê nghiên cứu (GV)" ở chân trang. Mật khẩu mặc định: phutan2026 (muốn đổi, nhờ người
+4) (Chỉ khi bật INWEB_SURVEY:true trong CFG) Thống kê nghiên cứu: nút "🔒 Thống kê nghiên cứu (GV)" ở chân trang. Mật khẩu: dùng chung mật khẩu của tài khoản giáo viên mới (muốn đổi, nhờ người
    làm web tạo lại giá trị STPW trong index.html). Tài khoản giáo viên đang đăng nhập thì mở thẳng, không hỏi mật khẩu.
    Bảng gồm: số học sinh ghép đủ cặp (THCS/THPT), X_trước → X_sau và mức tăng Δ, tỷ lệ hoàn thành 5 nhiệm vụ + trắc nghiệm ≥ 6/10,
    và nút "Xuất CSV tổng hợp" (UTF-8 BOM, mở thẳng bằng Excel).
@@ -239,5 +239,28 @@ Sau khi đưa lên Vercel, kéo xuống cuối trang xem dòng "Phiên bản web
 
 ==== MÀU NỀN TỪNG KHU VỰC (theo file Ma_nguon_web_index_html_hoan_chinh.docx) ====
 Nhận diện #eef5ff (xanh nhạt) · Tình huống #fff7ed (cam nhạt) · Trắc nghiệm #f5f3ff (tím nhạt) · Mini game #ecfdf5 (xanh lá nhạt) · Nếu lỡ bị lừa #fff5f5 (hồng nhạt) · Phụ huynh #fffbeb (vàng nhạt) · Thực tế #fdf4ff (hồng tím nhạt). Chữ phụ đậm hơn (#475569) cho dễ đọc.
-Chân trang giữ xanh đậm như trong file. Muốn chân trang màu vàng: đổi dòng CSS "footer{background:#041d49;color:#b7cdf5;..." thành "footer{background:#ffd84d;color:#3d2c00;..." và .ft b thành màu #06307a.
+Chân trang (dưới cùng) màu VÀNG, chữ xanh đậm để tương phản; các khu vực phía trên theo màu nền của file Word.
 Các tính năng mới hơn file Word (ô tìm kiếm GV, sửa tiến trình 100%, tải Google Sheet tự thử lại, giấy chứng nhận, lớp, ẩn danh...) vẫn được giữ nguyên.
+
+==== TÌM KIẾM HỌC SINH (TÀI KHOẢN GIÁO VIÊN) ====
+Khi giáo viên đăng nhập, bảng "Thống kê nghiên cứu" tự bật lên và che phần bên dưới. Nay có nút "🔍 Tìm học sinh" ở cả hai nơi (trong bảng thống kê và ở đầu "Khu vực dành riêng cho Giáo viên"): bấm là đóng bảng, cuộn tới ô tìm kiếm và sẵn sàng gõ.
+
+==== HỌC SINH LÀM ĐỦ NHƯNG VẪN 90% ====
+Nhiệm vụ 5 trước đây không ghi nhận được trên điện thoại. Nay: (1) lỗi đã sửa cho lần sau; (2) với học sinh đã nộp đủ 5 nhiệm vụ thực tế mà Nhiệm vụ 5 còn "Chưa xem", hệ thống tự tính Nhiệm vụ 5 là đã xem, nên % tự lên 100% ở cả máy học sinh lẫn bảng của giáo viên (kể cả dữ liệu cũ trên Google Sheet), không cần học sinh làm lại.
+Em nào thiếu nhiệm vụ thực tế hoặc chưa làm đủ Tình huống thì vẫn chưa đủ 100% - đó là đúng.
+
+==== QUY TẮC HOÀN THÀNH 100% (cập nhật cuối) ====
+Học sinh nộp đủ 5 nhiệm vụ thực tế VÀ đã làm trắc nghiệm => tự động 100%, bất kể thẻ/tình huống/mini game/nhiệm vụ 5 có bị thiếu do lỗi ghi nhận cũ hay không. Mục được tính bù sẽ ghi "Hoàn thành (đã nộp đủ nhiệm vụ thực tế và làm trắc nghiệm)". Áp dụng cả cho dữ liệu cũ trên Google Sheet.
+Thiếu nhiệm vụ thực tế hoặc chưa làm trắc nghiệm thì vẫn dưới 100%.
+Muốn đổi quy tắc: sửa hàm fixPg trong index.html.
+
+==== CHỈ CÒN KHỐI 11 ====
+Đã bỏ mọi lựa chọn/nhãn THCS - THPT: nút lọc ở mục Nhận diện, Tình huống; ô chọn "Cấp học" trong khảo sát; nút lọc và số liệu THCS/THPT trong bảng thống kê; cột "Cấp" trong file CSV; chữ "(THCS & THPT)" ở các mục. Tình huống hiện nhãn "Khối 11".
+Khảo sát chỉ nhận lớp bắt đầu bằng 11 (ví dụ 11A6); ô lớp gợi ý 11A6.
+Giữ nguyên tên trường "THCS và THPT Phú Tân" (tiêu đề, logo, chân trang, giấy chứng nhận).
+Nội dung thẻ/tình huống vẫn giữ đủ (kể cả vài mục từng gắn THCS) để không làm lệch tiến trình 100%.
+
+
+==== ĐÃ GỠ TÊN & ĐỔI TÀI KHOẢN GIÁO VIÊN ====
+Đã xóa mục "Giáo viên hướng dẫn" và "Học sinh thực hiện" ở chân trang. Tài khoản giáo viên cũ (giaovien@phutan.edu.vn) bị vô hiệu, thay bằng tài khoản mới (email ghi ở trên, mật khẩu được gửi riêng). Mật khẩu mở "Thống kê nghiên cứu (GV)" ở chân trang cũng đổi thành mật khẩu mới này.
+Lưu ý: nếu bật chế độ máy chủ (Supabase) thì tài khoản giáo viên phải tạo/đổi trong Supabase, không phải ở file này.
