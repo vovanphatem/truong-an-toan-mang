@@ -254,13 +254,17 @@ Học sinh nộp đủ 5 nhiệm vụ thực tế VÀ đã làm trắc nghiệm 
 Thiếu nhiệm vụ thực tế hoặc chưa làm trắc nghiệm thì vẫn dưới 100%.
 Muốn đổi quy tắc: sửa hàm fixPg trong index.html.
 
-==== CHỈ CÒN KHỐI 11 ====
-Đã bỏ mọi lựa chọn/nhãn THCS - THPT: nút lọc ở mục Nhận diện, Tình huống; ô chọn "Cấp học" trong khảo sát; nút lọc và số liệu THCS/THPT trong bảng thống kê; cột "Cấp" trong file CSV; chữ "(THCS & THPT)" ở các mục. Tình huống hiện nhãn "Khối 11".
-Khảo sát chỉ nhận lớp bắt đầu bằng 11 (ví dụ 11A6); ô lớp gợi ý 11A6.
-Giữ nguyên tên trường "THCS và THPT Phú Tân" (tiêu đề, logo, chân trang, giấy chứng nhận).
-Nội dung thẻ/tình huống vẫn giữ đủ (kể cả vài mục từng gắn THCS) để không làm lệch tiến trình 100%.
-
-
-==== ĐÃ GỠ TÊN & ĐỔI TÀI KHOẢN GIÁO VIÊN ====
-Đã xóa mục "Giáo viên hướng dẫn" và "Học sinh thực hiện" ở chân trang. Tài khoản giáo viên cũ (giaovien@phutan.edu.vn) bị vô hiệu, thay bằng tài khoản mới (email ghi ở trên, mật khẩu được gửi riêng). Mật khẩu mở "Thống kê nghiên cứu (GV)" ở chân trang cũng đổi thành mật khẩu mới này.
+==== ĐỔI TÀI KHOẢN GIÁO VIÊN ====
+Chân trang vẫn ghi "Giáo viên hướng dẫn" và "Học sinh thực hiện", và vẫn có lựa chọn THCS/THPT như ban đầu. Tài khoản giáo viên cũ (giaovien@phutan.edu.vn) bị vô hiệu, thay bằng tài khoản mới (email ghi ở trên, mật khẩu được gửi riêng). Mật khẩu mở "Thống kê nghiên cứu (GV)" ở chân trang cũng đổi thành mật khẩu mới này.
 Lưu ý: nếu bật chế độ máy chủ (Supabase) thì tài khoản giáo viên phải tạo/đổi trong Supabase, không phải ở file này.
+
+
+==== CHATBOX HƯỚNG DẪN + HỘP THƯ TÂM LÝ HỌC ĐƯỜNG (theo file Code-Chatbox-HopThuTamLy) ====
+Nút nổi "💬 Hỏi đáp & Tâm lý học đường" ở góc dưới bên phải (máy tính và điện thoại), có 2 tab:
+- 🤖 Trợ lý hướng dẫn: trả lời về lộ trình, NV1-NV5, 5 nhiệm vụ thực tế, xử lý lừa đảo/bắt nạt. Nội dung đã chỉnh cho ĐÚNG với web hiện tại (NV4 chơi cả 5 trò, NV5 là mục "Nếu lỡ bị lừa"). Có thêm câu trả lời an toàn khi học sinh viết các từ như "muốn chết": khuyên nói với người lớn, gọi 111.
+- 💌 Hộp thư Tâm lý: học sinh gửi chia sẻ (có thể ẩn danh), chọn vấn đề và mức độ (bình thường / cần sớm / khẩn cấp). Thư KHÔNG kèm tài khoản hay email đăng nhập của học sinh. Có giới hạn độ dài và chờ 30 giây giữa 2 lần gửi.
+Nơi nhận thư:
+  1) Nếu đã gắn Google Apps Script (CFG.SHEET): thư vào trang "HopThuTamLy" trong Google Sheets (cột Thời gian | Người gửi | Vấn đề | Mức độ | Nội dung). Phải dán lại google-apps-script.gs mới và Triển khai Phiên bản mới.
+  2) Muốn nhận thêm EMAIL báo ngay: điền email vào dòng  const COUNSELOR_EMAIL = '';  ở đầu google-apps-script.gs (lần triển khai đầu Google sẽ hỏi cấp quyền gửi mail).
+  3) Nếu chưa gắn Apps Script: web mở ứng dụng Email soạn sẵn gửi tới tuvantamly.phutan@gmail.com (đổi trong index.html: COUNSELOR_EMAIL).
+Chỉ người có quyền vào file Google Sheets mới đọc được thư. Nên có người trực xem thư thường xuyên, nhất là mức "Khẩn cấp".

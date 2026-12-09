@@ -2,6 +2,7 @@
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
 const KEY = 'PT-0E2E-06BA-9A77'; // mã giáo viên dùng để xem kết quả trên trang. Chỉ giáo viên được biết
 const q = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
+const COUNSELOR_EMAIL = ''; // (tùy chọn) email giáo viên tâm lý để nhận thông báo ngay mỗi khi có thư mới; để trống nếu chỉ muốn xem trong Google Sheets
 const out = s => ContentService.createTextOutput(s);
 
 function doPost(e) {
@@ -59,6 +60,22 @@ function handlePost(e) {
       const a = v.answers.map(x => Math.max(1, Math.min(5, Number(x) || 1)));
       const rec = [new Date(), q(id), st, q(String(v.name || '').slice(0, 60)), v.level == 't' ? 'THPT' : 'THCS', q(String(v.cls || '').slice(0, 10)), Number(v.avgScore) || 0].concat(a, [Number(v.nt) || 0, v.pass ? 'Có' : 'Chưa', JSON.stringify(v)]);
       if (row > 0) sh.getRange(row, 1, 1, rec.length).setValues([rec]); else sh.appendRow(rec);
+    }
+    return out('ok');
+  }
+
+  // Hộp thư tâm lý học đường (trang "HopThuTamLy"): chỉ giáo viên có quyền vào Google Sheets mới đọc được
+  if (r.k == 'psy') {
+    const detail = String(r.detail || '').slice(0, 2000);
+    if (!detail) return out('bad');
+    const sh = ss.getSheetByName('HopThuTamLy') || ss.insertSheet('HopThuTamLy');
+    if (sh.getLastRow() == 0) sh.appendRow(['Thời gian', 'Người gửi', 'Vấn đề', 'Mức độ', 'Nội dung chia sẻ']);
+    const who = String(r.studentName || 'Học sinh ẩn danh').slice(0, 120), topic = String(r.topic || '').slice(0, 80), urg = String(r.urgency || '').slice(0, 20);
+    sh.appendRow([new Date(), q(who), q(topic), q(urg), q(detail)]);
+    if (COUNSELOR_EMAIL) {
+      try {
+        MailApp.sendEmail({ to: COUNSELOR_EMAIL, subject: '[Hộp thư Tâm lý - ' + urg + '] ' + topic, body: 'Người gửi: ' + who + '\nMức độ: ' + urg + '\nVấn đề: ' + topic + '\n\nNội dung:\n' + detail });
+      } catch (err) {}
     }
     return out('ok');
   }
