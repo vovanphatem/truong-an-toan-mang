@@ -115,6 +115,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hl .main .n{color:var(--bad)}
 .note{margin-top:20px;font-size:.88rem;opacity:.85}
 footer{background:linear-gradient(180deg,#ffd84d,#ffb703);color:#3d2c00;text-align:center;padding:30px 20px;font-size:.9rem;border-top:4px solid #06307a}
+/* Đáy trang: chừa chỗ cho nút chat nổi để không che tên người thực hiện / nút thống kê / dòng phiên bản */
+footer{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+footer .stl{min-height:44px;padding:10px 22px;font-weight:700;font-size:.9rem;box-shadow:0 3px 10px rgba(6,48,122,.3);transition:background .15s,transform .15s}
+footer .stl:hover{background:#0b5ed7}footer .stl:active{transform:scale(.98)}
+footer .stl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer #ver{color:#3d2c00;opacity:.8!important}
+/* Bảng thống kê / hộp thoại luôn nằm trên nút chat nổi, và nút chat ẩn đi khi hộp thoại đang mở */
+.ov{z-index:10000}
+body:has(.ov.show) #kns-floating-trigger{display:none!important}
+#stb>h3:first-child{padding-right:52px}
 .rv{opacity:0;transform:translateY(24px);transition:.7s}
 .rv.in{opacity:1;transform:none}
 @media(max-width:860px){
@@ -324,7 +334,7 @@ a.btn.s[href="#hotline"]:hover{background:#b91c1c}
       <div class="cta" style="margin-bottom:16px">
         <button type="button" class="btn d" id="gvfind" style="background:#06307a">🔍 Tìm học sinh</button>       <button type="button" class="btn d" id="gvst">📊 Mở thống kê Trước – Sau (Pre/Post)</button>
       </div>
-      <div id="tp" hidden style="margin:0 0 16px"><div id="gvsr" style="position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="gvq" type="search" placeholder="🔍 Tìm học sinh theo tên, lớp (vd: 8a1), mã HS-…" autocomplete="off" style="flex:1 1 240px;min-width:0;padding:10px 14px;border:2px solid #b7cdf5;border-radius:99px;font:inherit;background:#fff;color:var(--ink)"><span id="gvcnt" class="qn" style="margin:0"></span></div><div id="hd"></div></div>
+      <div id="tp" hidden style="margin:0 0 16px"><div id="gvsr" style="position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="gvq" name="gv-search-q" type="search" readonly onfocus="this.removeAttribute('readonly')" placeholder="🔍 Tìm học sinh theo tên, lớp (vd: 8a1), mã HS-…" autocomplete="off" style="flex:1 1 240px;min-width:0;padding:10px 14px;border:2px solid #b7cdf5;border-radius:99px;font:inherit;background:#fff;color:var(--ink)"><span id="gvcnt" class="qn" style="margin:0"></span></div><div id="hd"></div></div>
       <details style="margin-top:4px"><summary style="font-weight:700;cursor:pointer;color:var(--b4)">📘 Sổ tay xử lý sự cố 3 mức và bảo vệ dữ liệu học sinh</summary>
       <div class="pht">
         <div><b>1. Nguyên tắc tiếp nhận HS gặp sự cố:</b> Lắng nghe bình tĩnh, không hỏi “tại sao em lại làm thế”, không đổ lỗi, không hứa giữ bí mật tuyệt đối mà chỉ chia sẻ với người có trách nhiệm hỗ trợ.</div>
@@ -790,12 +800,22 @@ const c=await certDraw(A);if(w)w.document.open();certOut(c,pr,w)}
 function cert(pr,pa){const A=certData(pa);if(A.p==null)A.p=certPct();return certRun(A,pr)}
 function certOf(r){const ps=store.get('sm_pass:'+r.key)||{};return {n:ps.n||r.name,c:String(r.cls||ps.c||'').toUpperCase(),s:ps.s!=null?ps.s:Math.round(r.best*10),t:ps.t||10,p:r.pg.pct}}
 function saveH(r){store.set('sm_last',r);const h=store.get('sm_hist')||[];h.push(r);store.set('sm_hist',h.slice(-300));if(CFG.SHEET)try{fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify(r)}).catch(()=>{})}catch(e){}renderH()}
-function csv(){const h=store.get('sm_hist')||[];const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const t='\ufeff'+['Mã ẩn danh,Khối,Điểm,Tổng câu,Xếp loại,Ngày',...h.map(r=>[anonId(r.e||r.u||r.n),gradeOf(r.c),r.s,r.t,r.r,r.d].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ket-qua-trac-nghiem.csv';a.click()}
+function csv(){const h=mergeHist(REM,store.get('sm_hist')||[]);const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const t='\ufeff'+['Mã ẩn danh,Khối,Điểm,Tổng câu,Xếp loại,Ngày',...h.map(r=>[anonId(r.e||r.u||r.n),gradeOf(r.c),r.s,r.t,r.r,r.d].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ket-qua-trac-nghiem.csv';a.click()}
 let gvHideName=true; // mặc định ẩn danh HS-xxxxxx khi giáo viên mở trang (an toàn khi chụp hình, chiếu)
 const showName=(key,realName)=>gvHideName?anonId(key):esc(realName);
-function renderH(){const all=REM||store.get('sm_hist')||[],h=all.slice().reverse().slice(0,60),n=all.length,avg=n?(all.reduce((a,r)=>a+r.s/r.t,0)/n*10).toFixed(1):0,ok=n?Math.round(all.filter(r=>r.s/r.t>=.6).length/n*100):0;
+// Gộp kết quả từ Google Sheet với kết quả lưu trên máy này: Sheet là nguồn chính, chỉ thêm các lượt chưa có trên Sheet (không nhân đôi, không mất dòng)
+function dNorm(d){const m=String(d==null?'':d).match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);return m?(+m[1])+'/'+(+m[2])+'/'+m[3]:String(d==null?'':d).trim()}
+function hKey(r){return [String(r.n||'').trim().toLowerCase(),String(+r.s),String(+r.t),dNorm(r.d)].join('|')}
+function mergeHist(rem,loc){loc=(Array.isArray(loc)?loc:[]).filter(r=>r&&typeof r=='object');if(!Array.isArray(rem))return loc;
+const pool={};rem.forEach(r=>{const k=hKey(r);pool[k]=(pool[k]||0)+1});
+const extra=[];loc.forEach(r=>{const k=hKey(r);if(pool[k]>0)pool[k]--;else extra.push(r)});
+return rem.concat(extra)}
+function normRes(r){if(!r||typeof r!='object')return null;const t=+r.t,sc=+r.s;if(!(t>0)||!isFinite(sc))return null;const T=v=>String(v==null?'':v);
+return {n:T(r.n),c:T(r.c),s:sc,t:t,r:T(r.r),d:T(r.d),u:T(r.u),o:T(r.o)}}
+var REMT=0;
+function renderH(){const all=mergeHist(REM,store.get('sm_hist')||[]),h=all.slice().reverse().slice(0,60),n=all.length,avg=n?(all.reduce((a,r)=>a+r.s/r.t,0)/n*10).toFixed(1):0,ok=n?Math.round(all.filter(r=>r.s/r.t>=.6).length/n*100):0;
 const lk=(k,t)=>okForm(CFG[k])?`<a class="btn d" href="${esc(CFG[k])}" target="_blank" rel="noopener noreferrer">${t}</a> `:'';
-$('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px"><button type="button" class="btn d" id="tg_anon" style="background:${gvHideName?'#0f766e':'#b45309'}">${gvHideName?'🕵️ Đang ẩn danh (bấm để hiện tên)':'👁️ Đang hiện tên (bấm để ẩn danh)'}</button>${CFG.INWEB_SURVEY?'':lk('FORM_PRE','📝 Khảo sát trước')+lk('FORM_POST','📝 Khảo sát sau')+lk('FORM_RESULTS','📈 Kết quả khảo sát')}${shOK()?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ Google Sheet</button>':''}</div>`+(h.length?`<div style="overflow-x:auto;margin:12px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Mã ẩn danh</th><th>Ngày</th></tr>${h.map(r=>{const k=r.e||r.u||r.n;return `<tr><td>${gvHideName?'<i>Đã ẩn danh</i>':esc(r.n)}</td><td><b>${esc(String(r.c||'').toUpperCase())}</b></td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${anonId(k)}</td><td>${esc(r.d)}</td></tr>`}).join('')}</table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV (ẩn danh)</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn gom từ nhiều máy, bấm "Tải kết quả từ Google Sheet".</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
+$('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px"><button type="button" class="btn d" id="tg_anon" style="background:${gvHideName?'#0f766e':'#b45309'}">${gvHideName?'🕵️ Đang ẩn danh (bấm để hiện tên)':'👁️ Đang hiện tên (bấm để ẩn danh)'}</button>${CFG.INWEB_SURVEY?'':lk('FORM_PRE','📝 Khảo sát trước')+lk('FORM_POST','📝 Khảo sát sau')+lk('FORM_RESULTS','📈 Kết quả khảo sát')}${shOK()?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ Google Sheet</button>':''}</div>`+(h.length?`<div style="overflow-x:auto;margin:12px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Mã ẩn danh</th><th>Ngày</th></tr>${h.map(r=>{const k=r.e||r.u||r.n;return `<tr><td>${gvHideName?'<i>Đã ẩn danh</i>':esc(r.n)}</td><td><b>${esc(String(r.c||'').toUpperCase())}</b></td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${anonId(k)}</td><td>${esc(r.d)}</td></tr>`}).join('')}</table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV (ẩn danh)</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">${REM?'☁️ Đã gộp dữ liệu Google Sheet ('+REM.length+' lượt) với máy này, cập nhật lúc '+new Date(REMT).toLocaleTimeString('vi-VN')+'.':'Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn gom từ nhiều máy, bấm "Tải kết quả từ Google Sheet".'}</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
 if($('#tg_anon'))$('#tg_anon').onclick=()=>{gvHideName=!gvHideName;renderH()};
 if($('#csv')){$('#csv').onclick=csv;$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){store.set('sm_hist',[]);renderH()}}};if($('#ldsh'))$('#ldsh').onclick=ldSheet;bindProg();gvFilter()}
 var shBusy={};
@@ -814,7 +834,7 @@ setTimeout(shWarm,1500);
 let REM=null;async function ldSheet(){let k=sessionStorage.getItem('sm_gk')||prompt('Nhập mã xem kết quả (đặt trong Google Apps Script):');if(!k||shBusy.r)return;shBusy.r=1;const b=$('#ldsh');if(b){b.disabled=true;b.textContent='⏳ Đang tải…'}
 const x=await shGet('',k,(i,n)=>{const bb=$('#ldsh');if(bb)bb.textContent='⏳ Đang tải (lần '+i+'/'+n+')…'});shBusy.r=0;
 if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');if(b){b.disabled=false;b.textContent='☁️ Tải kết quả từ Google Sheet'}return alert(shMsg(x.e)+(x.m||''))}
-sessionStorage.setItem('sm_gk',k);REM=x.d.filter(r=>r&&r.t);try{renderH()}catch(e){console.error(e);alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
+sessionStorage.setItem('sm_gk',k);REM=x.d.map(normRes).filter(Boolean);REMT=Date.now();try{renderH()}catch(e){console.error(e);const bb=$('#ldsh');if(bb){bb.disabled=false;bb.textContent='☁️ Tải kết quả từ Google Sheet'}alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
 function confetti(){const cs=['#0b5ed7','#2f8cff','#f5a524','#12a36b','#e5484d'];for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*2}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
 
 /* ===== NHÂN VẬT & MINI GAME ===== */
@@ -839,14 +859,15 @@ function gate(){
   $('#tp').hidden=!isGV;
   if(isGV){
     $('#tp').open=true;
-    renderH();
-    if(!stAuto){stAuto=true;stRender();$('#st').classList.add('show');gvAutoLoad()}
-  }else{stAuto=false;if(U)syncPg()}
-  if(U&&!isGV&&TK)renderT();
+    try{renderH()}catch(e){console.error('renderH',e)}
+    try{const gq=$('#gvq');if(gq&&U.em&&gq.value===U.em){gq.value='';gvFilter()}}catch(e){}
+    if(!stAuto){stAuto=true;try{stRender();$('#st').classList.add('show')}catch(e){console.error('stRender',e)}try{gvAutoLoad()}catch(e){console.error('gvAutoLoad',e)}}
+  }else{stAuto=false;if(U)try{syncPg()}catch(e){console.error('syncPg',e)}}
+  if(U&&!isGV&&TK)try{renderT()}catch(e){console.error('renderT',e)}
 }
 if($('#gvst')) $('#gvst').onclick = stOpen; if($('#gvfind')) $('#gvfind').onclick = gvFind;
 if($('#gvtp')) $('#gvtp').onclick = () => { $('#tp').open = true; };
-const _pu=paintU;paintU=function(){_pu();gate()};gate();
+var BOOTED=false;const _pu=paintU;paintU=function(){_pu();if(BOOTED)gate()}; // gate() chỉ chạy sau khi toàn bộ script đã nạp xong (cuối script)
 $('#start').addEventListener('click',e=>{if(!U){e.preventDefault();want=1;$('#m1').textContent='Hãy đăng nhập hoặc tạo tài khoản để vào học nhé!';openM()}});
 $('#gtb').onclick=()=>{want=1;openM()};
 document.querySelectorAll('#links a').forEach(a=>{if(/#(nhandien|tinhhuong|tracnghiem|game)$/.test(a.getAttribute('href')))a.addEventListener('click',e=>{if(!U){e.preventDefault();want=1;openM()}})});
@@ -874,7 +895,7 @@ g1intro();
 function pvr(){const s=SN[Math.random()*SN.length|0];$('#pv').innerHTML=`<h3 style="color:var(--b4);margin-bottom:14px">👀 Học thử miễn phí</h3><div class="grid">${cardH(0)}${cardH(1)}</div><div class="gt" style="margin-top:20px;grid-template-columns:1fr;text-align:left"><div><b>${s.who}</b><div class="msg" style="margin:10px 0">${s.msg}</div><p>${s.q}</p><div class="opts" id="pvo">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="fb" id="pvf"></div></div></div>`;bindC($('#pv'));
 $('#pvo').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=s.o[b.dataset.i];$('#pvo').querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add(o[1]?'ok':'bad');$('#pvf').innerHTML=`<b class="rs" style="color:${o[1]?'var(--ok)':'var(--bad)'}">${o[1]?'✅ Chính xác!':'❌ Chưa đúng'}</b>`+tagH(s,o[1])+o[2]+srcH(s)+' <b>Đăng nhập để học tiếp thêm '+(SN.length-1)+' tình huống nữa!</b>';$('#pvf').className='fb show '+(o[1]?'g':'r')})}
 pvr();initS();
-setTimeout(()=>{try{$('#ver').textContent='Phiên bản web: 06/12/2026'}catch(e){}},0);
+setTimeout(()=>{try{$('#ver').textContent='Phiên bản web: 14/12/2026'}catch(e){}},0);
 /* ===== Tô đỏ số điện thoại (156, 113, 111, 114, 115, 024.3209.1616) ở mọi nơi có nền sáng ===== */
 (function(){const RE=/(?<![\d.])(156|113|111|114|115|024\.?3209\.?1616)(?![\d])/g,BAD='SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,BUTTON,A.btn,.btn,.hero,#hero,header,footer,.ytf,.vlk,.opt,summary,.n,.tel,.chips,.tk,.vtx,.step b,#qbox .opt';
 function mark(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;const base=root.nodeType===3?root.parentNode:root;if(!base||!base.isConnected)return;const w=document.createTreeWalker(base,NodeFilter.SHOW_TEXT,{acceptNode(n){if(!n.nodeValue||!/\d/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;const el=n.parentElement;if(!el||el.closest(BAD))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),list=[];let n;while((n=w.nextNode()))list.push(n);
@@ -884,8 +905,7 @@ mark(document.body);window.telMark=mark})();
 const SCHOOL=[["🏫","Ban Giám hiệu","Báo cáo sự việc nghiêm trọng cần nhà trường can thiệp","0296 3827 265",""],["🎽","Đoàn trường","Đồng hành, hỗ trợ và phản ánh giúp học sinh","0333 703 444",""],["🚩","Liên đội","Hỗ trợ học sinh THCS, nhận phản ánh và đồng hành cùng các em","0986 442 215",""],["💙","Tổ tư vấn tâm lý học đường","Lắng nghe, chia sẻ khi bạn lo lắng hoặc bị bắt nạt","",""],["👩‍🏫","Giáo viên chủ nhiệm","Người đầu tiên bạn nên báo khi gặp sự cố trên mạng","",""]]; // [biểu tượng, tên, mô tả, số điện thoại, số Zalo]
 $('#schw').hidden=!CFG.SHOW_SCH;
 $('#sch').innerHTML=SCHOOL.map(c=>{const t=`<span class="n">${c[0]} ${c[1]}</span><small>${c[2]}</small>`,p=c[3].replace(/\D/g,''),z=c[4].replace(/\D/g,''),st='style="display:inline;padding:0;background:0;border:0"';return (p||z)?`<div class="sa">${t}<small>${p?`<a href="tel:${p}" ${st}><b>📞 ${esc(c[3])}</b></a> `:''}${z?`<a href="https://zalo.me/${z}" target="_blank" rel="noopener noreferrer" ${st}><b>💬 Zalo ${esc(c[4])}</b></a>`:''}</small></div>`:`<div class="sa">${t}<small>Liên hệ trực tiếp tại trường</small></div>`}).join('');
-renderH();
-startQ();
+startQ(); // renderH() cho giáo viên được gọi ở cuối script (sau khi mọi khai báo đã sẵn sàng)
 
 /* ===== KHẢO SÁT, CHIA SẺ, GAME MỚI ===== */
 function okForm(u){return /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(u||'')}
@@ -902,7 +922,7 @@ const SURVEY_QUESTIONS=[
 ["Khi gặp tình huống nghi ngờ lừa đảo hoặc bị đe dọa, em chủ động báo ngay cho cha mẹ, thầy cô hoặc gọi tổng đài hỗ trợ (156, 111, 113).","Tìm kiếm sự trợ giúp"],
 ["Em chủ động chia sẻ, nhắc nhở người thân hoặc bạn bè về các dấu hiệu nhận biết chiêu trò lừa đảo trực tuyến.","Lan tỏa cộng đồng"],
 ["Em cảm thấy tự tin vào khả năng tự nhận diện và xử lý an toàn khi gặp các chiêu trò lừa đảo trên không gian mạng.","Tự tin (self-efficacy)"]];
-const svKey=()=>U?(U.em||U.name):'',svAll=()=>store.get('sm_survey')||{},avgOf=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+var svKey=()=>U?(U.em||U.name):'',svAll=()=>store.get('sm_survey')||{},avgOf=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function svSave(rec){const a=svAll(),k=rec.studentId;a[k]=a[k]||{};a[k][rec.stage]=rec;store.set('sm_survey',a);setTimeout(svCards,0);if(shOK())try{fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify({k:'survey',rec})}).catch(()=>{})}catch(e){}}
 function svBtn(st,label){if(CFG.INWEB_SURVEY)return `<a class="btn d ${st=='pre'?'fpre':'fpost'}" role="button" tabindex="0" style="cursor:pointer">${label}</a>`;const u=CFG[st=='pre'?'FORM_PRE':'FORM_POST'];return okForm(u)?`<a class="btn d" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`:''}
 function svCards(){const a=$('#svpre'),b=$('#svpost');if(!a||!b)return;if(U&&U.role=='GV'){a.innerHTML=b.innerHTML='';return}
@@ -940,10 +960,10 @@ $('#svx').onclick=()=>$('#sv').classList.remove('show');$('#stbtn').hidden=!CFG.
 /* ===== 1.4 THỐNG KÊ NGHIÊN CỨU (giáo viên) ===== */
 const TCH={s:'LhGLY5zSglyIiv6wWNQHXw==',h:'rM2ISDqPhk3eYgeK9LtIm2hD4LHHDyitnYU5oRM40Sk='};
 async function tcOK(v){try{return (await hashPw(String(v||'').trim(),unb(TCH.s)))===TCH.h}catch(e){return false}}
-const STPW={s:'njhsOQ8vExCMqnhM6QjXQw==',h:'4oduU7gxIMZGXcWP0HbIWnr80gwTnl5R6oHua8o3/lY='};let REMS=null;
+const STPW={s:'njhsOQ8vExCMqnhM6QjXQw==',h:'4oduU7gxIMZGXcWP0HbIWnr80gwTnl5R6oHua8o3/lY='};var REMS=null;
 function cleanRec(x){if(!x||typeof x!='object'||!x.studentId)return null;const a=Array.isArray(x.answers)?x.answers.slice(0,10).map(v=>cl(v,1,5)):[];if(a.length!=10)return null;return{studentId:S(x.studentId,100),name:S(x.name,60),stage:x.stage=='post'?'post':'pre',level:x.level=='t'?'t':'c',cls:S(x.cls,10),answers:a,avgScore:Math.round(avgOf(a)*100)/100,submittedAt:S(x.submittedAt,30),date:S(x.date,20),open:S(x.open,400),nt:cl(x.nt,0,5),pass:!!x.pass}}
 function svCollect(){const m={},add=r=>{if(!r||!r.studentId)return;const o=(m[r.studentId]=m[r.studentId]||{})[r.stage];if(!o||String(r.submittedAt)>String(o.submittedAt))m[r.studentId][r.stage]=r};Object.values(svAll()).forEach(v=>['pre','post'].forEach(t=>add(v[t])));(REMS||[]).forEach(add);return m}
-let stLv = ''; // '' = Tất cả, 'c' = THCS, 't' = THPT
+var stLv = ''; // '' = Tất cả, 'c' = THCS, 't' = THPT
 
 function stStats(){
   const m = svCollect(), ids = Object.keys(m);
@@ -1012,7 +1032,7 @@ async function ldSurvey(){let k=sessionStorage.getItem('sm_gk')||prompt('Nhập 
 if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');return alert(shMsg(x.e)+(x.m||''))}
 sessionStorage.setItem('sm_gk',k);REMS=x.d.map(cleanRec).filter(Boolean);try{stRender()}catch(e){console.error(e);alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
 var idleT=Date.now();
-function stLock(){$('#st').classList.remove('show');REMS=null;try{REMP=null}catch(e){}try{sessionStorage.removeItem('sm_gk')}catch(e){}$('#stb').innerHTML='';gvHideName=true;if(U&&U.role=='GV'){try{renderH()}catch(e){}}}
+function stLock(){$('#st').classList.remove('show');REMS=null;REM=null;try{REMP=null}catch(e){}try{sessionStorage.removeItem('sm_gk')}catch(e){}$('#stb').innerHTML='';gvHideName=true;if(U&&U.role=='GV'){try{renderH()}catch(e){}}}
 function idleCheck(){if(!(U&&U.role=='GV'))return;const d=Date.now()-idleT;
  if(d>18e5){U=null;sessionStorage.removeItem('sm_sess');try{localStorage.removeItem('sm_keep')}catch(e){}stLock();paintU();if(typeof startQ=='function')startQ();alert('Đã tự đăng xuất tài khoản giáo viên vì lâu không thao tác.')}
  else if(d>6e5&&$('#st').classList.contains('show'))stLock()}
@@ -1117,7 +1137,7 @@ addEventListener('storage',()=>{if(U&&U.role=='GV')paintProg()});
 function shOK(){return /^https:\/\/script\.google\.com\/macros\//.test(CFG.SHEET||'')}
 var syncT=null,REMP=null;
 function syncPg(){if(!shOK()||!U||U.role=='GV')return;clearTimeout(syncT);syncT=setTimeout(()=>{try{const r=repOf(U.em||U.name,U.name,U.role||'HS');fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify({k:'prog',snap:{key:r.key,name:r.name,role:r.role,pg:r.pg,att:r.att,best:r.best,nt:r.nt,pass:r.pass,tasks:r.tasks,cls:clsGet()}})}).catch(()=>{})}catch(e){}},1500)}
-const cl=(v,a,b)=>Math.max(a,Math.min(b,+v||0)),S=(v,n)=>String(v==null?'':v).slice(0,n||200);
+var cl=(v,a,b)=>Math.max(a,Math.min(b,+v||0)),S=(v,n)=>String(v==null?'':v).slice(0,n||200);
 function cleanSnap(x){if(!x||typeof x!='object'||!x.key)return null;const g=x.pg||{};
 return {key:S(x.key,100),name:S(x.name,60),role:['HS','PH'].includes(x.role)?x.role:'HS',h:[],best:cl(x.best,0,1),att:cl(x.att,0,9999),nt:cl(x.nt,0,5),pass:!!x.pass,cls:S(x.cls,12),
 tasks:(Array.isArray(x.tasks)?x.tasks:[]).slice(0,5).map(t=>({t:S(t&&t.t,80),d:S(t&&t.d,20),a:S(t&&t.a,800)})),
@@ -1183,6 +1203,7 @@ $('#burger').onclick=()=>$('#links').classList.toggle('show');
 document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('show'));
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+BOOTED=true;try{gate()}catch(e){console.error('gate',e)}
 </script>
 <!-- ====== CHATBOX HƯỚNG DẪN & HỘP THƯ TÂM LÝ HỌC ĐƯỜNG ====== -->
 <style>

@@ -2,6 +2,8 @@
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
 const KEY = 'PT-0E2E-06BA-9A77'; // mã giáo viên dùng để xem kết quả trên trang. Chỉ giáo viên được biết
 const q = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
+// Ép Google Sheets lưu dưới dạng văn bản (không tự đổi "05/12/2026" hay "10-1" thành kiểu ngày, tránh lệch ngày/tháng khi đồng bộ)
+const tx = v => "'" + String(v == null ? '' : v);
 const COUNSELOR_EMAIL = ''; // (tùy chọn) email giáo viên tâm lý để nhận thông báo ngay mỗi khi có thư mới; để trống nếu chỉ muốn xem trong Google Sheets
 const out = s => ContentService.createTextOutput(s);
 
@@ -83,7 +85,7 @@ function handlePost(e) {
   // Kết quả trắc nghiệm (như cũ)
   const sh = ss.getSheets()[0];
   if (sh.getLastRow() == 0) sh.appendRow(['Thời gian', 'Họ tên', 'Lớp', 'Điểm', 'Tổng câu', 'Xếp loại', 'Ngày', 'Tài khoản', 'Vai trò']);
-  sh.appendRow([new Date(), q(r.n), q(r.c), r.s, r.t, q(r.r), q(r.d), q(r.u), q(r.o)]);
+  sh.appendRow([new Date(), q(r.n), tx(r.c), r.s, r.t, q(r.r), tx(r.d), q(r.u), q(r.o)]);
   return out('ok');
 }
 

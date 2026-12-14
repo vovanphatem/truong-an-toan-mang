@@ -268,3 +268,13 @@ Nơi nhận thư:
   2) Muốn nhận thêm EMAIL báo ngay: điền email vào dòng  const COUNSELOR_EMAIL = '';  ở đầu google-apps-script.gs (lần triển khai đầu Google sẽ hỏi cấp quyền gửi mail).
   3) Nếu chưa gắn Apps Script: web mở ứng dụng Email soạn sẵn gửi tới tuvantamly.phutan@gmail.com (đổi trong index.html: COUNSELOR_EMAIL).
 Chỉ người có quyền vào file Google Sheets mới đọc được thư. Nên có người trực xem thư thường xuyên, nhất là mức "Khẩn cấp".
+
+
+==== CẬP NHẬT 14/12/2026: SỬA LỖI TẢI GOOGLE SHEET TRÊN TÀI KHOẢN GIÁO VIÊN ====
+Lỗi: giáo viên tải lại trang (hoặc mở lại tab) khi đang đăng nhập thì hiện "Đã tải được dữ liệu nhưng hiển thị bị lỗi: Cannot access '...' before initialization".
+Nguyên nhân: trang vẽ khu vực giáo viên quá sớm, trước khi các hàm khảo sát/thống kê kịp khởi tạo, làm script dừng giữa chừng.
+Đã sửa: khu vực giáo viên chỉ được vẽ sau khi toàn bộ script nạp xong; mỗi bước có bảo vệ riêng.
+Đồng bộ: kết quả từ Google Sheet được GỘP với kết quả trên máy (không nhân đôi, không mất dòng); CSV xuất đúng dữ liệu đang hiển thị. Nút "Khóa ngay" xóa luôn dữ liệu Sheet đang giữ trong trang.
+Giao diện cuối trang: chừa chỗ cho nút "Hỏi đáp & Tâm lý học đường" (không còn che tên người thực hiện, nút Thống kê, dòng phiên bản); nút chat tự ẩn khi bảng thống kê đang mở; tiêu đề bảng thống kê không bị nút ✕ che.
+Kiểm tra đã đưa lên đúng bản chưa: kéo xuống cuối trang, dòng nhỏ phải ghi "Phiên bản web: 14/12/2026".
+(Khuyến nghị) Dán lại file google-apps-script.gs mới > Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới, để cột Lớp và Ngày luôn lưu dạng văn bản, không bị Google Sheets tự đổi sang kiểu ngày.
