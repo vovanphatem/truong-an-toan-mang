@@ -1,5 +1,13 @@
 // Dán vào Google Apps Script của một Google Sheets thuộc tài khoản giáo viên.
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
+// Chỉ điền nếu Apps Script KHÔNG mở từ trong Google Sheet. ID là đoạn giữa /d/ và /edit trong link Sheet.
+const SHEET_ID = '';
+function laySheet() {
+  const a = SpreadsheetApp.getActiveSpreadsheet();
+  if (a) return a;
+  if (SHEET_ID) return SpreadsheetApp.openById(SHEET_ID);
+  throw new Error('Script chưa gắn với Google Sheet: hãy mở Apps Script từ menu Tiện ích mở rộng trong Sheet, hoặc điền SHEET_ID');
+}
 const KEY = 'PT-0E2E-06BA-9A77'; // mã giáo viên dùng để xem kết quả trên trang. Chỉ giáo viên được biết
 const q = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
 // Ép Google Sheets lưu dưới dạng văn bản (không tự đổi "05/12/2026" hay "10-1" thành kiểu ngày, tránh lệch ngày/tháng khi đồng bộ)
@@ -22,7 +30,7 @@ function doPost(e) {
 function handlePost(e) {
   if (!e.postData || e.postData.contents.length > 20000) return out('too big');
   const r = JSON.parse(e.postData.contents);
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = laySheet();
 
   // Tiến độ học: mỗi tài khoản 1 dòng, cập nhật liên tục
   if (r.k == 'prog') {
@@ -99,8 +107,10 @@ function doGet(e) {
 }
 
 function handleGet(e, res) {
+  const t = e && e.parameter && e.parameter.type;
+  if (t == 'otp' || t == 'verify') return res.setContent(JSON.stringify(dangNhapGV(t, e.parameter.code)));
   if (!e || !e.parameter || e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = laySheet();
 
   if (e.parameter.type == 'email') {
     try { const to = guiBaoCaoEmail(e.parameter.to); return res.setContent(JSON.stringify({ ok: true, to: to })); }
@@ -147,7 +157,7 @@ function guiBaoCaoEmail(email) {
   // Gửi về TEACHER_EMAIL, kèm email tài khoản giáo viên đang đăng nhập (nếu khác)
   let to = TEACHER_EMAIL;
   if (typeof email == 'string' && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) && email.toLowerCase() != to) to += ',' + email;
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = laySheet();
   const cell = v => { let s = String(v).replace(/\r?\n/g, ' '); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const files = ss.getSheets()
     .filter(sh => sh.getName() != 'HopThuTamLy' && sh.getLastRow() > 0)
@@ -162,4 +172,30 @@ function guiBaoCaoEmail(email) {
 function batGuiHangTuan() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() == 'guiBaoCaoEmail').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('guiBaoCaoEmail').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).create();
+}
+
+// ===== Mã tải Google Sheet: gửi 6 số về email giáo viên, nhập đúng mới nhận quyền tải =====
+function dangNhapGV(type, code) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const c = CacheService.getScriptCache();
+    if (type == 'otp') {
+      if (c.get('otp_wait')) return { error: 'wait' };
+      const otp = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 7), 16) % 1000000 + 1000000).slice(1);
+      MailApp.sendEmail({ to: TEACHER_EMAIL, subject: 'Mã tải Google Sheet: ' + otp, body: 'Mã tải Google Sheet của thầy/cô là ' + otp + ' (hết hạn sau 5 phút). Không chia sẻ mã này cho ai.' });
+      c.put('otp', otp, 300); c.put('otp_try', '0', 300); c.put('otp_wait', '1', 60);
+      return { ok: true };
+    }
+    const otp = c.get('otp'), n = Number(c.get('otp_try')) + 1;
+    if (!otp || n > 5) return { error: 'code' };
+    c.put('otp_try', String(n), 300);
+    if (String(code) !== otp) return { error: 'code' };
+    c.remove('otp');
+    return { ok: true, key: KEY, email: TEACHER_EMAIL };
+  } catch (err) {
+    return { error: 'mail', msg: String(err.message || err) };
+  } finally {
+    lock.releaseLock();
+  }
 }
