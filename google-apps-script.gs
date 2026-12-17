@@ -102,6 +102,11 @@ function handleGet(e, res) {
   if (!e || !e.parameter || e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
+  if (e.parameter.type == 'email') {
+    try { const to = guiBaoCaoEmail(e.parameter.to); return res.setContent(JSON.stringify({ ok: true, to: to })); }
+    catch (err) { return res.setContent(JSON.stringify({ error: 'mail', msg: String(err.message || err) })); }
+  }
+
   if (e.parameter.type == 'prog') {
     const sh = ss.getSheetByName('TienDo');
     if (!sh || sh.getLastRow() < 2) return res.setContent('[]');
@@ -109,6 +114,14 @@ function handleGet(e, res) {
     const arr = [];
     v.forEach(x => { try { arr.push(JSON.parse(x[0])); } catch (err) {} });
     return res.setContent(JSON.stringify(arr));
+  }
+
+  if (e.parameter.type == 'psy') {
+    const sh = ss.getSheetByName('HopThuTamLy');
+    if (!sh || sh.getLastRow() < 2) return res.setContent('[]');
+    const tz = ss.getSpreadsheetTimeZone();
+    const v = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().slice(-300).reverse();
+    return res.setContent(JSON.stringify(v.map(x => ({ t: x[0] instanceof Date ? Utilities.formatDate(x[0], tz, 'dd/MM/yyyy HH:mm') : String(x[0]), who: String(x[1]), topic: String(x[2]), urg: String(x[3]), detail: String(x[4]) }))));
   }
 
   if (e.parameter.type == 'survey') {
@@ -124,4 +137,29 @@ function handleGet(e, res) {
   const txt = v => v instanceof Date ? Utilities.formatDate(v, tz, 'dd/MM/yyyy') : v;
   const v = ss.getSheets()[0].getDataRange().getValues().slice(1).slice(-2000);
   return res.setContent(JSON.stringify(v.map(x => ({ n: x[1], c: x[2], s: x[3], t: x[4], r: x[5], d: txt(x[6]), u: x[7], o: x[8] }))));
+}
+
+// ===== Gửi báo cáo cho giáo viên qua email =====
+const TEACHER_EMAIL = 'phatemchua12@gmail.com'; // mọi báo cáo gửi về địa chỉ này
+
+// Xuất mỗi trang tính thành 1 tệp CSV. Cố ý KHÔNG gửi "HopThuTamLy" (thư tâm sự riêng tư).
+function guiBaoCaoEmail(email) {
+  // Gửi về TEACHER_EMAIL, kèm email tài khoản giáo viên đang đăng nhập (nếu khác)
+  let to = TEACHER_EMAIL;
+  if (typeof email == 'string' && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) && email.toLowerCase() != to) to += ',' + email;
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cell = v => { let s = String(v).replace(/\r?\n/g, ' '); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const files = ss.getSheets()
+    .filter(sh => sh.getName() != 'HopThuTamLy' && sh.getLastRow() > 0)
+    .map(sh => Utilities.newBlob('', 'text/csv', sh.getName() + '.csv')
+      .setDataFromString('\uFEFF' + sh.getDataRange().getDisplayValues().map(r => r.map(cell).join(',')).join('\r\n'), 'UTF-8'));
+  if (!files.length) throw new Error('Chưa có dữ liệu');
+  MailApp.sendEmail({ to: to, subject: 'Báo cáo Trường học an toàn mạng', body: 'Kính gửi thầy/cô, báo cáo đính kèm.\nBảng tính: ' + ss.getUrl(), attachments: files });
+  return to;
+}
+
+// Chạy tay MỘT lần nếu muốn tự động gửi vào sáng thứ Hai hằng tuần
+function batGuiHangTuan() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() == 'guiBaoCaoEmail').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('guiBaoCaoEmail').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).create();
 }

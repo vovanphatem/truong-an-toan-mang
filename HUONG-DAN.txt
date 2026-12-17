@@ -278,3 +278,17 @@ Nguyên nhân: trang vẽ khu vực giáo viên quá sớm, trước khi các h�
 Giao diện cuối trang: chừa chỗ cho nút "Hỏi đáp & Tâm lý học đường" (không còn che tên người thực hiện, nút Thống kê, dòng phiên bản); nút chat tự ẩn khi bảng thống kê đang mở; tiêu đề bảng thống kê không bị nút ✕ che.
 Kiểm tra đã đưa lên đúng bản chưa: kéo xuống cuối trang, dòng nhỏ phải ghi "Phiên bản web: 14/12/2026".
 (Khuyến nghị) Dán lại file google-apps-script.gs mới > Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới, để cột Lớp và Ngày luôn lưu dạng văn bản, không bị Google Sheets tự đổi sang kiểu ngày.
+
+
+==== HỘP THƯ TÂM LÝ: GIÁO VIÊN ĐỌC THƯ NGAY TRÊN WEB (bản bổ sung) ====
+Tin học sinh gửi ở tab "Hộp thư Tâm lý" của chatbox được ghi vào trang tính "HopThuTamLy" trong Google Sheets của giáo viên.
+Bản này thêm nút "💌 Hộp thư Tâm lý" trong "Khu vực dành riêng cho Giáo viên": bấm, nhập mã KEY một lần, web hiện danh sách thư (mới nhất ở trên),
+có lọc "Khẩn cấp" / "Cần sớm". Chỉ tài khoản giáo viên thấy nút này.
+LÀM 1 LẦN:
+1) Mở Google Sheets của giáo viên > Tiện ích mở rộng > Apps Script. Xóa mã cũ, dán toàn bộ file google-apps-script.gs mới.
+2) (Nên làm) Sửa dòng  const COUNSELOR_EMAIL = '';  thành email giáo viên tâm lý để nhận thư báo ngay mỗi khi có tin mới.
+3) Triển khai > Quản lý bản triển khai > Sửa > Phiên bản MỚI > Triển khai (Thực thi bằng "Tôi", quyền "Bất kỳ ai"). Link /exec giữ nguyên.
+4) Đưa cả thư mục lên Vercel, mở web, Ctrl+F5.
+5) Gửi thử 1 tin, đăng nhập giáo viên > bấm "Hộp thư Tâm lý" > thấy tin. Xóa tin thử trong Sheet trước khi dùng thật.
+Email dự phòng khi chưa gắn Apps Script: sửa COUNSELOR_EMAIL trong index.html (tìm "var COUNSELOR_EMAIL").
+Lưu ý: cần có người xem thư mỗi ngày, ưu tiên thư "Khẩn cấp". Không chia sẻ file Google Sheets rộng rãi.
