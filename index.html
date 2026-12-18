@@ -855,7 +855,7 @@ function gate(){
   const isGV=!!(U&&U.role=='GV');
   $('#learn').hidden=!U;
   $('#gate').hidden=!!U;
-  $('#gvc').hidden=!isGV;
+  $('#gvc').hidden=!isGV;{const sb=$('#stbtn');if(sb)sb.parentNode.hidden=!isGV}
   // GV: ẩn toàn bộ phần học tập của học sinh và Góc phụ huynh; khách và học sinh vẫn thấy Góc phụ huynh
   ['#huongdan','#khaosat','#nhandien','#tinhhuong','#game','#xuly','#thucte','#phc','#links'].forEach(sel=>{const el=$(sel);if(el)el.hidden=isGV});
   const st0=$('#start');if(st0)st0.hidden=isGV;
