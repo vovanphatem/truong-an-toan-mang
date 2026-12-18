@@ -1,7 +1,7 @@
 // Dán vào Google Apps Script của một Google Sheets thuộc tài khoản giáo viên.
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
 // Chỉ điền nếu Apps Script KHÔNG mở từ trong Google Sheet. ID là đoạn giữa /d/ và /edit trong link Sheet.
-const SHEET_ID = '1UGKrjEr2mcEWdj-ChIZCqswWPgx4dUA_KbVX94S_OOg';
+const SHEET_ID = '';
 function laySheet() {
   const a = SpreadsheetApp.getActiveSpreadsheet();
   if (a) return a;
@@ -108,6 +108,7 @@ function doGet(e) {
 
 function handleGet(e, res) {
   const t = e && e.parameter && e.parameter.type;
+  if (t && String(t).indexOf('acc_') == 0) return res.setContent(JSON.stringify(taiKhoan(t, e.parameter)));
   if (t == 'otp' || t == 'verify') return res.setContent(JSON.stringify(dangNhapGV(t, e.parameter.code)));
   if (!e || !e.parameter || e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
   const ss = laySheet();
@@ -160,7 +161,7 @@ function guiBaoCaoEmail(email) {
   const ss = laySheet();
   const cell = v => { let s = String(v).replace(/\r?\n/g, ' '); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const files = ss.getSheets()
-    .filter(sh => sh.getName() != 'HopThuTamLy' && sh.getLastRow() > 0)
+    .filter(sh => sh.getName() != 'HopThuTamLy' && sh.getName() != 'TaiKhoan' && sh.getLastRow() > 0)
     .map(sh => Utilities.newBlob('', 'text/csv', sh.getName() + '.csv')
       .setDataFromString('\uFEFF' + sh.getDataRange().getDisplayValues().map(r => r.map(cell).join(',')).join('\r\n'), 'UTF-8'));
   if (!files.length) throw new Error('Chưa có dữ liệu');
@@ -196,6 +197,46 @@ function dangNhapGV(type, code) {
     return { ok: true, key: KEY, email: TEACHER_EMAIL };
   } catch (err) {
     return { error: 'mail', msg: String(err.message || err) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ===== Tài khoản học sinh / giáo viên lưu trên Google Sheet (đăng nhập được ở mọi thiết bị) =====
+// Sheet "TaiKhoan" chỉ lưu muối + mã băm mật khẩu (PBKDF2), không lưu mật khẩu thật.
+function taiKhoan(type, p) {
+  const em = String(p.em || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em.length > 80) return { error: 'em' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = laySheet();
+    let sh = ss.getSheetByName('TaiKhoan');
+    if (!sh) { sh = ss.insertSheet('TaiKhoan'); sh.appendRow(['Email', 'Tên', 'Vai trò', 'Salt', 'Hash', 'Ngày tạo']); sh.setFrozenRows(1); }
+    const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
+    const idx = rows.findIndex(r => String(r[0]).toLowerCase() == em);
+    const row = idx < 0 ? null : rows[idx];
+    const c = CacheService.getScriptCache(), fk = 'accf_' + em;
+    if (type == 'acc_salt') return row ? { ok: true, salt: String(row[3]) } : { error: 'none' };
+    if (type == 'acc_login') {
+      if (!row) return { error: 'none' };
+      const n = Number(c.get(fk) || 0);
+      if (n >= 5) return { error: 'lock' };
+      if (String(p.h) !== String(row[4])) { c.put(fk, String(n + 1), 300); return { error: 'bad' }; }
+      c.remove(fk);
+      return { ok: true, name: String(row[1]), role: String(row[2]) };
+    }
+    if (type == 'acc_put') {
+      if (row) return { error: 'exists' };
+      const q = v => { v = String(v || '').slice(0, 80); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+      const role = ['HS', 'GV', 'PH'].indexOf(p.role) >= 0 ? p.role : 'HS';
+      if (!/^[A-Za-z0-9+\/=]{16,64}$/.test(String(p.salt)) || !/^[A-Za-z0-9+\/=]{40,48}$/.test(String(p.h))) return { error: 'format' };
+      sh.appendRow([em, q(p.name), role, p.salt, p.h, new Date()]);
+      return { ok: true };
+    }
+    return { error: 'type' };
+  } catch (err) {
+    return { error: 'srv', msg: String(err.message || err) };
   } finally {
     lock.releaseLock();
   }
