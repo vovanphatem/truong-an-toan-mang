@@ -187,6 +187,7 @@ function dangNhapGV(type, code) {
       c.put('otp', otp, 300); c.put('otp_try', '0', 300); c.put('otp_wait', '1', 60);
       return { ok: true };
     }
+    if (code && String(code).trim() === KEY) return { ok: true, key: KEY, email: TEACHER_EMAIL }; // dự phòng: nhập thẳng mã KEY
     const otp = c.get('otp'), n = Number(c.get('otp_try')) + 1;
     if (!otp || n > 5) return { error: 'code' };
     c.put('otp_try', String(n), 300);

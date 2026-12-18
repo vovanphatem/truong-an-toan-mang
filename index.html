@@ -829,7 +829,7 @@ function shWarm(){try{if(shOK())fetch(CFG.SHEET+'?warm=1',{cache:'no-store'}).ca
 setTimeout(shWarm,1500);
 let REM=null;async function askKey(){const cl=u=>fetch(CFG.SHEET+'?'+u,{cache:'no-store'}).then(r=>r.json());
 try{const s=await cl('type=otp');if(!s.ok&&s.error!='wait'){alert(s.error=='key'?'Apps Script chưa được cập nhật bản mới.':'Chưa gửi được mã: '+(s.msg||''));return null}
-const c=prompt(s.ok?'Đã gửi mã 6 số về email giáo viên (hết hạn sau 5 phút). Nhập mã để tải Google Sheet:':'Mã vừa gửi còn hiệu lực. Nhập mã 6 số trong email:');if(!c)return null;
+const c=prompt(s.ok?'Đã gửi mã 6 số về email giáo viên (hết hạn sau 5 phút). Nhập mã 6 số đó (hoặc mã KEY trong Apps Script) để tải Google Sheet:':'Mã vừa gửi còn hiệu lực. Nhập mã 6 số trong email (hoặc mã KEY):');if(!c)return null;
 const v=await cl('type=verify&code='+encodeURIComponent(c.trim()));if(!v.ok){alert('Mã chưa đúng hoặc đã hết hạn.');return null}
 sessionStorage.setItem('sm_gk',v.key);return v.key}catch(e){alert('Lỗi kết nối, hãy thử lại.');return null}}
 async function ldSheet(){let k=sessionStorage.getItem('sm_gk')||await askKey();if(!k||shBusy.r)return;shBusy.r=1;const b=$('#ldsh');if(b){b.disabled=true;b.textContent='⏳ Đang tải…'}
