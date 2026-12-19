@@ -1,7 +1,7 @@
 // Dán vào Google Apps Script của một Google Sheets thuộc tài khoản giáo viên.
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
 // Chỉ điền nếu Apps Script KHÔNG mở từ trong Google Sheet. ID là đoạn giữa /d/ và /edit trong link Sheet.
-const SHEET_ID = '';
+const SHEET_ID = '1UGKrjEr2mcEWdj-ChIZCqswWPgx4dUA_KbVX94S_OOg';
 function laySheet() {
   const a = SpreadsheetApp.getActiveSpreadsheet();
   if (a) return a;
