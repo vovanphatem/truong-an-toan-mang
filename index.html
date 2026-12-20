@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trường học an toàn trên không gian mạng</title>
 <meta name="description" content="Nhận diện lừa đảo, thực hành tình huống, trắc nghiệm, hướng dẫn xử lý và đường dây nóng dành cho học sinh.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://thumb.vtvdigital.org; connect-src 'self' https://*.supabase.co https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://thumb.vtvdigital.org; connect-src 'self' https://*.supabase.co https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://thcsvathptantoanmang.vercel.app">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://thcsvathptantoanmang.vercel.app">
@@ -200,7 +200,14 @@ h2::after{content:'';display:block;width:64px;height:6px;border-radius:9px;backg
 .chips button.on{background:var(--b1);color:#fff;border-color:var(--b1)}
 .card[hidden]{display:none}
 .tg{position:absolute;right:14px;top:14px;display:flex;gap:4px}.tg span{font-size:.7rem;font-weight:800;background:var(--b3);color:var(--b1);padding:3px 8px;border-radius:99px}
-.ht{width:100%;border-collapse:collapse;font-size:.88rem}.ht td,.ht th{padding:8px;border-bottom:1px solid #dbe8fb;text-align:left;white-space:nowrap}
+.ht{width:100%;border-collapse:collapse;font-size:.86rem}.ht td,.ht th{padding:7px 8px;border-bottom:1px solid #dbe8fb;text-align:left;white-space:nowrap;vertical-align:middle}.ht td:last-child,.ht th:last-child{padding-right:16px}
+.tbl-scroll{overflow:auto;max-height:460px;margin:8px 0;border:1px solid #dbe8fb;border-radius:14px;background:#fff}
+.tbl-scroll.sm{max-height:340px}
+.tbl-scroll .ht thead th{position:sticky;top:0;background:#e8f2ff;z-index:2;box-shadow:inset 0 -1px 0 #c5dcfb}
+.dt-scroll{max-height:360px;overflow-y:auto;padding:8px;margin:10px 0;border:1px solid #dbe8fb;border-radius:14px;background:#f8fbff}
+.dt-scroll .quiz{max-width:none;padding:12px 16px;border-radius:14px;box-shadow:none}
+.cert-acts{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.cert-acts .btn{padding:6px 10px;font-size:.78rem;white-space:nowrap;flex:none}
 .hl .sa{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:22px}
 .hl .sa .n{font-size:1.15rem}
 section.hot{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 18%,rgba(127,211,255,.4),transparent 42%),radial-gradient(circle at 92% 85%,rgba(229,72,77,.3),transparent 40%),linear-gradient(160deg,var(--b4),var(--b1) 70%,var(--b2))}
@@ -450,8 +457,64 @@ const $=s=>document.querySelector(s);
 const LG=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ===== TÀI KHOẢN ===== */
-const CFG={URL:'',KEY:'',SHEET:'https://script.google.com/macros/s/AKfycbzxQtriu1_IrnIATjFu9Q4lCMvQvMDGBCVvLJj9mg9rrNSk-8YImaj3eYJGfDVhjBT0/exec',FORM_PRE:'https://docs.google.com/forms/d/e/1FAIpQLSePUQRiNfH4_jGk58xbWLt8yWXAnWwfJK7YZKruADitHTuvhA/viewform',FORM_POST:'https://docs.google.com/forms/d/e/1FAIpQLScBLDbxxHL5QosutEg050TZznGS8wJv7rWTKXlPVOrss5jSmQ/viewform',FORM_RESULTS:'',INWEB_SURVEY:true,TCODE:'',SHOW_SCH:true}; // FORM_*: dán liên kết Google Forms (docs.google.com/forms/... hoặc forms.gle/...). TCODE: mã đăng ký tài khoản giáo viên (hãy đổi). SHOW_SCH:false để ẩn kênh hỗ trợ trường // Điền URL và anon key của Supabase để dùng xác thực thật (xem hướng dẫn)
+const CFG={URL:'',KEY:'',DATA_MODE:'csv',CSV:{ACCOUNTS:'./data/tai-khoan.csv',SURVEY:'./data/khao-sat.csv',PROG:'./data/tien-do.csv',QUIZ:'./data/trac-nghiem.csv',PSY:''},SHEET:'https://script.google.com/macros/s/AKfycbzxQtriu1_IrnIATjFu9Q4lCMvQvMDGBCVvLJj9mg9rrNSk-8YImaj3eYJGfDVhjBT0/exec',FORM_PRE:'https://docs.google.com/forms/d/e/1FAIpQLSePUQRiNfH4_jGk58xbWLt8yWXAnWwfJK7YZKruADitHTuvhA/viewform',FORM_POST:'https://docs.google.com/forms/d/e/1FAIpQLScBLDbxxHL5QosutEg050TZznGS8wJv7rWTKXlPVOrss5jSmQ/viewform',FORM_RESULTS:'',INWEB_SURVEY:true,TCODE:'',SHOW_SCH:true}; // DATA_MODE: 'csv' (đọc file/URL CSV trong CFG.CSV) hoặc 'sheet' (đọc Google Apps Script). Đổi đường dẫn trong CFG.CSV để trỏ tới bộ CSV khác.
 const REMOTE=!!(CFG.URL&&CFG.KEY);
+const csvMode=()=>CFG.DATA_MODE==='csv';
+let CSV_ACC=null;
+const csvUrl=k=>(CFG.CSV&&CFG.CSV[k])||'';
+function parseCSV(txt){txt=String(txt||'').replace(/^\uFEFF/,'');const rows=[];let row=[],cur='',q=false;
+for(let i=0;i<txt.length;i++){const c=txt[i];
+ if(q){if(c=='"'&&txt[i+1]=='"'){cur+='"';i++}else if(c=='"')q=false;else cur+=c}
+ else{if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\r'||c=='\n'){if(c=='\r'&&txt[i+1]=='\n')i++;row.push(cur);if(row.some(x=>x!==''))rows.push(row);row=[];cur=''}else cur+=c}}
+if(cur!==''||row.length){row.push(cur);if(row.some(x=>x!==''))rows.push(row)}
+return rows.map(r=>r.map(v=>v.startsWith("'")?v.slice(1):v))}
+async function fetchCSVRows(kind){
+ const u=csvUrl(kind);if(!u)return {e:'empty'};
+ try{const r=await fetch(u+(u.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'});if(!r.ok)return {e:'net'};const tx=await r.text();return {rows:parseCSV(tx)}}catch(e){return {e:'net'}}
+}
+async function loadCsvAccounts(force){
+ if(!csvMode())return {};
+ if(CSV_ACC&&!force)return CSV_ACC;
+ const x=await fetchCSVRows('ACCOUNTS');const map={};
+ if(x.rows&&x.rows.length>1){
+  const hd=x.rows[0].map(s=>s.trim().toLowerCase());
+  const gi=(...ns)=>{for(const n of ns){const i=hd.indexOf(n);if(i>=0)return i}return -1};
+  const iEm=gi('email','tài khoản'),iNm=gi('tên','họ tên','name'),iRl=gi('vai trò','role'),iSt=gi('salt'),iHs=gi('hash'),iTk=gi('token');
+  for(let i=1;i<x.rows.length;i++){const r=x.rows[i],em=String(r[iEm>=0?iEm:0]||'').trim().toLowerCase();if(!em)continue;
+   map[em]={email:em,name:String(r[iNm>=0?iNm:1]||'').trim()||em.split('@')[0],role:String(r[iRl>=0?iRl:2]||'HS').trim()||'HS',salt:String(r[iSt>=0?iSt:3]||'').trim(),h:String(r[iHs>=0?iHs:4]||'').trim(),token:String(r[iTk>=0?iTk:6]||'').trim()}}
+ }
+ CSV_ACC=map;return map;
+}
+async function verifyTeacherToken(em,input){
+ const code=String(input||'').trim();if(!code)return false;
+ const email=String(em||'').trim().toLowerCase();
+ const accs=await loadCsvAccounts();
+ const all=store.get('sm_users')||{};
+ const rec=accs[email]||all[email];
+ if(!rec||rec.role!='GV')return false;
+ const tok=String(rec.token||'').trim();
+ if(tok){
+  if(tok.startsWith('pbkdf2:')&&rec.salt){try{return (await hashPw(code,unb(rec.salt)))===tok.slice(7)}catch(e){return false}}
+  return code===tok;
+ }
+ // Trường hợp tài khoản GV mới tự đăng ký trên trình duyệt chưa có cột Token: cho dùng mã GV
+ return await tcOK(code);
+}
+function parseSurveyCSV(rows){if(!rows||rows.length<2)return [];const hd=rows[0].map(s=>s.trim().toLowerCase()),iJ=hd.findIndex(h=>h.includes('json'));const out=[];
+for(let i=1;i<rows.length;i++){const r=rows[i];if(iJ>=0&&r[iJ]){try{out.push(JSON.parse(r[iJ]));continue}catch(e){}}
+ const id=String(r[1]||'').trim(),st=String(r[2]||'').trim()=='post'?'post':'pre',ans=r.slice(7,17).map(v=>Math.max(1,Math.min(5,+v||1)));
+ if(id&&ans.length==10)out.push({studentId:id,stage:st,name:r[3]||id,level:String(r[4]||'').toUpperCase()=='THPT'?'t':'c',cls:r[5]||'',answers:ans,avgScore:+r[6]||0,submittedAt:r[0]||'',date:r[0]||'',nt:+r[17]||0,pass:/có|true|1/i.test(String(r[18]||''))})}
+return out}
+function parseProgCSV(rows){if(!rows||rows.length<2)return [];const hd=rows[0].map(s=>s.trim().toLowerCase()),iJ=hd.findIndex(h=>h.includes('json'));const out=[];
+for(let i=1;i<rows.length;i++){const r=rows[i];if(iJ>=0&&r[iJ]){try{out.push(JSON.parse(r[iJ]));continue}catch(e){}}
+ const key=String(r[1]||'').trim();if(key)out.push({key,name:r[2]||key,role:r[3]||'HS',pg:{pct:+r[4]||0,l:r[5]||'',t:Date.parse(r[0])||0,L:[]},att:0,best:0,nt:0,pass:false,tasks:[],cls:''})}
+return out}
+function parseQuizCSV(rows){if(!rows||rows.length<2)return [];const out=[];
+for(let i=1;i<rows.length;i++){const r=rows[i];if(!r[1]&&!r[7])continue;out.push({n:r[1]||'',c:r[2]||'',s:+r[3]||0,t:+r[4]||10,r:r[5]||'',d:r[6]||'',u:r[7]||r[1]||'',o:r[8]||'HS'})}
+return out}
+function parsePsyCSV(rows){if(!rows||rows.length<2)return [];const out=[];
+for(let i=1;i<rows.length;i++){const r=rows[i];if(!r[4])continue;out.push({t:r[0]||'',who:r[1]||'Học sinh ẩn danh',topic:r[2]||'',urg:r[3]||'',detail:r[4]||''})}
+return out.reverse()}
 let U=null,mode='in',cap='';
 try{U=JSON.parse(sessionStorage.getItem('sm_sess')||'null');if(!U){const k=JSON.parse(localStorage.getItem('sm_keep')||'null');if(k&&k.u&&k.u.role!='GV'&&Date.now()-k.t<2592e6)U=k.u}}catch(e){}
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -468,7 +531,7 @@ $('#ap').autocomplete=m=='in'?'current-password':'new-password';
 $('#md0').textContent=REMOTE?'Tài khoản được bảo vệ bởi máy chủ xác thực, mật khẩu không lưu trong trình duyệt.':'Chế độ thử nghiệm: tài khoản chỉ lưu trên thiết bị này. Không dùng mật khẩu thật của bạn ở nơi khác.';newCap()}
 function openM(){$('#ov').classList.add('show');setMode(mode);setTimeout(()=>$(mode=='in'?'#ae':'#an').focus(),50)}
 function closeM(){$('#ov').classList.remove('show')}
-$('#au').onclick=()=>{if(U){U=null;sessionStorage.removeItem('sm_sess');try{localStorage.removeItem('sm_keep')}catch(e){}paintU();if(typeof startQ=='function')startQ()}else openM()};
+$('#au').onclick=()=>{if(U){U=null;sessionStorage.removeItem('sm_sess');try{sessionStorage.removeItem('sm_gk');localStorage.removeItem('sm_keep')}catch(e){}try{REMS=null;REM=null;REMP=null}catch(e){}paintU();if(typeof startQ=='function')startQ()}else openM()};
 $('#mx').onclick=closeM;$('#ov').onclick=e=>{if(e.target.id=='ov')closeM()};document.addEventListener('keydown',e=>{if(e.key=='Escape')closeM()});
 $('#t1').onclick=()=>setMode('in');$('#t2').onclick=()=>setMode('up');
 $('#sp').onclick=()=>{const h=$('#ap').type=='password';$('#ap').type=h?'text':'password';$('#sp').textContent=h?'Ẩn':'Hiện'};
@@ -491,22 +554,32 @@ if(REMOTE){
  U={name:(d.user.user_metadata&&d.user.user_metadata.name)||em.split('@')[0],token:d.access_token,em,role:(d.user.app_metadata&&d.user.app_metadata.role=='teacher')?'GV':((d.user.user_metadata&&d.user.user_metadata.role)=='PH'?'PH':'HS')}
 }else{
  const all=store.get('sm_users')||{};
- const q=encodeURIComponent,AC=async s=>{try{return await(await fetch(CFG.SHEET+'?type='+s,{cache:'no-store'})).json()}catch(e){return null}},put=(x)=>AC('acc_put&em='+q(em)+'&name='+q(x.name)+'&role='+q(x.role||'HS')+'&salt='+q(x.salt)+'&h='+q(x.h));
- if(mode=='up'){if(all[em])return E('Email này đã được đăng ký.');if(shOK()){const r=await AC('acc_salt&em='+q(em));if(r&&r.ok)return E('Email này đã được đăng ký.')}
-  const salt=crypto.getRandomValues(new Uint8Array(16));all[em]={name:nm,role:rl,salt:b64(salt),h:await hashPw(pw,salt)};store.set('sm_users',all);if(shOK())await put(all[em]);U={name:nm,role:rl,em}}
- else{let a=all[em],ok=false,srv=false;
-  if(shOK()){const r=await AC('acc_salt&em='+q(em));if(r&&r.ok){srv=true;const hh=await hashPw(pw,unb(r.salt)),v=await AC('acc_login&em='+q(em)+'&h='+q(hh));if(v&&v.error=='lock')return E('Sai quá nhiều lần. Thử lại sau vài phút.');if(v&&v.ok){ok=true;a=all[em]={name:v.name,role:v.role,salt:r.salt,h:hh};store.set('sm_users',all)}}}
-  if(!ok&&!srv&&a){ok=(await hashPw(pw,unb(a.salt)))===a.h;if(ok&&shOK())put(a)}
-  if(!ok){L.n++;if(L.n>=5){L.t=Date.now()+300000;L.n=0}store.set('sm_lock',L);return E('Email hoặc mật khẩu không đúng.')}
-  U={name:a.name,role:a.role||'HS',em}}
+ if(csvMode()){
+  const csvAcc=await loadCsvAccounts();
+  if(mode=='up'){if(all[em]||csvAcc[em])return E('Email này đã được đăng ký.');
+   const salt=crypto.getRandomValues(new Uint8Array(16));all[em]={name:nm,role:rl,salt:b64(salt),h:await hashPw(pw,salt)};store.set('sm_users',all);U={name:nm,role:rl,em}}
+  else{const a=csvAcc[em]||all[em];let ok=false;
+   if(a&&a.salt&&a.h){ok=(await hashPw(pw,unb(a.salt)))===a.h}
+   if(!ok){L.n++;if(L.n>=5){L.t=Date.now()+300000;L.n=0}store.set('sm_lock',L);return E('Email hoặc mật khẩu không đúng.')}
+   U={name:a.name,role:a.role||'HS',em}}
+ }else{
+  const q=encodeURIComponent,AC=async s=>{try{return await(await fetch(CFG.SHEET+'?type='+s,{cache:'no-store'})).json()}catch(e){return null}},put=(x)=>AC('acc_put&em='+q(em)+'&name='+q(x.name)+'&role='+q(x.role||'HS')+'&salt='+q(x.salt)+'&h='+q(x.h));
+  if(mode=='up'){if(all[em])return E('Email này đã được đăng ký.');if(shOK()){const r=await AC('acc_salt&em='+q(em));if(r&&r.ok)return E('Email này đã được đăng ký.')}
+   const salt=crypto.getRandomValues(new Uint8Array(16));all[em]={name:nm,role:rl,salt:b64(salt),h:await hashPw(pw,salt)};store.set('sm_users',all);if(shOK())await put(all[em]);U={name:nm,role:rl,em}}
+  else{let a=all[em],ok=false,srv=false;
+   if(shOK()){const r=await AC('acc_salt&em='+q(em));if(r&&r.ok){srv=true;const hh=await hashPw(pw,unb(r.salt)),v=await AC('acc_login&em='+q(em)+'&h='+q(hh));if(v&&v.error=='lock')return E('Sai quá nhiều lần. Thử lại sau vài phút.');if(v&&v.ok){ok=true;a=all[em]={name:v.name,role:v.role,salt:r.salt,h:hh};store.set('sm_users',all)}}}
+   if(!ok&&!srv&&a){ok=(await hashPw(pw,unb(a.salt)))===a.h;if(ok&&shOK())put(a)}
+   if(!ok){L.n++;if(L.n>=5){L.t=Date.now()+300000;L.n=0}store.set('sm_lock',L);return E('Email hoặc mật khẩu không đúng.')}
+   U={name:a.name,role:a.role||'HS',em}}
+ }
 }
 store.set('sm_lock',{n:0,t:0});sessionStorage.setItem('sm_sess',JSON.stringify(U));try{if(U.role!='GV')localStorage.setItem('sm_keep',JSON.stringify({u:U,t:Date.now()}));else localStorage.removeItem('sm_keep')}catch(e){}
 $('#ap').value=$('#ac').value='';closeM();paintU();if(typeof startQ=='function')startQ();if(want){want=0;setTimeout(()=>$('#nhandien').scrollIntoView({behavior:'smooth'}),150)}
 }catch(e){E('Có lỗi xảy ra, hãy thử lại.')}finally{$('#sub').disabled=false}};
 paintU();
 
-/* tài khoản giáo viên có sẵn (chế độ thử nghiệm) */
-(async()=>{if(REMOTE)return;const a=store.get('sm_users')||{},k='gv.phutan@phutan.edu.vn';delete a['giaovien@phutan.edu.vn'];if(!a[k]||a[k].h!=='b56VjHKMEHlfuhdJ8XB+Fc/ai76xRLis9xqUIh22ytA='){a[k]={name:'Giáo viên',role:'GV',salt:'EonCLKfzNYMgkFn9UOEQXw==',h:'b56VjHKMEHlfuhdJ8XB+Fc/ai76xRLis9xqUIh22ytA='}}store.set('sm_users',a)})();
+/* tài khoản giáo viên mặc định duy nhất */
+(async()=>{if(REMOTE)return;const a=store.get('sm_users')||{},k='gv.phutan@phutan.edu.vn';delete a['giaovien@phutan.edu.vn'];delete a['gv.quantri@phutan.edu.vn'];if(!a[k]||a[k].h!=='94um2wL4zrKH9XKztkPd5PmhBJooEU3K6IFWSvKCm/4='||a[k].token!=='pbkdf2:M4KCYrCI9Yf0rbo2DC5WDHoAL4N5NNakLEBRWYQfcME='){a[k]={name:'Giáo viên Phú Tân',role:'GV',salt:'ZVBHDLluTGtb2oYkRlgTsw==',h:'94um2wL4zrKH9XKztkPd5PmhBJooEU3K6IFWSvKCm/4=',token:'pbkdf2:M4KCYrCI9Yf0rbo2DC5WDHoAL4N5NNakLEBRWYQfcME='}}store.set('sm_users',a)})();
 const SC=[
 ["🎁","Trúng thưởng, nhận quà","Báo bạn trúng điện thoại, voucher và yêu cầu đóng phí nhận quà.",["Bạn chưa hề tham gia chương trình nào","Đòi đóng “phí vận chuyển” hoặc “thuế”","Link lạ, giục nhận trong hôm nay"]],
 ["🏦","Giả danh ngân hàng","Tin nhắn báo tài khoản bị khóa, yêu cầu bấm link để xác minh.",["Link không phải tên miền chính thức","Hỏi OTP, mật khẩu, số thẻ","Dọa khóa tài khoản nếu không làm ngay"]],
@@ -797,7 +870,7 @@ async function certRun(A,pr){let w=null;if(pr){w=window.open('','_blank');if(!w)
 const c=await certDraw(A);if(w)w.document.open();certOut(c,pr,w)}
 function cert(pr,pa){const A=certData(pa);if(A.p==null)A.p=certPct();return certRun(A,pr)}
 function certOf(r){const ps=store.get('sm_pass:'+r.key)||{};return {n:ps.n||r.name,c:String(r.cls||ps.c||'').toUpperCase(),s:ps.s!=null?ps.s:Math.round(r.best*10),t:ps.t||10,p:r.pg.pct}}
-function saveH(r){store.set('sm_last',r);const h=store.get('sm_hist')||[];h.push(r);store.set('sm_hist',h.slice(-300));if(CFG.SHEET)try{fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify(r)}).catch(()=>{})}catch(e){}renderH()}
+function saveH(r){store.set('sm_last',r);const h=store.get('sm_hist')||[];h.push(r);store.set('sm_hist',h.slice(-300));if(shOK())try{fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify(r)}).catch(()=>{})}catch(e){}renderH()}
 function csv(){const h=mergeHist(REM,store.get('sm_hist')||[]);const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const t='\ufeff'+['Mã ẩn danh,Khối,Điểm,Tổng câu,Xếp loại,Ngày',...h.map(r=>[anonId(r.e||r.u||r.n),gradeOf(r.c),r.s,r.t,r.r,r.d].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='ket-qua-trac-nghiem.csv';a.click()}
 let gvHideName=true; // mặc định ẩn danh HS-xxxxxx khi giáo viên mở trang (an toàn khi chụp hình, chiếu)
 const showName=(key,realName)=>gvHideName?anonId(key):esc(realName);
@@ -811,33 +884,58 @@ return rem.concat(extra)}
 function normRes(r){if(!r||typeof r!='object')return null;const t=+r.t,sc=+r.s;if(!(t>0)||!isFinite(sc))return null;const T=v=>String(v==null?'':v);
 return {n:T(r.n),c:T(r.c),s:sc,t:t,r:T(r.r),d:T(r.d),u:T(r.u),o:T(r.o)}}
 var REMT=0;
-function renderH(){const all=mergeHist(REM,store.get('sm_hist')||[]),h=all.slice().reverse().slice(0,60),n=all.length,avg=n?(all.reduce((a,r)=>a+r.s/r.t,0)/n*10).toFixed(1):0,ok=n?Math.round(all.filter(r=>r.s/r.t>=.6).length/n*100):0;
+function renderH(){const all=mergeHist(REM,store.get('sm_hist')||[]),h=all.slice().reverse(),n=all.length,avg=n?(all.reduce((a,r)=>a+r.s/r.t,0)/n*10).toFixed(1):0,ok=n?Math.round(all.filter(r=>r.s/r.t>=.6).length/n*100):0;
 const lk=(k,t)=>okForm(CFG[k])?`<a class="btn d" href="${esc(CFG[k])}" target="_blank" rel="noopener noreferrer">${t}</a> `:'';
-$('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px"><button type="button" class="btn d" id="tg_anon" style="background:${gvHideName?'#0f766e':'#b45309'}">${gvHideName?'🕵️ Đang ẩn danh (bấm để hiện tên)':'👁️ Đang hiện tên (bấm để ẩn danh)'}</button>${CFG.INWEB_SURVEY?'':lk('FORM_PRE','📝 Khảo sát trước')+lk('FORM_POST','📝 Khảo sát sau')+lk('FORM_RESULTS','📈 Kết quả khảo sát')}${shOK()?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ Google Sheet</button>':''}</div>`+(h.length?`<div style="overflow-x:auto;margin:12px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Mã ẩn danh</th><th>Ngày</th></tr>${h.map(r=>{const k=r.e||r.u||r.n;return `<tr><td>${gvHideName?'<i>Đã ẩn danh</i>':esc(r.n)}</td><td><b>${esc(String(r.c||'').toUpperCase())}</b></td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${anonId(k)}</td><td>${esc(r.d)}</td></tr>`}).join('')}</table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV (ẩn danh)</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">${REM?'☁️ Đã gộp dữ liệu Google Sheet ('+REM.length+' lượt) với máy này, cập nhật lúc '+new Date(REMT).toLocaleTimeString('vi-VN')+'.':'Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn gom từ nhiều máy, bấm "Tải kết quả từ Google Sheet".'}</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
+$('#hd').innerHTML=`<p class="qn" style="margin:12px 0"><b>${n}</b> lượt làm bài · điểm trung bình <b>${avg}/10</b> · đạt từ 6/10: <b>${ok}%</b></p><div class="cta" style="margin-bottom:12px"><button type="button" class="btn d" id="tg_anon" style="background:${gvHideName?'#0f766e':'#b45309'}">${gvHideName?'🕵️ Đang ẩn danh (bấm để hiện tên)':'👁️ Đang hiện tên (bấm để ẩn danh)'}</button>${CFG.INWEB_SURVEY?'':lk('FORM_PRE','📝 Khảo sát trước')+lk('FORM_POST','📝 Khảo sát sau')+lk('FORM_RESULTS','📈 Kết quả khảo sát')}${dataOK()?'<button class="btn d" id="ldsh">☁️ Tải kết quả từ '+(csvMode()?'CSV':'Google Sheet')+'</button>':''}</div>`+(h.length?`<div class="tbl-scroll sm"><table class="ht"><thead><tr><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Xếp loại</th><th>Mã ẩn danh</th><th>Ngày</th></tr></thead><tbody>${h.map(r=>{const k=r.e||r.u||r.n;return `<tr><td>${gvHideName?'<i>Đã ẩn danh</i>':esc(r.n)}</td><td><b>${esc(String(r.c||'').toUpperCase())}</b></td><td>${r.s}/${r.t}</td><td>${esc(r.r||'')}</td><td>${anonId(k)}</td><td>${esc(r.d)}</td></tr>`}).join('')}</tbody></table></div><button class="btn d" id="csv">⬇️ Tải bảng CSV (ẩn danh)</button> <button class="btn d" id="clr" style="background:var(--bad)">Xóa lịch sử</button><p class="qn" style="margin-top:8px">${REM?'☁️ Đã gộp dữ liệu '+(csvMode()?'CSV':'Google Sheet')+' ('+REM.length+' lượt) với máy này, cập nhật lúc '+new Date(REMT).toLocaleTimeString('vi-VN')+'.':'Dữ liệu lưu trên trình duyệt của thiết bị này. Muốn nạp dữ liệu lớp, bấm "Tải kết quả từ '+(csvMode()?'CSV':'Google Sheet')+'".'}</p>`:'<p class="qn" style="margin-top:10px">Chưa có lượt làm bài nào trên thiết bị này.</p>');
 if($('#tg_anon'))$('#tg_anon').onclick=()=>{gvHideName=!gvHideName;renderH()};
-if($('#csv')){$('#csv').onclick=csv;$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){store.set('sm_hist',[]);renderH()}}};if($('#ldsh'))$('#ldsh').onclick=ldSheet;bindProg();gvFilter()}
+if($('#csv')){$('#csv').onclick=csv;$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){store.set('sm_hist',[]);renderH()}}};if($('#ldsh'))$('#ldsh').onclick=()=>ldSheet(true);bindProg();gvFilter()}
 var shBusy={};
-function shMsg(c){return {key:'Mã xem kết quả chưa đúng. Hãy nhập đúng KEY đã đặt trong Google Apps Script.',auth:'Google Apps Script đang đòi đăng nhập. Vào Triển khai > Quản lý bản triển khai > Sửa: "Thực thi bằng: Tôi", "Quyền truy cập: Bất kỳ ai", rồi chọn Phiên bản mới.',old:'Apps Script đang chạy bản cũ (chưa có phần tiến độ/khảo sát). Dán lại file google-apps-script.gs mới, rồi Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới.',srv:'Apps Script báo lỗi: ',html:'Link Apps Script trả về trang lỗi thay vì dữ liệu. Kiểm tra lại link /exec và triển khai phiên bản mới.',time:'Google Sheet phản hồi quá chậm (hơn 25 giây). Hãy thử lại sau ít phút.',net:'Không kết nối được tới Google Sheet. Kiểm tra mạng, hoặc mở trang bằng Chrome/Safari thay vì trình duyệt trong Zalo.'}[c]||'Không tải được.'}
+function shMsg(c){return {empty:'Chưa cấu hình đường dẫn file CSV cho mục này trong CFG.CSV.',key:'Mã xem kết quả hoặc Token chưa đúng.',auth:'Google Apps Script đang đòi đăng nhập. Vào Triển khai > Quản lý bản triển khai > Sửa: "Thực thi bằng: Tôi", "Quyền truy cập: Bất kỳ ai", rồi chọn Phiên bản mới.',old:'Apps Script đang chạy bản cũ (chưa có phần tiến độ/khảo sát). Dán lại file google-apps-script.gs mới, rồi Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới.',srv:'Apps Script báo lỗi: ',html:'Link Apps Script trả về trang lỗi thay vì dữ liệu. Kiểm tra lại link /exec và triển khai phiên bản mới.',time:'Google Sheet phản hồi quá chậm (hơn 25 giây). Hãy thử lại sau ít phút.',net:csvMode()?'Không tải được file CSV. Kiểm tra lại đường dẫn trong CFG.CSV.':'Không kết nối được tới Google Sheet. Kiểm tra mạng, hoặc mở trang bằng Chrome/Safari thay vì trình duyệt trong Zalo.'}[c]||'Không tải được.'}
 async function shGet1(type,k){const ctl=typeof AbortController=='function'?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),20000):0;
 try{const r=await fetch(CFG.SHEET+'?key='+encodeURIComponent(k)+(type?'&type='+type:'')+'&_='+Date.now(),ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'});const tx=await r.text();let d;
 try{d=JSON.parse(tx)}catch(e){return {e:/accounts\.google|ServiceLogin|Sign in|Đăng nhập/i.test(tx)?'auth':'html'}}
 if(Array.isArray(d)){if(type=='prog'&&d.length&&!d.some(x=>x&&x.key))return {e:'old'};if(type=='survey'&&d.length&&!d.some(x=>x&&x.studentId))return {e:'old'};return {d}}
 if(d&&d.error=='key')return {e:'key'};if(d&&d.error)return {e:'srv',m:String(d.msg||d.error)};return {e:'html'}}
 catch(e){return {e:e&&e.name=='AbortError'?'time':'net'}}finally{if(tm)clearTimeout(tm)}}
-// Google Apps Script hay chậm/lỗi ở lần đầu (khởi động nguội): tự thử lại tối đa 5 lần, không cần bấm nhiều lần
-async function shGet(type,k,on){let x;for(let i=1;i<=5;i++){if(on)try{on(i,5)}catch(e){}x=await shGet1(type,k);if(!x.e||!['net','html','time'].includes(x.e))return x;await new Promise(r=>setTimeout(r,800*i))}return x}
+// Đọc CSV cục bộ/URL khi DATA_MODE='csv'; hoặc gọi Google Apps Script (có tự thử lại) khi DATA_MODE='sheet'
+async function shGet(type,k,on){
+ if(csvMode()){
+  const map={'':'QUIZ',survey:'SURVEY',prog:'PROG',psy:'PSY'},kind=map[type||'']||'QUIZ';
+  const x=await fetchCSVRows(kind);if(x.e)return x;
+  const d=kind=='SURVEY'?parseSurveyCSV(x.rows):kind=='PROG'?parseProgCSV(x.rows):kind=='PSY'?parsePsyCSV(x.rows):parseQuizCSV(x.rows);
+  return {d};
+ }
+ let x;for(let i=1;i<=5;i++){if(on)try{on(i,5)}catch(e){}x=await shGet1(type,k);if(!x.e||!['net','html','time'].includes(x.e))return x;await new Promise(r=>setTimeout(r,800*i))}return x}
 // đánh thức Apps Script sớm (không cần mã) để lần tải thật nhanh hơn
 function shWarm(){try{if(shOK())fetch(CFG.SHEET+'?warm=1',{cache:'no-store'}).catch(()=>{})}catch(e){}}
 setTimeout(shWarm,1500);
-let REM=null;async function askKey(){const cl=u=>fetch(CFG.SHEET+'?'+u,{cache:'no-store'}).then(r=>r.json());
-try{const s=await cl('type=otp');if(!s.ok&&s.error!='wait'){alert(s.error=='key'?'Apps Script chưa được cập nhật bản mới.':'Chưa gửi được mã: '+(s.msg||''));return null}
-const c=prompt(s.ok?'Đã gửi mã 6 số về email giáo viên (hết hạn sau 5 phút). Nhập mã 6 số đó (hoặc mã KEY trong Apps Script) để tải Google Sheet:':'Mã vừa gửi còn hiệu lực. Nhập mã 6 số trong email (hoặc mã KEY):');if(!c)return null;
-const v=await cl('type=verify&code='+encodeURIComponent(c.trim()));if(!v.ok){alert('Mã chưa đúng hoặc đã hết hạn.');return null}
-sessionStorage.setItem('sm_gk',v.key);return v.key}catch(e){alert('Lỗi kết nối, hãy thử lại.');return null}}
-async function ldSheet(){let k=sessionStorage.getItem('sm_gk')||await askKey();if(!k||shBusy.r)return;shBusy.r=1;const b=$('#ldsh');if(b){b.disabled=true;b.textContent='⏳ Đang tải…'}
+let REM=null;async function askKey(){
+if(csvMode()){
+ const lk=store.get('sm_tklock')||{n:0,t:0};
+ if(lk.t>Date.now()){alert('Nhập sai mã Token quá nhiều lần. Thử lại sau '+Math.ceil((lk.t-Date.now())/60000)+' phút.');return null}
+ const c=prompt('Nhập mã Token xác nhận của tài khoản Giáo viên ('+(U&&U.em||'')+') để mở dữ liệu tổng kết:');
+ if(c===null||!c.trim())return null;
+ const ok=await verifyTeacherToken(U&&U.em,c.trim());
+ if(!ok){lk.n++;if(lk.n>=5){lk.t=Date.now()+300000;lk.n=0}store.set('sm_tklock',lk);alert('Mã Token chưa đúng.');return null}
+ store.set('sm_tklock',{n:0,t:0});
+ const tag='csv_ok:'+(U&&U.em||'gv');sessionStorage.setItem('sm_gk',tag);return tag;
+}
+const cl=u=>fetch(CFG.SHEET+'?'+u,{cache:'no-store'}).then(r=>r.json());
+try{let c=prompt('Nhập mã Token Giáo viên / KEY trong Apps Script (hoặc mã OTP 6 số) để tải Google Sheet.\n(Để trống bấm OK hoặc gõ "otp" nếu muốn gửi mã 6 số về email giáo viên):');if(c===null)return null;
+c=c.trim();
+if(!c||c.toLowerCase()=='otp'){
+const s=await cl('type=otp');if(!s.ok&&s.error!='wait'){alert(s.error=='key'?'Apps Script chưa được cập nhật bản mới.':'Chưa gửi được mã: '+(s.msg||''));return null}
+c=prompt(s.ok?'Đã gửi mã 6 số về email giáo viên (hết hạn sau 5 phút). Nhập mã 6 số đó (hoặc mã Token/KEY):':'Mã vừa gửi còn hiệu lực. Nhập mã 6 số trong email (hoặc mã Token/KEY):');if(!c||!c.trim())return null;c=c.trim()}
+const emQ=U&&U.em?'&em='+encodeURIComponent(U.em):'';
+let v=await cl('type=verify&code='+encodeURIComponent(c)+emQ);
+if(!(v&&v.ok)&&U&&U.em){try{const rs=await cl('type=acc_salt&em='+encodeURIComponent(U.em));if(rs&&rs.ok&&rs.salt){const hh=await hashPw(c,unb(rs.salt));v=await cl('type=verify&code='+encodeURIComponent(hh)+emQ)}}catch(e){}}
+if(v&&v.ok&&v.key){sessionStorage.setItem('sm_gk',v.key);return v.key}
+if(v&&v.error=='key'){sessionStorage.setItem('sm_gk',c);return c}
+alert('Mã chưa đúng hoặc đã hết hạn.');return null}catch(e){alert('Lỗi kết nối, hãy thử lại.');return null}}
+async function ldSheet(ask=true){if(!dataOK()||shBusy.r)return;let k=sessionStorage.getItem('sm_gk')||'';if(!k){if(!ask)return;k=await askKey();if(!k)return}shBusy.r=1;const b=$('#ldsh');if(b){b.disabled=true;b.textContent='⏳ Đang tải…'}
 const x=await shGet('',k,(i,n)=>{const bb=$('#ldsh');if(bb)bb.textContent='⏳ Đang tải (lần '+i+'/'+n+')…'});shBusy.r=0;
-if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');if(b){b.disabled=false;b.textContent='☁️ Tải kết quả từ Google Sheet'}return alert(shMsg(x.e)+(x.m||''))}
-sessionStorage.setItem('sm_gk',k);REM=x.d.map(normRes).filter(Boolean);REMT=Date.now();try{renderH()}catch(e){console.error(e);const bb=$('#ldsh');if(bb){bb.disabled=false;bb.textContent='☁️ Tải kết quả từ Google Sheet'}alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
+if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');if(b){b.disabled=false;b.textContent='☁️ Tải kết quả từ '+(csvMode()?'CSV':'Google Sheet')}if(ask)alert(shMsg(x.e)+(x.m||''));return}
+sessionStorage.setItem('sm_gk',k);REM=x.d.map(normRes).filter(Boolean);REMT=Date.now();try{renderH()}catch(e){console.error(e);const bb=$('#ldsh');if(bb){bb.disabled=false;bb.textContent='☁️ Tải kết quả từ '+(csvMode()?'CSV':'Google Sheet')}if(ask)alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
 function confetti(){const cs=['#0b5ed7','#2f8cff','#f5a524','#12a36b','#e5484d'];for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*2}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
 
 /* ===== NHÂN VẬT & MINI GAME ===== */
@@ -848,7 +946,7 @@ let ti=0,want=0;$('#hsay').textContent=TIPS[0];setInterval(()=>{ti=(ti+1)%TIPS.l
 function mood(c){const m=$('#gmas svg');m.classList.remove('yay','sad');void m.getBoundingClientRect();m.classList.add(c);setTimeout(()=>m.classList.remove(c),700)}
 function gsay(t,c){$('#gsay').textContent=t;if(c)mood(c)}
 let stAuto=false;
-function gvAutoLoad(){if(typeof shOK=='function'&&shOK()){ldSurvey().then(()=>ldProg(false)).catch(()=>{})}}
+function gvAutoLoad(){if(typeof dataOK=='function'&&dataOK()){ldSurvey().then(()=>Promise.all([ldProg(false),ldSheet(false)])).catch(()=>{})}}
 function gate(){
   const isGV=!!(U&&U.role=='GV');
   $('#learn').hidden=!U;
@@ -905,7 +1003,7 @@ function mark(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;const 
 list.forEach(t=>{const f=document.createDocumentFragment();let last=0,v=t.nodeValue;RE.lastIndex=0;let m;while((m=RE.exec(v))){f.appendChild(document.createTextNode(v.slice(last,m.index)));const sp=document.createElement('span');sp.className='tel';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length}f.appendChild(document.createTextNode(v.slice(last)));t.parentNode.replaceChild(f,t)})}
 let q=0;new MutationObserver(ms=>{if(q)return;q=requestAnimationFrame(()=>{q=0;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.classList.contains('tel')||n.nodeType===3)mark(n)}))})}).observe(document.body,{childList:true,subtree:true});
 mark(document.body);window.telMark=mark})();
-const SCHOOL=[["🏫","Ban Giám hiệu","Báo cáo sự việc nghiêm trọng cần nhà trường can thiệp","0296 3827 265",""],["🎽","Đoàn trường","Đồng hành, hỗ trợ và phản ánh giúp học sinh","0333 703 444",""],["🚩","Liên đội","Hỗ trợ học sinh THCS, nhận phản ánh và đồng hành cùng các em","0986 442 215",""],["💙","Tổ tư vấn tâm lý học đường","Lắng nghe, chia sẻ khi bạn lo lắng hoặc bị bắt nạt","",""],["👩‍🏫","Giáo viên chủ nhiệm","Người đầu tiên bạn nên báo khi gặp sự cố trên mạng","",""]]; // [biểu tượng, tên, mô tả, số điện thoại, số Zalo]
+const SCHOOL=[["🏫","Ban Giám hiệu","Báo cáo sự việc nghiêm trọng cần nhà trường can thiệp","",""],["🎽","Đoàn trường","Đồng hành, hỗ trợ và phản ánh giúp học sinh","",""],["🚩","Liên đội","Hỗ trợ học sinh THCS, nhận phản ánh và đồng hành cùng các em","",""],["💙","Tổ tư vấn tâm lý học đường","Lắng nghe, chia sẻ khi bạn lo lắng hoặc bị bắt nạt","",""],["👩‍🏫","Giáo viên chủ nhiệm","Người đầu tiên bạn nên báo khi gặp sự cố trên mạng","",""]]; // [biểu tượng, tên, mô tả, số điện thoại, số Zalo]
 $('#schw').hidden=!CFG.SHOW_SCH;
 $('#sch').innerHTML=SCHOOL.map(c=>{const t=`<span class="n">${c[0]} ${c[1]}</span><small>${c[2]}</small>`,p=c[3].replace(/\D/g,''),z=c[4].replace(/\D/g,''),st='style="display:inline;padding:0;background:0;border:0"';return (p||z)?`<div class="sa">${t}<small>${p?`<a href="tel:${p}" ${st}><b>📞 ${esc(c[3])}</b></a> `:''}${z?`<a href="https://zalo.me/${z}" target="_blank" rel="noopener noreferrer" ${st}><b>💬 Zalo ${esc(c[4])}</b></a>`:''}</small></div>`:`<div class="sa">${t}<small>Liên hệ trực tiếp tại trường</small></div>`}).join('');
 startQ(); // renderH() cho giáo viên được gọi ở cuối script (sau khi mọi khai báo đã sẵn sàng)
@@ -963,7 +1061,7 @@ $('#svx').onclick=()=>$('#sv').classList.remove('show');$('#stbtn').hidden=!CFG.
 /* ===== 1.4 THỐNG KÊ NGHIÊN CỨU (giáo viên) ===== */
 const TCH={s:'LhGLY5zSglyIiv6wWNQHXw==',h:'rM2ISDqPhk3eYgeK9LtIm2hD4LHHDyitnYU5oRM40Sk='};
 async function tcOK(v){try{return (await hashPw(String(v||'').trim(),unb(TCH.s)))===TCH.h}catch(e){return false}}
-const STPW={s:'njhsOQ8vExCMqnhM6QjXQw==',h:'4oduU7gxIMZGXcWP0HbIWnr80gwTnl5R6oHua8o3/lY='};var REMS=null;
+const STPW={s:'ZVBHDLluTGtb2oYkRlgTsw==',h:'94um2wL4zrKH9XKztkPd5PmhBJooEU3K6IFWSvKCm/4='};var REMS=null;
 function cleanRec(x){if(!x||typeof x!='object'||!x.studentId)return null;const a=Array.isArray(x.answers)?x.answers.slice(0,10).map(v=>cl(v,1,5)):[];if(a.length!=10)return null;return{studentId:S(x.studentId,100),name:S(x.name,60),stage:x.stage=='post'?'post':'pre',level:x.level=='t'?'t':'c',cls:S(x.cls,10),answers:a,avgScore:Math.round(avgOf(a)*100)/100,submittedAt:S(x.submittedAt,30),date:S(x.date,20),open:S(x.open,400),nt:cl(x.nt,0,5),pass:!!x.pass}}
 function svCollect(){const m={},add=r=>{if(!r||!r.studentId)return;const o=(m[r.studentId]=m[r.studentId]||{})[r.stage];if(!o||String(r.submittedAt)>String(o.submittedAt))m[r.studentId][r.stage]=r};Object.values(svAll()).forEach(v=>['pre','post'].forEach(t=>add(v[t])));(REMS||[]).forEach(add);return m}
 var stLv = ''; // '' = Tất cả, 'c' = THCS, 't' = THPT
@@ -1016,12 +1114,12 @@ function stRender(){
     <button class="${stLv=='c'?'on':''}" data-f="c">Khối THCS (lớp 6–9)</button>
     <button class="${stLv=='t'?'on':''}" data-f="t">Khối THPT (lớp 10–12)</button>
   </div>
-  <p class="qn" style="margin:6px 0">Dữ liệu ${REMS?'từ Google Sheet và máy này':'lưu trên máy này'} · ${X.ids.length} học sinh có khảo sát.</p>
+  <p class="qn" style="margin:6px 0">Dữ liệu ${REMS?(csvMode()?'từ file CSV và máy này':'từ Google Sheet và máy này'):'lưu trên máy này'} · ${X.ids.length} học sinh có khảo sát.</p>
   <div class="stg"><div class="stc"><span>Học sinh ghép đủ Trước – Sau</span><b>${X.pairs.length}</b><small>THCS: ${X.c.n} · THPT: ${X.t.n}</small></div>
   <div class="stc"><span>Điểm hành vi TB (1–5): X_trước → X_sau</span><b>${X.all.n?f(X.all.x1)+' → '+f(X.all.x2):'–'}</b><small>Mức tăng Δ = ${X.all.n?sg(X.all.d):'–'}<br>${ln('THCS',X.c)}<br>${ln('THPT',X.t)}</small></div>
   <div class="stc"><span>Hoàn thành 5 nhiệm vụ thực tế và trắc nghiệm ≥ 6/10</span><b>${pc}%</b><small>${X.done}/${X.pairs.length} học sinh đã ghép cặp</small></div></div>
   ${stInsightHTML(X)}${stChartHTML(X)}<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.85rem"><tr style="background:#e8f2ff"><th style="text-align:left;padding:6px">Câu · nhóm hành vi</th><th>Trước</th><th>Sau</th><th>Δ</th></tr>${X.items.map((r,i)=>`<tr><td style="padding:6px;border-top:1px solid #dbe7ff">${i+1}. ${SURVEY_QUESTIONS[i][1]}</td><td style="text-align:center">${X.pairs.length?f(r[0]):'–'}</td><td style="text-align:center">${X.pairs.length?f(r[1]):'–'}</td><td style="text-align:center;font-weight:700">${X.pairs.length?sg(r[2]):'–'}</td></tr>`).join('')}</table></div>
-  <div class="cta" style="margin-top:14px"><button class="btn d" id="stfind" style="background:#06307a">🔍 Tìm học sinh</button><button class="btn d" id="stlock" style="background:#475569">🔒 Khóa ngay (ẩn dữ liệu)</button><button class="btn d" id="stcsv">⬇️ Xuất CSV tổng hợp (đã ẩn danh)</button>${shOK()?'<button class="btn d" id="stld" style="background:var(--b4)">☁️ Tải từ Google Sheet</button>':''}</div>`;
+  <div class="cta" style="margin-top:14px"><button class="btn d" id="stfind" style="background:#06307a">🔍 Tìm học sinh</button><button class="btn d" id="stlock" style="background:#475569">🔒 Khóa ngay (ẩn dữ liệu)</button><button class="btn d" id="stcsv">⬇️ Xuất CSV tổng hợp (đã ẩn danh)</button>${dataOK()?'<button class="btn d" id="stld" style="background:var(--b4)">☁️ Tải từ '+(csvMode()?'CSV':'Google Sheet')+'</button>':''}</div>`;
   document.querySelectorAll('#stchips button').forEach(b => b.onclick = () => { stLv = b.dataset.f; stRender(); });
   $('#stcsv').onclick = stCSV;if($('#stlock'))$('#stlock').onclick=()=>stLock();if($('#stfind'))$('#stfind').onclick=gvFind;
   if($('#stld')) $('#stld').onclick = ldSurvey;
@@ -1041,7 +1139,7 @@ function idleCheck(){if(!(U&&U.role=='GV'))return;const d=Date.now()-idleT;
  else if(d>6e5&&$('#st').classList.contains('show'))stLock()}
 ['pointerdown','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{idleT=Date.now()},{passive:true}));
 setInterval(idleCheck,15000);
-async function stOpen(){if(!(U&&U.role=='GV')){const pw=prompt('Nhập mật khẩu giáo viên để xem thống kê nghiên cứu:');if(pw==null)return;let ok=false;try{ok=(await hashPw(pw,unb(STPW.s)))===STPW.h}catch(e){}if(!ok)return alert('Mật khẩu chưa đúng.')}stRender();$('#st').classList.add('show');if(shOK()&&!REMS&&sessionStorage.getItem('sm_gk'))ldSurvey()}
+async function stOpen(){if(!(U&&U.role=='GV')){const pw=prompt('Nhập mật khẩu giáo viên để xem thống kê nghiên cứu:');if(pw==null)return;let ok=false;try{ok=(await hashPw(pw,unb(STPW.s)))===STPW.h}catch(e){}if(!ok)return alert('Mật khẩu chưa đúng.')}stRender();$('#st').classList.add('show');if(dataOK()&&!REMS&&sessionStorage.getItem('sm_gk'))ldSurvey()}
 $('#stbtn').onclick=stOpen;$('#stx').onclick=()=>$('#st').classList.remove('show');
 document.querySelectorAll('.rlg button').forEach(b=>b.onclick=()=>{$('#ar').value=b.dataset.r;document.querySelectorAll('.rlg button').forEach(x=>x.classList.toggle('on',x==b));$('#ft').style.display=b.dataset.r=='GV'?'block':'none';$('#er').textContent=''});
 const SITE='https://thcsvathptantoanmang.vercel.app',STX='Trường học an toàn trên không gian mạng: học nhận diện lừa đảo, làm trắc nghiệm, chơi game cùng Meo Meo.';
@@ -1090,7 +1188,7 @@ return fixPg({pct:Math.round(L.reduce((a,x)=>a+x[1],0)/L.length*100),L,t:p.t||0,
 /* Quy tắc hoàn thành: nộp đủ 5 nhiệm vụ thực tế + đã làm trắc nghiệm => 100% (kể cả dữ liệu cũ bị thiếu do lỗi ghi nhận trước đây) */
 function fixPg(g){const L=g.L||[];if(L.length>5&&L.slice(5).every(z=>z&&z[1]>=1)&&L[2]&&L[2][1]>=1){let ch=0;for(let i=0;i<5;i++)if(L[i]&&L[i][1]<1){L[i]=[L[i][0],1,'Hoàn thành (đã nộp đủ nhiệm vụ thực tế và làm trắc nghiệm)'];ch=1}if(ch)g.pct=100}return g}
 function fmtT(t){return t?new Date(t).toLocaleString('vi-VN'):'Chưa hoạt động'}
-function bar(p){return '<div style="display:flex;align-items:center;gap:8px;min-width:130px"><div style="flex:1;background:#dbe8fb;border-radius:99px;height:10px;overflow:hidden"><i style="display:block;height:10px;background:'+(p>=100?'#12a36b':'#0b5ed7')+';width:'+p+'%"></i></div><b>'+p+'%</b></div>'}
+function bar(p){return '<div style="display:flex;align-items:center;gap:6px;min-width:100px"><div style="flex:1;background:#dbe8fb;border-radius:99px;height:9px;overflow:hidden"><i style="display:block;height:9px;background:'+(p>=100?'#12a36b':'#0b5ed7')+';width:'+p+'%"></i></div><b>'+p+'%</b></div>'}
 function dl(fn,rows){const q=v=>{v=String(v==null?'':v).replace(/\r?\n/g,' ');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const t='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=fn;a.click()}
 function prt(title,body){const w=window.open('','_blank');if(!w){alert('Hãy cho phép cửa sổ bật lên để in.');return}w.document.write('<!doctype html><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:14px/1.5 Arial,sans-serif;margin:24px;color:#10213f}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px;color:#0b5ed7}table{border-collapse:collapse;width:100%}td,th{border:1px solid #9db8e0;padding:6px 8px;text-align:left;vertical-align:top}th{background:#e8f2ff}.m{color:#55678a}@media print{button{display:none}}</style>'+body+'<p class="m">Trường học an toàn trên không gian mạng · Ngày xuất: '+esc(today())+'</p>');w.document.close();setTimeout(()=>w.print(),500)}
 function repOf(key,name,role){const T=TK||[],p=store.get('sm_prog:'+key)||{},ps=store.get('sm_pass:'+key),h=(store.get('sm_hist')||[]).filter(r=>r.e?r.e===key:r.u===name);
@@ -1113,13 +1211,14 @@ h.forEach(q=>{const k=q.e||q.u;if(k&&q.o!='GV'&&!m[k]&&!Object.values(m).some(z=
 const o={};Object.entries(m).forEach(([k,a])=>{o[k]=repOf(k,a.name,a.role);o[k].cls=clsOfKey(k,a.name,h)});
 (REMP||[]).forEach(r=>{const l=o[r.key];if(!l||r.pg.t>l.pg.t){if(l&&!r.cls)r.cls=l.cls;o[r.key]=r}else if(l&&!l.cls&&r.cls)l.cls=r.cls});
 return Object.values(o).sort((a,b)=>b.pg.t-a.pg.t)}
-function shLine(){return (shOK()?(REMP?' ☁️ Đang gộp cả dữ liệu từ Google Sheet (học sinh ở máy khác).':' <button class="btn d" id="pgs" style="padding:6px 12px;font-size:.85rem">☁️ Tải tiến độ từ Google Sheet</button>'):' Muốn xem học sinh ở máy khác: điền CFG.SHEET (xem HUONG-DAN.txt).')}
+function shLine(){return (dataOK()?(REMP?' ☁️ Đang gộp cả dữ liệu từ '+(csvMode()?'file CSV':'Google Sheet')+'.':' <button class="btn d" id="pgs" style="padding:6px 12px;font-size:.85rem">☁️ Tải tiến độ từ '+(csvMode()?'CSV':'Google Sheet')+'</button>'):' Muốn xem học sinh ở máy khác: cấu hình CFG.CSV hoặc CFG.SHEET.')}
 function progHTML(L){
 if(!L.length)return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh</h3><p class="qn">Chưa có tài khoản học sinh nào trên thiết bị này.'+shLine()+'</p>';
 const avg=Math.round(L.reduce((a,r)=>a+r.pg.pct,0)/L.length),cl_=r=>esc(String(r.cls||'').toUpperCase()||'—');
-return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+' tài khoản · trung bình '+avg+'%)</h3><p class="qn" style="margin-bottom:8px">🔄 Tự cập nhật mỗi vài giây. Mỗi thao tác của học sinh được ghi ngay, tắt máy hay mất điện vẫn giữ nguyên.'+shLine()+'</p><div style="overflow-x:auto;margin:8px 0"><table class="ht"><tr><th>Học sinh</th><th>Lớp</th><th>Tiến độ</th><th>Đang ở / hoạt động gần nhất</th><th>Trắc nghiệm</th><th>Nhiệm vụ thực tế</th><th>Chứng nhận</th><th>In chứng nhận</th></tr>'+L.map(r=>'<tr><td><b>'+showName(r.key,r.name)+'</b><br><small>'+(gvHideName?'Đã ẩn danh':anonId(r.key))+'</small></td><td><b>'+cl_(r)+'</b></td><td>'+bar(r.pg.pct)+'</td><td style="white-space:normal;min-width:200px">'+(r.pg.t?esc(r.pg.l)+'<br><small>'+esc(fmtT(r.pg.t))+'</small>':'<small>Chưa bắt đầu</small>')+'</td><td>'+(r.att?r.att+' lượt · '+(r.best*10).toFixed(1)+'/10':'Chưa làm')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'✅ Đủ điều kiện':'⏳ Chưa')+'</td><td>'+(certOK(r)?'<button class="btn d" data-pc="'+esc(r.key)+'" data-pm="1" style="padding:6px 12px;font-size:.8rem;background:var(--b4)">🖨️ In</button> <button class="btn d" data-pc="'+esc(r.key)+'" style="padding:6px 12px;font-size:.8rem">🎓 PNG</button>':'<small>Chưa đủ điều kiện</small>')+'</td></tr>').join('')+'</table></div>'
-+L.map(r=>'<details class="quiz" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">'+showName(r.key,r.name)+' · Lớp '+cl_(r)+' · '+r.pg.pct+'% · xem chi tiết từng phần</summary><p class="qn" style="margin:8px 0 0">Lớp học sinh đã ghi: <b>'+cl_(r)+'</b> · Mã ẩn danh: <b>'+anonId(r.key)+'</b></p><table class="ht" style="margin-top:8px"><tr><th>Phần</th><th>Hoàn thành</th><th>Chi tiết</th></tr>'+r.pg.L.map(z=>'<tr><td style="white-space:normal">'+esc(z[0])+'</td><td>'+Math.round(z[1]*100)+'%</td><td style="white-space:normal">'+esc(z[2])+'</td></tr>').join('')+'</table></details>').join('')
-+'<div class="cta" style="margin-top:12px"><button class="btn d" id="pgc">⬇️ Tải báo cáo tiến độ (CSV ẩn danh, có lớp)</button><button class="btn d" id="pgp" style="background:var(--b4)">🖨️ In / lưu PDF báo cáo lớp</button></div><p class="qn" style="margin-top:8px">File CSV và bản in đã ẩn danh: dùng Mã ẩn danh (HS-xxxxxx), có cột Lớp (lớp học sinh đã ghi), không có họ tên, tài khoản hay nội dung tự luận.</p>'}
+return '<h3 style="margin:22px 0 8px">👥 Tiến độ học sinh ('+L.length+' tài khoản · trung bình '+avg+'%)</h3><p class="qn" style="margin-bottom:8px">🔄 Cuộn trong khung để xem toàn bộ danh sách. Mỗi thao tác của học sinh được ghi ngay, tắt máy hay mất điện vẫn giữ nguyên.'+shLine()+'</p><div class="tbl-scroll"><table class="ht"><thead><tr><th>Học sinh</th><th>Lớp</th><th>Tiến độ</th><th>Hoạt động gần nhất</th><th>Trắc nghiệm</th><th>NV TT</th><th>Chứng nhận</th><th>In chứng nhận</th></tr></thead><tbody>'+L.map(r=>'<tr><td><b>'+showName(r.key,r.name)+'</b><br><small>'+(gvHideName?'Đã ẩn danh':anonId(r.key))+'</small></td><td><b>'+cl_(r)+'</b></td><td>'+bar(r.pg.pct)+'</td><td style="white-space:normal;min-width:155px;max-width:215px">'+(r.pg.t?esc(r.pg.l)+'<br><small>'+esc(fmtT(r.pg.t))+'</small>':'<small>Chưa bắt đầu</small>')+'</td><td>'+(r.att?r.att+' lượt · '+(r.best*10).toFixed(1)+'/10':'Chưa làm')+'</td><td>'+r.nt+'/5</td><td>'+(certOK(r)?'✅ Đủ':'⏳ Chưa')+'</td><td>'+(certOK(r)?'<span class="cert-acts"><button class="btn d" data-pc="'+esc(r.key)+'" data-pm="1" style="background:var(--b4)">🖨️ In</button><button class="btn d" data-pc="'+esc(r.key)+'">🎓 PNG</button></span>':'<small>Chưa đủ ĐK</small>')+'</td></tr>').join('')+'</tbody></table></div>'
++'<p class="qn" style="margin:12px 0 4px"><b>📋 Chi tiết từng học sinh ('+L.length+' tài khoản — cuộn trong khung để xem):</b></p><div class="dt-scroll">'
++L.map(r=>'<details class="quiz" style="margin:6px 0"><summary style="cursor:pointer;font-weight:700">'+showName(r.key,r.name)+' · Lớp '+cl_(r)+' · '+r.pg.pct+'% · xem chi tiết từng phần</summary><p class="qn" style="margin:8px 0 0">Lớp học sinh đã ghi: <b>'+cl_(r)+'</b> · Mã ẩn danh: <b>'+anonId(r.key)+'</b></p><table class="ht" style="margin-top:8px"><tr><th>Phần</th><th>Hoàn thành</th><th>Chi tiết</th></tr>'+r.pg.L.map(z=>'<tr><td style="white-space:normal">'+esc(z[0])+'</td><td>'+Math.round(z[1]*100)+'%</td><td style="white-space:normal">'+esc(z[2])+'</td></tr>').join('')+'</table></details>').join('')
++'</div><div class="cta" style="margin-top:12px"><button class="btn d" id="pgc">⬇️ Tải báo cáo tiến độ (CSV ẩn danh, có lớp)</button><button class="btn d" id="pgp" style="background:var(--b4)">🖨️ In / lưu PDF báo cáo lớp</button></div><p class="qn" style="margin-top:8px">File CSV và bản in đã ẩn danh: dùng Mã ẩn danh (HS-xxxxxx), có cột Lớp (lớp học sinh đã ghi), không có họ tên, tài khoản hay nội dung tự luận.</p>'}
 var pgSig='';
 function paintProg(force){const box=$('#pgbox');if(!box)return;const L=studs(),sig=JSON.stringify(L.map(r=>[r.key,r.pg.pct,r.pg.t,r.att,r.nt,r.cls,gvHideName]));if(!force&&sig===pgSig&&box.innerHTML)return;pgSig=sig;box.innerHTML=progHTML(L);gvFilter();box.querySelectorAll('[data-pc]').forEach(bt=>bt.onclick=()=>{const r=L.find(q=>q.key===bt.dataset.pc);if(r)certRun(certOf(r),!!bt.dataset.pm)});
 if($('#pgs'))$('#pgs').onclick=()=>ldProg(true);
@@ -1136,8 +1235,9 @@ function bindProg(){const h=$('#hd');if(!h||!(U&&U.role=='GV'))return;h.insertAd
 setInterval(()=>{if(U&&U.role=='GV'&&!document.hidden&&!$('#tp').hidden)paintProg()},3000);
 addEventListener('storage',()=>{if(U&&U.role=='GV')paintProg()});
 
-/* ===== ĐỒNG BỘ TIẾN ĐỘ VỀ GOOGLE SHEET (xem từ máy khác) ===== */
-function shOK(){return /^https:\/\/script\.google\.com\/macros\//.test(CFG.SHEET||'')}
+/* ===== ĐỒNG BỘ TIẾN ĐỘ VỀ GOOGLE SHEET / ĐỌC TỪ CSV ===== */
+function shOK(){return !csvMode()&&/^https:\/\/script\.google\.com\/macros\//.test(CFG.SHEET||'')}
+function dataOK(){return csvMode()||shOK()}
 var syncT=null,REMP=null;
 function syncPg(){if(!shOK()||!U||U.role=='GV')return;clearTimeout(syncT);syncT=setTimeout(()=>{try{const r=repOf(U.em||U.name,U.name,U.role||'HS');fetch(CFG.SHEET,{method:'POST',mode:'no-cors',body:JSON.stringify({k:'prog',snap:{key:r.key,name:r.name,role:r.role,pg:r.pg,att:r.att,best:r.best,nt:r.nt,pass:r.pass,tasks:r.tasks,cls:clsGet()}})}).catch(()=>{})}catch(e){}},1500)}
 var cl=(v,a,b)=>Math.max(a,Math.min(b,+v||0)),S=(v,n)=>String(v==null?'':v).slice(0,n||200);
@@ -1145,13 +1245,13 @@ function cleanSnap(x){if(!x||typeof x!='object'||!x.key)return null;const g=x.pg
 return {key:S(x.key,100),name:S(x.name,60),role:['HS','PH'].includes(x.role)?x.role:'HS',h:[],best:cl(x.best,0,1),att:cl(x.att,0,9999),nt:cl(x.nt,0,5),pass:!!x.pass,cls:S(x.cls,12),
 tasks:(Array.isArray(x.tasks)?x.tasks:[]).slice(0,5).map(t=>({t:S(t&&t.t,80),d:S(t&&t.d,20),a:S(t&&t.a,800)})),
 pg:fixPg({pct:Math.round(cl(g.pct,0,100)),t:cl(g.t,0,4e12),l:S(g.l,120),L:(Array.isArray(g.L)?g.L:[]).slice(0,12).map(z=>[S(z&&z[0],80),cl(z&&z[1],0,1),S(z&&z[2],80)])}),remote:1}}
-async function ldProg(ask){if(!shOK()||shBusy.p)return;let k=sessionStorage.getItem('sm_gk')||'';if(!k){if(!ask)return;k=await askKey();if(!k)return}
+async function ldProg(ask){if(!dataOK()||shBusy.p)return;let k=sessionStorage.getItem('sm_gk')||'';if(!k){if(!ask)return;k=await askKey();if(!k)return}
 shBusy.p=1;const x=await shGet('prog',k);shBusy.p=0;
 if(x.e){if(x.e=='key')sessionStorage.removeItem('sm_gk');if(ask)alert(shMsg(x.e)+(x.m||''));return}
 const first=!REMP;sessionStorage.setItem('sm_gk',k);REMP=x.d.map(cleanSnap).filter(Boolean);try{paintProg(!!ask||first)}catch(e){console.error(e);if(ask)alert('Đã tải được dữ liệu nhưng hiển thị bị lỗi: '+e.message)}}
 
 
-setInterval(()=>{if(U&&U.role=='GV'&&!document.hidden&&!$('#tp').hidden&&sessionStorage.getItem('sm_gk'))ldProg(false)},10000);
+setInterval(()=>{if(shOK()&&U&&U.role=='GV'&&!document.hidden&&!$('#tp').hidden&&sessionStorage.getItem('sm_gk'))ldProg(false)},10000);
 
 function pkey(){return 'sm_prog:'+(U?(U.em||U.name):'')}
 function tasksN(){const p=store.get(pkey())||{};return Math.min(5,TK.filter((_,i)=>p[i]).length)}
@@ -1366,7 +1466,8 @@ function draw(){
  document.getElementById('psyre').onclick=load;document.getElementById('psyx').onclick=function(){box.hidden=true};
 }
 async function load(){
- if(typeof shOK!='function'||!shOK()){alert('Chưa gắn Google Apps Script (CFG.SHEET).');return}
+ if(typeof dataOK!='function'||!dataOK()){alert('Chưa cấu hình nguồn dữ liệu (CFG.CSV hoặc CFG.SHEET).');return}
+ if(typeof csvMode=='function'&&csvMode()&&!csvUrl('PSY')){box.hidden=false;box.innerHTML='<div style="background:#fff1f2;border:2px solid #fda4af;border-radius:18px;padding:16px"><h3 style="margin:0 0 8px">💌 Hộp thư Tâm lý</h3><p class="qn">Chưa cấu hình đường dẫn file CSV Hộp thư Tâm lý trong CFG.CSV.PSY.</p><button type="button" class="btn d" id="psyx2" style="background:#64748b">Đóng</button></div>';document.getElementById('psyx2').onclick=function(){box.hidden=true};return}
  var k=null;try{k=sessionStorage.getItem('sm_gk')}catch(e){}
  if(!k){k=await askKey();if(!k)return}
  box.hidden=false;box.innerHTML='<p class="qn">Đang tải hộp thư…</p>';

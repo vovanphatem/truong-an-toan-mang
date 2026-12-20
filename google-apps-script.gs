@@ -1,7 +1,7 @@
 // Dán vào Google Apps Script của một Google Sheets thuộc tài khoản giáo viên.
 // Trang tính 1: kết quả trắc nghiệm. Trang "TienDo": tiến độ học của từng tài khoản (tự tạo).
 // Chỉ điền nếu Apps Script KHÔNG mở từ trong Google Sheet. ID là đoạn giữa /d/ và /edit trong link Sheet.
-const SHEET_ID = '1UGKrjEr2mcEWdj-ChIZCqswWPgx4dUA_KbVX94S_OOg';
+const SHEET_ID = '17FyQFTifFzxzIi4N86AUnuQ1GvhrzHfedE2v1_s7H0s';
 function laySheet() {
   const a = SpreadsheetApp.getActiveSpreadsheet();
   if (a) return a;
@@ -109,7 +109,7 @@ function doGet(e) {
 function handleGet(e, res) {
   const t = e && e.parameter && e.parameter.type;
   if (t && String(t).indexOf('acc_') == 0) return res.setContent(JSON.stringify(taiKhoan(t, e.parameter)));
-  if (t == 'otp' || t == 'verify') return res.setContent(JSON.stringify(dangNhapGV(t, e.parameter.code)));
+  if (t == 'otp' || t == 'verify') return res.setContent(JSON.stringify(dangNhapGV(t, e.parameter.code, e.parameter.em)));
   if (!e || !e.parameter || e.parameter.key !== KEY) return res.setContent(JSON.stringify({ error: 'key' }));
   const ss = laySheet();
 
@@ -151,7 +151,7 @@ function handleGet(e, res) {
 }
 
 // ===== Gửi báo cáo cho giáo viên qua email =====
-const TEACHER_EMAIL = 'phatemchua12@gmail.com'; // mọi báo cáo gửi về địa chỉ này
+const TEACHER_EMAIL = 'nguyenminhgiang1907@gmail.com'; // mọi báo cáo gửi về địa chỉ này
 
 // Xuất mỗi trang tính thành 1 tệp CSV. Cố ý KHÔNG gửi "HopThuTamLy" (thư tâm sự riêng tư).
 function guiBaoCaoEmail(email) {
@@ -175,8 +175,8 @@ function batGuiHangTuan() {
   ScriptApp.newTrigger('guiBaoCaoEmail').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).create();
 }
 
-// ===== Mã tải Google Sheet: gửi 6 số về email giáo viên, nhập đúng mới nhận quyền tải =====
-function dangNhapGV(type, code) {
+// ===== Mã tải Google Sheet: chấp nhận Token riêng của GV (cột Token ở sheet TaiKhoan), OTP 6 số, hoặc KEY =====
+function dangNhapGV(type, code, em) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -188,11 +188,24 @@ function dangNhapGV(type, code) {
       c.put('otp', otp, 300); c.put('otp_try', '0', 300); c.put('otp_wait', '1', 60);
       return { ok: true };
     }
-    if (code && String(code).trim() === KEY) return { ok: true, key: KEY, email: TEACHER_EMAIL }; // dự phòng: nhập thẳng mã KEY
+    const cd = String(code || '').trim();
+    if (cd && cd === KEY) return { ok: true, key: KEY, email: TEACHER_EMAIL }; // dự phòng: nhập thẳng mã KEY
+    // Kiểm tra Token riêng của tài khoản GV trong sheet TaiKhoan (cột 7: Token, hỗ trợ chuỗi rõ hoặc đã băm từ client)
+    if (cd && em) {
+      const email = String(em).trim().toLowerCase();
+      const ss = laySheet();
+      const sh = ss.getSheetByName('TaiKhoan');
+      if (sh && sh.getLastRow() > 1 && sh.getLastColumn() >= 7) {
+        const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues();
+        const row = rows.find(r => String(r[0]).toLowerCase() === email && String(r[2]) === 'GV');
+        const tok = row ? String(row[6] || '').trim() : '';
+        if (tok && (cd === tok || ('pbkdf2:' + cd) === tok)) return { ok: true, key: KEY, email: email };
+      }
+    }
     const otp = c.get('otp'), n = Number(c.get('otp_try')) + 1;
     if (!otp || n > 5) return { error: 'code' };
     c.put('otp_try', String(n), 300);
-    if (String(code) !== otp) return { error: 'code' };
+    if (cd !== otp) return { error: 'code' };
     c.remove('otp');
     return { ok: true, key: KEY, email: TEACHER_EMAIL };
   } catch (err) {
@@ -203,7 +216,7 @@ function dangNhapGV(type, code) {
 }
 
 // ===== Tài khoản học sinh / giáo viên lưu trên Google Sheet (đăng nhập được ở mọi thiết bị) =====
-// Sheet "TaiKhoan" chỉ lưu muối + mã băm mật khẩu (PBKDF2), không lưu mật khẩu thật.
+// Sheet "TaiKhoan" chỉ lưu muối + mã băm mật khẩu (PBKDF2) + cột Token (cho GV), không lưu mật khẩu thật.
 function taiKhoan(type, p) {
   const em = String(p.em || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em.length > 80) return { error: 'em' };
@@ -212,8 +225,9 @@ function taiKhoan(type, p) {
   try {
     const ss = laySheet();
     let sh = ss.getSheetByName('TaiKhoan');
-    if (!sh) { sh = ss.insertSheet('TaiKhoan'); sh.appendRow(['Email', 'Tên', 'Vai trò', 'Salt', 'Hash', 'Ngày tạo']); sh.setFrozenRows(1); }
-    const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
+    if (!sh) { sh = ss.insertSheet('TaiKhoan'); sh.appendRow(['Email', 'Tên', 'Vai trò', 'Salt', 'Hash', 'Ngày tạo', 'Token']); sh.setFrozenRows(1); }
+    const cols = Math.max(5, Math.min(7, sh.getLastColumn()));
+    const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues() : [];
     const idx = rows.findIndex(r => String(r[0]).toLowerCase() == em);
     const row = idx < 0 ? null : rows[idx];
     const c = CacheService.getScriptCache(), fk = 'accf_' + em;
@@ -231,7 +245,8 @@ function taiKhoan(type, p) {
       const q = v => { v = String(v || '').slice(0, 80); return /^[=+\-@]/.test(v) ? "'" + v : v; };
       const role = ['HS', 'GV', 'PH'].indexOf(p.role) >= 0 ? p.role : 'HS';
       if (!/^[A-Za-z0-9+\/=]{16,64}$/.test(String(p.salt)) || !/^[A-Za-z0-9+\/=]{40,48}$/.test(String(p.h))) return { error: 'format' };
-      sh.appendRow([em, q(p.name), role, p.salt, p.h, new Date()]);
+      const tok = role == 'GV' && p.tok ? String(p.tok).slice(0, 120) : '';
+      sh.appendRow([em, q(p.name), role, p.salt, p.h, new Date(), tok]);
       return { ok: true };
     }
     return { error: 'type' };
