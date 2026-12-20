@@ -457,7 +457,7 @@ const $=s=>document.querySelector(s);
 const LG=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ===== TÀI KHOẢN ===== */
-const CFG={URL:'',KEY:'',DATA_MODE:'csv',CSV:{ACCOUNTS:'./data/tai-khoan.csv',SURVEY:'./data/khao-sat.csv',PROG:'./data/tien-do.csv',QUIZ:'./data/trac-nghiem.csv',PSY:''},SHEET:'https://script.google.com/macros/s/AKfycbzxQtriu1_IrnIATjFu9Q4lCMvQvMDGBCVvLJj9mg9rrNSk-8YImaj3eYJGfDVhjBT0/exec',FORM_PRE:'https://docs.google.com/forms/d/e/1FAIpQLSePUQRiNfH4_jGk58xbWLt8yWXAnWwfJK7YZKruADitHTuvhA/viewform',FORM_POST:'https://docs.google.com/forms/d/e/1FAIpQLScBLDbxxHL5QosutEg050TZznGS8wJv7rWTKXlPVOrss5jSmQ/viewform',FORM_RESULTS:'',INWEB_SURVEY:true,TCODE:'',SHOW_SCH:true}; // DATA_MODE: 'csv' (đọc file/URL CSV trong CFG.CSV) hoặc 'sheet' (đọc Google Apps Script). Đổi đường dẫn trong CFG.CSV để trỏ tới bộ CSV khác.
+const CFG={URL:'',KEY:'',DATA_MODE:'sheet',CSV:{ACCOUNTS:'./data/tai-khoan.csv',SURVEY:'./data/khao-sat.csv',PROG:'./data/tien-do.csv',QUIZ:'./data/trac-nghiem.csv',PSY:''},SHEET:'https://script.google.com/macros/s/AKfycbzxQtriu1_IrnIATjFu9Q4lCMvQvMDGBCVvLJj9mg9rrNSk-8YImaj3eYJGfDVhjBT0/exec',FORM_PRE:'https://docs.google.com/forms/d/e/1FAIpQLSePUQRiNfH4_jGk58xbWLt8yWXAnWwfJK7YZKruADitHTuvhA/viewform',FORM_POST:'https://docs.google.com/forms/d/e/1FAIpQLScBLDbxxHL5QosutEg050TZznGS8wJv7rWTKXlPVOrss5jSmQ/viewform',FORM_RESULTS:'',INWEB_SURVEY:true,TCODE:'',SHOW_SCH:true}; // DATA_MODE: 'sheet' (đọc/ghi Google Apps Script) hoặc 'csv' (đọc file/URL CSV trong CFG.CSV).
 const REMOTE=!!(CFG.URL&&CFG.KEY);
 const csvMode=()=>CFG.DATA_MODE==='csv';
 let CSV_ACC=null;
